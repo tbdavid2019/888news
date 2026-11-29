@@ -59,11 +59,32 @@ export interface GuardedResponse {
 /** How the collectors introduce themselves: the site's own crawler name and address (industry/site.ts). */
 export const DEFAULT_UA = `Mozilla/5.0 (compatible; ${SITE.crawlerName}/1.0; +${config.siteUrl}/about)`;
 
-export async function guardedFetch(input: string, opts: GuardedFetchOptions = {}): Promise<GuardedResponse> {
-  // One budget includes DNS, every redirect and the body. Restarting it at each hop allowed a
-  // nominal 20 s image request to occupy the API for minutes.
-  const signal = AbortSignal.timeout(opts.timeoutMs ?? 20_000);
-  const route = opts.route ?? "egress";
+/** Bot-only User-Agent without the `Mozilla/5.0` prefix, used as fallback when hosts (e.g. Hacker News) reject `Mozilla/5.0` bot/scraper signatures with HTTP 419. */
+export const BOT_UA = `${SITE.crawlerName}/1.0 (+${config.siteUrl}/about)`;
+
+function buildHeaders(custom: Record<string, string> | undefined, userAgent: string, forceUa: boolean): Record<string, string> {
+  const out: Record<string, string> = { "accept-language": "zh-CN,zh;q=0.9,en;q=0.8" };
+  let hasCustomUa = false;
+  for (const [k, v] of Object.entries(custom ?? {})) {
+    if (k.toLowerCase() === "user-agent") {
+      hasCustomUa = true;
+      if (!forceUa) out["user-agent"] = v;
+      continue;
+    }
+    out[k] = v;
+  }
+  if (forceUa || !hasCustomUa) out["user-agent"] = userAgent;
+  return out;
+}
+
+async function fetchWithRedirects(
+  input: string,
+  opts: GuardedFetchOptions,
+  route: EgressRoute,
+  headers: Record<string, string>,
+  signal: AbortSignal,
+  retryStatus?: number,
+): Promise<GuardedResponse | null> {
   const check = (target: string) => withinDeadline(
     assertPublicUrl(target, config.allowPrivateNetworkFetch, proxied(new URL(target), route)), signal,
   );
@@ -73,7 +94,7 @@ export async function guardedFetch(input: string, opts: GuardedFetchOptions = {}
   for (let hop = 0; ; hop++) {
     const res = await undiciFetch(url, {
       method: opts.method ?? "GET",
-      headers: { "user-agent": DEFAULT_UA, "accept-language": "zh-CN,zh;q=0.9,en;q=0.8", ...(opts.headers ?? {}) },
+      headers,
       body: opts.body,
       redirect: "manual",
       dispatcher: dispatcherFor(proxied(url, route)),
@@ -85,6 +106,10 @@ export async function guardedFetch(input: string, opts: GuardedFetchOptions = {}
       if (hop >= maxRedirects) throw new Error(`Too many redirects for ${input}`);
       url = await check(new URL(res.headers.get("location")!, url).toString());
       continue;
+    }
+    if (retryStatus !== undefined && res.status === retryStatus) {
+      await res.body?.cancel();
+      return null;
     }
     const chunks: Buffer[] = [];
     let size = 0;
@@ -104,6 +129,20 @@ export async function guardedFetch(input: string, opts: GuardedFetchOptions = {}
       text: () => decodeBody(body, res.headers.get("content-type")),
     };
   }
+}
+
+export async function guardedFetch(input: string, opts: GuardedFetchOptions = {}): Promise<GuardedResponse> {
+  // One budget includes DNS, every redirect and the body. Restarting it at each hop allowed a
+  // nominal 20 s image request to occupy the API for minutes.
+  const signal = AbortSignal.timeout(opts.timeoutMs ?? 20_000);
+  const route = opts.route ?? "egress";
+  const method = (opts.method ?? "GET").toUpperCase();
+  const callerUa = Object.entries(opts.headers ?? {}).find(([k]) => k.toLowerCase() === "user-agent")?.[1];
+  const canFallback = (method === "GET" || method === "HEAD") && (!callerUa || callerUa === DEFAULT_UA);
+
+  const first = await fetchWithRedirects(input, opts, route, buildHeaders(opts.headers, DEFAULT_UA, false), signal, canFallback ? 419 : undefined);
+  if (first !== null) return first;
+  return (await fetchWithRedirects(input, opts, route, buildHeaders(opts.headers, BOT_UA, true), signal))!;
 }
 
 /** DNS lookup cannot be cancelled, but a timed-out lookup must never continue into a fetch. */

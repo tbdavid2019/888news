@@ -2,6 +2,15 @@
 
 本專案遵循語意化版本（Semantic Versioning）與時序更新原則，記錄所有架構升級、功能迭代、UI/UX 優化與 Bug 修復。
 
+## [2026-11-29] — 修復 Hacker News RSS (`news.ycombinator.com/rss`) 持續 HTTP 419 抓取失敗
+
+- **自動降級無 `Mozilla/5.0` 前綴的爬蟲 User-Agent (`packages/backend/src/lib/http-fetch.ts`)**：
+  - `news.ycombinator.com` 近期對帶有 `Mozilla/5.0` 標記的非瀏覽器爬蟲請求回傳 `HTTP 419 Sorry`，導致 `hackernews-official` RSS 信源連續失敗。
+  - 於 `guardedFetch` 新增 `BOT_UA`（`${SITE.crawlerName}/1.0 (+${config.siteUrl}/about)`）；當使用預設 `DEFAULT_UA` 的 `GET`/`HEAD` 請求收到 `419` 時，自動以 `BOT_UA` 重試一次，不影響自訂 `User-Agent` 或其他網站相容性。
+- **補充單元測試 (`tests/http-fetch-419.test.ts`)**：驗證 `419` 自動切換 `BOT_UA` 重試、尊重自訂 `User-Agent`、不重試 `POST` 及不陷入無限重試。
+
+---
+
 ## [2026-11-17] — 修復 LMSYS 與 Cursor 部落格信源
 
 - LMSYS 部落格改用 `www.lmsys.org`，解析網頁內的文章清單資料，保留標題、日期和摘要。
