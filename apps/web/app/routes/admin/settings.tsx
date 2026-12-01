@@ -308,6 +308,7 @@ function LlmCard({ llm }: { llm?: LlmSettings }) {
 
       <ReasonDialog
         open={open}
+        size="lg"
         title="配置 LLM 模型與 API Key"
         description="在此輸入主模型與備援模型設定。儲存後會即時寫入資料庫並優先於 ENV 生效，系統將自動重置待辦文章佇列並開始處理。留空則保持原值，清除請填 -。"
         confirmLabel="儲存配置"
@@ -700,6 +701,7 @@ function WebhooksCard({ webhooks }: { webhooks?: WebhooksSettings }) {
 
       <ReasonDialog
         open={open}
+        size="lg"
         title="配置第三方通知 Webhook"
         description="在此輸入 Slack、Discord 或 Telegram Webhook。儲存後將寫入資料庫並優先於 ENV 生效。留空保持原值；若要清除某項設定，可點擊「清除此設定」或在輸入框填入符號 -。"
         confirmLabel="儲存配置"

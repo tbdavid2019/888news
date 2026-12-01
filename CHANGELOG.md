@@ -2,6 +2,17 @@
 
 本專案遵循語意化版本（Semantic Versioning）與時序更新原則，記錄所有架構升級、功能迭代、UI/UX 優化與 Bug 修復。
 
+## [2026-12-01] — 修復後台系統設定對話框（LLM / Webhook）無法捲動與焦點跳動問題
+
+- **對話框支援視窗高度限制與內部捲動 (`apps/web/app/features/admin/ui.tsx`)**：
+  - 修復 `ReasonDialog` 在內容較長時（如主模型加上 5 組備援共 6 個設定區塊）超出視窗高度、上下裁切且無法捲動導致看不到底部欄位與儲存／取消按鈕的問題。
+  - 改為固定標頭與底部操作列、中間表單區 `min-h-0 flex-1 overflow-y-auto overscroll-contain` 獨立捲動，開啟時鎖定背景頁面捲動，並新增 `size="md" | "lg"`（`max-w-2xl`）寬度選項。
+  - 改用 `closeRef` 避免父元件重繪時重跑 `useEffect` 造成打字途中備註被清空與焦點跳回底部；當對話框內含子表單時改以 `preventScroll: true` 聚焦第一個可見欄位。
+- **系統設定長表單加寬 (`apps/web/app/routes/admin/settings.tsx`)**：
+  - 為「配置 LLM 模型與 API Key」與「配置第三方通知 Webhook」對話框套用 `size="lg"`，改善兩欄 Base URL / Model 輸入框截斷問題。
+
+---
+
 ## [2026-11-29] — 修復 Hacker News RSS (`news.ycombinator.com/rss`) 持續 HTTP 419 抓取失敗
 
 - **自動降級無 `Mozilla/5.0` 前綴的爬蟲 User-Agent (`packages/backend/src/lib/http-fetch.ts`)**：

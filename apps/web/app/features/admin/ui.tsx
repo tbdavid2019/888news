@@ -273,6 +273,7 @@ export function ReasonDialog({
   confirmLabel,
   danger,
   requireReason = false,
+  size = "md",
   children,
   onClose,
   onSubmit,
@@ -284,6 +285,7 @@ export function ReasonDialog({
   confirmLabel?: string;
   danger?: boolean;
   requireReason?: boolean;
+  size?: "md" | "lg";
   children?: ReactNode;
   onClose: () => void;
   onSubmit: (reason: string) => Promise<boolean | void> | boolean | void;
@@ -293,17 +295,35 @@ export function ReasonDialog({
   const labelConfirm = confirmLabel ?? t("admin.reason_dialog.confirm");
   const [reason, setReason] = useState("");
   const ref = useRef<HTMLTextAreaElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
+  const hasChildren = Boolean(children);
+
   useEffect(() => {
     if (!open) return;
     setReason("");
-    const t = setTimeout(() => ref.current?.focus(), 60);
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const prevOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    const timer = setTimeout(() => {
+      if (hasChildren) {
+        const firstField = bodyRef.current?.querySelector<HTMLElement>("input:not(:disabled), select:not(:disabled), textarea:not(:disabled)");
+        (firstField ?? ref.current)?.focus({ preventScroll: true });
+      } else {
+        ref.current?.focus({ preventScroll: true });
+      }
+    }, 60);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeRef.current();
+    };
     window.addEventListener("keydown", onKey);
     return () => {
-      clearTimeout(t);
+      clearTimeout(timer);
       window.removeEventListener("keydown", onKey);
+      document.documentElement.style.overflow = prevOverflow;
     };
-  }, [open, onClose]);
+  }, [open, hasChildren]);
+
   return (
     <AnimatePresence>
       {open && (
@@ -316,7 +336,7 @@ export function ReasonDialog({
             animate={{ y: 0, scale: 1, opacity: 1 }}
             exit={{ y: 10, scale: 0.98, opacity: 0 }}
             transition={{ duration: 0.22, ease: [0.25, 1, 0.5, 1] }}
-            className="relative w-full max-w-lg rounded-sheet bg-raised p-5 shadow-2xl ring-1 ring-line-strong"
+            className={`relative flex max-h-[calc(100dvh-1.5rem)] w-full ${size === "lg" ? "max-w-2xl" : "max-w-lg"} flex-col overflow-hidden rounded-sheet bg-raised shadow-2xl ring-1 ring-line-strong sm:max-h-[calc(100dvh-3rem)]`}
             onSubmit={async (e) => {
               e.preventDefault();
               if (requireReason && !reason.trim()) return;
@@ -324,15 +344,19 @@ export function ReasonDialog({
               if (closed !== false) onClose();
             }}
           >
-            <h2 className="text-[16px] font-semibold text-ink">{title}</h2>
-            {description && <div className="mt-1.5 text-[13px] leading-relaxed text-ink-3">{description}</div>}
-            {children && <div className="mt-4 space-y-3">{children}</div>}
-            <div className="mt-4">
-              <Field label={requireReason ? t("admin.reason_dialog.label") : t("admin.reason_dialog.note_label")}>
-                <Textarea ref={ref} value={reason} onChange={(e) => setReason(e.target.value)} placeholder={t("admin.reason_dialog.placeholder")} rows={2} />
-              </Field>
+            <div className={`shrink-0 px-5 pt-5 ${hasChildren ? "border-b border-line pb-3.5" : "pb-2"}`}>
+              <h2 className="text-[16px] font-semibold text-ink">{title}</h2>
+              {description && <div className="mt-1.5 text-[13px] leading-relaxed text-ink-3">{description}</div>}
             </div>
-            <div className="mt-5 flex justify-end gap-2">
+            <div ref={bodyRef} className={`min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 ${hasChildren ? "space-y-4 py-4" : "py-2"}`}>
+              {children && <div className="space-y-3">{children}</div>}
+              <div>
+                <Field label={requireReason ? t("admin.reason_dialog.label") : t("admin.reason_dialog.note_label")}>
+                  <Textarea ref={ref} value={reason} onChange={(e) => setReason(e.target.value)} placeholder={t("admin.reason_dialog.placeholder")} rows={2} />
+                </Field>
+              </div>
+            </div>
+            <div className={`shrink-0 flex justify-end gap-2 px-5 ${hasChildren ? "border-t border-line bg-raised py-3.5" : "pb-5 pt-3"}`}>
               <Button tone="ghost" onClick={onClose}>{t("admin.reason_dialog.cancel")}</Button>
               <Button type="submit" tone={danger ? "danger" : "primary"} busy={busy} disabled={requireReason && !reason.trim()}>
                 {labelConfirm}
