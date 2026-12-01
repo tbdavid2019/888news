@@ -93,6 +93,9 @@ function Hero({ d, now, meta }: { d: LoaderData; now: number; meta: MonitorPlatf
   const shell = "cr-wash grid items-center gap-5 rounded-sheet border border-line-strong p-4 sm:p-6 lg:grid-cols-2 lg:gap-8 lg:p-8";
   if (!e) {
     const last = d.lastLanded;
+    const lastDate = last ? (last.occurredOn ?? (last.confirmedAt ?? (last.estimate ?? last.schedule)?.from ?? last.createdAt)?.slice(0, 10) ?? null) : d.stats.lastResetDate;
+    const lastNoun = last?.type === "reset_credit" ? "發重設卡" : "額度重設";
+    const lastVerb = last && last.status !== "confirmed" ? "應已生效" : "確認";
     return (
       <section className={shell} style={{ "--tone": last ? "var(--ok-ink)" : "var(--ink-4)" } as React.CSSProperties}>
         <div className="min-w-0">
@@ -101,7 +104,7 @@ function Hero({ d, now, meta }: { d: LoaderData; now: number; meta: MonitorPlatf
             暫無新的待生效預告
           </p>
           <h2 className="mt-3 text-[20px] font-[650] leading-[1.25] text-ink sm:text-[24px]">
-            {d.stats.lastResetDate ? `上一次額度重設：${monthDay(d.stats.lastResetDate)}確認` : "暫無額度重設記錄"}
+            {lastDate ? `上一次${lastNoun}：${monthDay(lastDate)}${lastVerb}` : "暫無額度重設記錄"}
           </h2>
           <p className="mt-2.5 text-[13px] leading-[1.7] text-ink-3">適用範圍：{scopeText(last, meta)}</p>
           <p className="mt-2 text-[13px] leading-[1.75] text-ink-4">{meta.disclaimer}</p>

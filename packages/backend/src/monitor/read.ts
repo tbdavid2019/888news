@@ -64,14 +64,55 @@ interface LinkRow {
 
 export type PresentationStatus = "announced" | "in_progress" | "confirmed" | "expired_unconfirmed" | "likely_completed";
 
-export function presentationStatus(e: Pick<EventRow, "status" | "estimate" | "schedule" | "presentation">, now: number): PresentationStatus {
+export function presentationStatus(
+  e: Pick<EventRow, "status" | "estimate" | "schedule" | "presentation"> & { created_at?: Date | string | null },
+  now: number,
+): PresentationStatus {
   if (e.status === "confirmed") return "confirmed";
-  if (e.presentation?.inProgress) return "in_progress";
   const window = e.estimate ?? e.schedule;
-  if (!window) return "announced";
+  if (!window) {
+    if (e.presentation?.inProgress) {
+      const reported = e.presentation.reportedAt ? Date.parse(e.presentation.reportedAt) : NaN;
+      if (Number.isFinite(reported) && now >= reported + 24 * 3600_000) return "likely_completed";
+      return "in_progress";
+    }
+    const created = e.created_at instanceof Date ? e.created_at.getTime() : Date.parse(String(e.created_at ?? ""));
+    if (Number.isFinite(created) && now >= created + 36 * 3600_000) return "likely_completed";
+    return "announced";
+  }
   const through = Date.parse(window.through);
-  if (now < through) return "announced";
+  if (now < through) return e.presentation?.inProgress ? "in_progress" : "announced";
   return now < through + LIKELY_COMPLETED_AFTER_MS ? "expired_unconfirmed" : "likely_completed";
+}
+
+/**
+ * Picks the current pending event for the monitor hero, ignoring older unconfirmed events of the
+ * same type once a newer confirmation has already landed.
+ */
+export function selectPendingEvent<
+  T extends {
+    type: EventRow["type"];
+    status: EventRow["status"];
+    confirmedAt: string | null;
+    updatedAt: string | null;
+    createdAt: string | null;
+    presentation: { status: PresentationStatus } | null;
+  },
+>(events: T[]): T | null {
+  const lastConfirmedAt = new Map<EventRow["type"], number>();
+  for (const e of events) {
+    if (e.status !== "confirmed") continue;
+    const t = Date.parse(e.confirmedAt ?? e.updatedAt ?? e.createdAt ?? "");
+    if (Number.isFinite(t) && t > (lastConfirmedAt.get(e.type) ?? -Infinity)) lastConfirmedAt.set(e.type, t);
+  }
+  return (
+    events.find((e) => {
+      if (!e.presentation || !["announced", "in_progress", "expired_unconfirmed"].includes(e.presentation.status)) return false;
+      const newerConfirm = lastConfirmedAt.get(e.type);
+      const eventAt = Date.parse(e.updatedAt ?? e.createdAt ?? "");
+      return !(newerConfirm !== undefined && Number.isFinite(eventAt) && newerConfirm > eventAt);
+    }) ?? null
+  );
 }
 
 /**
@@ -300,7 +341,7 @@ export async function codexResetPage(now = Date.now(), platform: MonitorPlatform
   const intervals = recentResetDays.slice(1).map((d, i) => Math.round((Date.parse(d) - Date.parse(recentResetDays[i]!)) / 86400_000));
   const sorted = [...intervals].sort((a, b) => a - b);
   const median = sorted.length ? (sorted.length % 2 ? sorted[(sorted.length - 1) / 2]! : (sorted[sorted.length / 2 - 1]! + sorted[sorted.length / 2]!) / 2) : null;
-  const pending = snap.events.find((e) => e.presentation && ["announced", "in_progress", "expired_unconfirmed"].includes(e.presentation.status));
+  const pending = selectPendingEvent(snap.events);
   const [author] = await sql<{ avatar: string | null }[]>`
     SELECT x_post->>'avatarUrl' AS avatar FROM articles
     WHERE lower(x_post->>'handle') = lower(${meta.primaryAuthor}) AND x_post->>'avatarUrl' IS NOT NULL
@@ -337,9 +378,9 @@ export async function codexResetPage(now = Date.now(), platform: MonitorPlatform
 /** Cheap version probe for the page's foreground polling. */
 export async function codexResetVersion(now = Date.now(), platform: MonitorPlatformId = "codex") {
   // Keep clock-driven transitions in the hash, without loading posts, citations, calendars or avatars.
-  type VersionEvent = Pick<EventRow, "id" | "updated_at" | "status" | "estimate" | "schedule" | "presentation">;
+  type VersionEvent = Pick<EventRow, "id" | "updated_at" | "created_at" | "status" | "estimate" | "schedule" | "presentation">;
   const [events, [outage], [state]] = await Promise.all([
-    sql<VersionEvent[]>`SELECT id, updated_at, status, estimate, schedule, presentation
+    sql<VersionEvent[]>`SELECT id, updated_at, created_at, status, estimate, schedule, presentation
       FROM monitor_events WHERE platform = ${platform} AND NOT withdrawn ORDER BY updated_at DESC, id ASC`,
     sql<{ id: string }[]>`SELECT id FROM monitor_posts WHERE platform = ${platform} AND outage IS NOT NULL AND outage <> 'null'::jsonb
       AND published_at >= ${new Date(now - OUTAGE_VISIBLE_MS)} ORDER BY published_at DESC, id COLLATE "C" ASC LIMIT 1`,

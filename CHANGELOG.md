@@ -2,6 +2,17 @@
 
 本專案遵循語意化版本（Semantic Versioning）與時序更新原則，記錄所有架構升級、功能迭代、UI/UX 優化與 Bug 修復。
 
+## [2026-12-01] — 修復重設監控頁面卡在舊「正在發放」事件且主卡片標題不一致問題
+
+- **修正在途事件（`inProgress`）隨時間窗正常過期 (`packages/backend/src/monitor/read.ts`)**：
+  - 修復 `presentationStatus` 在檢查 `estimate.through` 與 `LIKELY_COMPLETED_AFTER_MS` 之前直接回傳 `"in_progress"` 的問題；已逾預計時間 6 小時的 `inProgress` 事件與缺少時間窗的陳舊未確認事件現會正常轉為 `"expired_unconfirmed"` → `"likely_completed"`，不再永久卡住頁面上方主卡片（例如 11/13 發卡進展壓住 11/26 最新確認發卡）。
+  - 新增 `selectPendingEvent`，當同類型（如 `reset_credit`）已有更新的 `confirmed` 事件時，不再將較早的舊未確認事件作為當前待辦顯示於主卡片；`codexResetVersion` 同步納入 `created_at` 以保持版本雜湊一致。
+- **主卡片無待生效預告時對齊最新生效事件 (`apps/web/app/routes/codex-reset.tsx`)**：
+  - `Hero` 區在無待生效預告時，大標依 `d.lastLanded` 顯示對應類型與日期狀態（如「上一次發重設卡：11月26日確認」），避免右側顯示 11/26 發重設卡原帖而左側卻顯示 10/25 上次額度重設的不一致問題。
+- **補充單元測試 (`tests/monitor-read-status.test.ts`)**：覆蓋 `inProgress` 逾時轉換、無時間窗事件老化與 `selectPendingEvent` 淘汰過期同類待辦之行為。
+
+---
+
 ## [2026-12-01] — 修復後台系統設定對話框（LLM / Webhook）無法捲動與焦點跳動問題
 
 - **對話框支援視窗高度限制與內部捲動 (`apps/web/app/features/admin/ui.tsx`)**：
