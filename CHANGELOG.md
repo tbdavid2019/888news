@@ -2,6 +2,13 @@
 
 本專案遵循語意化版本（Semantic Versioning）與時序更新原則，記錄所有架構升級、功能迭代、UI/UX 優化與 Bug 修復。
 
+## [2026-12-02] — 清理已下線決策引擎（Clef / Jev）遺留的未知回執告警
+
+- **新增資料庫遷移 (`database/migrations/0048_close_retired_decision_receipts.sql`)**：
+  - 將 `57ace9f` 移除決策引擎前遺留在 `receipts` 與 `receipt_attempts` 中 `status = 'unknown'` 的歷史 `clef` / `jev` / `openai-decisions` / `gemini-decisions` 回執自動標記為 `failed` 並補上停用說明，同時清理對應的舊 `budgets` 列，消除每日系統日報重複出現的「11 个付费请求自动重试过一次，结果仍未知」告警。
+
+---
+
 ## [2026-12-01] — 修復重設監控頁面卡在舊「正在發放」事件且主卡片標題不一致問題
 
 - **修正在途事件（`inProgress`）隨時間窗正常過期 (`packages/backend/src/monitor/read.ts`)**：
