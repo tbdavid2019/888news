@@ -2,6 +2,13 @@
 
 本專案遵循語意化版本（Semantic Versioning）與時序更新原則，記錄所有架構升級、功能迭代、UI/UX 優化與 Bug 修復。
 
+## [2026-12-07] — 安全依賴更新（`dompurify` 3.5.1、`cross-spawn` 7.1.2）
+
+- **合併 Dependabot PR #10 (`package-lock.json`)**：將 `dompurify` 由 `3.4.17` 升級至 `3.5.1`，修復高／中風險 `SAFE_FOR_TEMPLATES` 繞過漏洞（Dependabot #73、#74）。
+- **修復 `cross-spawn` 安全漏洞 (`package-lock.json`)**：將 `cross-spawn` 由 `7.0.6` 升級至 `7.1.2`，修復 Windows 命令／參數注入漏洞（Dependabot #75、#76、#77）；`npm audit` 回報 0 vulnerabilities。
+
+---
+
 ## [2026-12-02] — 清理已下線決策引擎（Clef / Jev）遺留的未知回執告警
 
 - **新增資料庫遷移 (`database/migrations/0048_close_retired_decision_receipts.sql`)**：
