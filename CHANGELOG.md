@@ -2,6 +2,12 @@
 
 本專案遵循語意化版本（Semantic Versioning）與時序更新原則，記錄所有架構升級、功能迭代、UI/UX 優化與 Bug 修復。
 
+## [2026-12-14] — 分析追蹤器由 Flow 改為 InsightFlare
+
+- **更換追蹤器 (`apps/web/app/root.tsx`)**：移除舊 Flow 追蹤 script，改用 InsightFlare（siteId `a88aea65-eea9-4ea1-aae2-01883c0a07b5`）。
+
+---
+
 ## [2026-12-07] — 安全依賴更新（`dompurify` 3.5.1、`cross-spawn` 7.1.2）
 
 - **合併 Dependabot PR #10 (`package-lock.json`)**：將 `dompurify` 由 `3.4.17` 升級至 `3.5.1`，修復高／中風險 `SAFE_FOR_TEMPLATES` 繞過漏洞（Dependabot #73、#74）。
