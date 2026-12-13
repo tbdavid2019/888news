@@ -7,7 +7,7 @@ export interface GarrulEmbedConfig {
   lang?: string;
 }
 
-export const DEFAULT_GARRUL_API = "https://garrul.ai360.workers.dev";
+export const DEFAULT_GARRUL_API = "https://garrul.raspy-salad-a4b7.workers.dev";
 export const GARRUL_SCRIPT_ID = "garrul-embed-script";
 
 /**
