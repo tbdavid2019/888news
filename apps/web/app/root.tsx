@@ -86,7 +86,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta name="application-name" content={SITE.name} />
         {/* Google tag (gtag.js) */}
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-FYPFFMVB2F" />
-        <script defer src="https://insightflare.raspy-salad-a4b7.workers.dev/script.js?siteId=a88aea65-eea9-4ea1-aae2-01883c0a07b5" />
+        <script defer src="https://888ga.joinit.tw/script.js?siteId=a88aea65-eea9-4ea1-aae2-01883c0a07b5" />
         <script
           dangerouslySetInnerHTML={{
             __html: `

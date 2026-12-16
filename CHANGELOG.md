@@ -2,6 +2,12 @@
 
 本專案遵循語意化版本（Semantic Versioning）與時序更新原則，記錄所有架構升級、功能迭代、UI/UX 優化與 Bug 修復。
 
+## [2026-12-16] — 切換 InsightFlare 追蹤器網域至 `888ga.joinit.tw`
+
+- **更新追蹤器網域 (`apps/web/app/root.tsx`)**：將 InsightFlare script 網域由 `https://insightflare.raspy-salad-a4b7.workers.dev` 更新為自訂網域 `https://888ga.joinit.tw`（siteId `a88aea65-eea9-4ea1-aae2-01883c0a07b5`），避免 `*.workers.dev` 遭到阻斷。
+
+---
+
 ## [2026-12-14] — 更新 Garrul 留言系統後端位址
 
 - **更新留言嵌入 API (`apps/web/app/components/comments/comments-helper.ts`)**：將 `DEFAULT_GARRUL_API` 由舊的 `https://garrul.ai360.workers.dev` 更新為新的 Cloudflare Worker 實例 `https://garrul.raspy-salad-a4b7.workers.dev`。
