@@ -97,23 +97,6 @@ services:
     depends_on:
       - web
 
-  watchtower:
-    image: containrrr/watchtower
-    container_name: 888news-watchtower
-    restart: unless-stopped
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-      - ${HOME}/.docker/config.json:/config.json:ro
-    environment:
-      - WATCHTOWER_CLEANUP=true
-      - WATCHTOWER_LABEL_ENABLE=true
-      - WATCHTOWER_SCOPE=888news
-      - WATCHTOWER_ROLLING_RESTART=true
-      - WATCHTOWER_POLL_INTERVAL=600
-      - WATCHTOWER_TIMEOUT=210s
-      - WATCHTOWER_INCLUDE_RESTARTING=true
-      - TZ=Asia/Taipei
-
 volumes:
   db: {}
   data: {}

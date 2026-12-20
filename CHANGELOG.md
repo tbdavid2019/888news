@@ -2,6 +2,12 @@
 
 本專案遵循語意化版本（Semantic Versioning）與時序更新原則，記錄所有架構升級、功能迭代、UI/UX 優化與 Bug 修復。
 
+## [2026-12-20] — 移除 `docker-compose.yml` 內建的舊版 Watchtower
+
+- **解耦部署策略 (`docker-compose.yml`, `docs/deploy.md`)**：移除內建且已停更的 `containrrr/watchtower` 服務，保留 `com.centurylinklabs.watchtower.enable=true` 與 `scope=888news` label，改由宿主機外部統一以 `ghcr.io/nicholas-fedor/watchtower:latest` 管理自動更新。
+
+---
+
 ## [2026-12-20] — `.gitignore` 加入 `*.local.md`
 
 - **本地筆記忽略規則 (`.gitignore`)**：新增 `*.local.md`，避免本地部署筆記誤入 Git 版本控制。
