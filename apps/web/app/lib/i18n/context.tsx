@@ -1,9 +1,10 @@
-import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { Locale, TranslationKey } from "./types.ts";
 import { zhTW } from "./locales/zh-TW.ts";
 import { en } from "./locales/en.ts";
 import { zhCN } from "./locales/zh-CN.ts";
 import { AutoTraditionalConverter } from "./AutoConverter.tsx";
+import { parseCookieLocale } from "./detect.ts";
 
 
 const DICTIONARIES: Record<Locale, Record<TranslationKey, string>> = {
@@ -29,8 +30,27 @@ export function LocaleProvider({
 }) {
   const [locale, setLocaleState] = useState<Locale>(initialLocale);
 
+  // Reconcile against cookie/localStorage on mount in case a CDN/proxy returned cached HTML from another locale.
+  useEffect(() => {
+    const cookieLocale = parseCookieLocale(document.cookie);
+    let stored: Locale | null = null;
+    try {
+      const raw = localStorage.getItem("site_locale");
+      if (raw === "zh-TW" || raw === "zh-CN" || raw === "en") stored = raw;
+    } catch {
+      // ignore storage failure
+    }
+    const preferred = cookieLocale ?? stored;
+    if (preferred && preferred !== locale) {
+      document.cookie = `site_locale=${encodeURIComponent(preferred)}; path=/; max-age=31536000; SameSite=Lax`;
+      document.documentElement.lang = preferred;
+      setLocaleState(preferred);
+    }
+  }, []);
+
   const setLocale = (newLocale: Locale) => {
     setLocaleState(newLocale);
+    document.documentElement.lang = newLocale;
     // Write cookie for SSR (expires in 1 year)
     document.cookie = `site_locale=${encodeURIComponent(newLocale)}; path=/; max-age=31536000; SameSite=Lax`;
     try {
@@ -38,7 +58,7 @@ export function LocaleProvider({
     } catch {
       // ignore storage failure
     }
-    // Reload page to re-run SSR loaders with new cookie
+    // Reload page to re-run SSR loaders with the fresh cookie (bypassing stale cache).
     window.location.reload();
   };
 

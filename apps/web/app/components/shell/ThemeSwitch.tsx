@@ -5,8 +5,8 @@ import { resolvedTheme, setThemePreference, useThemePreference, type ThemePrefer
 
 type Choice = "dark" | "system" | "light";
 
-/** Three-way appearance switch (dark / follow the system / light) with a sliding thumb. */
-export function ThemeSwitch({ className = "" }: { className?: string }) {
+/** Appearance switch: 3-way segmented pill (default) or compact single-button cycle (icon). */
+export function ThemeSwitch({ className = "", variant = "default" }: { className?: string; variant?: "default" | "icon" }) {
   const pref = useThemePreference();
   const { t } = useI18n();
   const [mounted, setMounted] = useState(false);
@@ -29,6 +29,22 @@ export function ThemeSwitch({ className = "" }: { className?: string }) {
     if (doc.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) doc.startViewTransition(apply);
     else apply();
   };
+
+  if (variant === "icon") {
+    const active = options[index] ?? options[1]!;
+    const next = options[(index + 1) % options.length]!;
+    return (
+      <button
+        type="button"
+        onClick={() => choose(next.key)}
+        title={`${t("settings.theme")}：${active.label}（點擊切換為${next.label}）`}
+        aria-label={`${t("settings.theme")}：${active.label}，切換為${next.label}`}
+        className={`flex size-8 shrink-0 items-center justify-center rounded-full border border-line bg-bg-sunk text-ink-2 transition-colors hover:border-line-strong hover:bg-surface hover:text-ink ${className}`}
+      >
+        {active.icon}
+      </button>
+    );
+  }
 
   return (
     <div role="radiogroup" aria-label={t("settings.appearance")} className={`relative grid h-[34px] grid-cols-3 rounded-full border border-line bg-bg-sunk p-[3px] ${className}`}>

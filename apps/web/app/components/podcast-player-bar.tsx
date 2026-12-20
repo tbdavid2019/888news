@@ -94,7 +94,7 @@ export const PodcastPlayerBar: FC<PodcastPlayerBarProps> = ({ episode, onClose }
 
   return (
     <div
-      className="fixed inset-x-0 bottom-[calc(54px+env(safe-area-inset-bottom))] z-50 border-t border-line bg-surface/95 backdrop-blur-md px-3 py-2 shadow-pop sm:px-6 lg:bottom-0 lg:left-[180px] lg:pb-[calc(0.625rem+env(safe-area-inset-bottom))]"
+      className="fixed inset-x-0 bottom-[calc(54px+env(safe-area-inset-bottom))] z-50 border-t border-line bg-surface/95 backdrop-blur-md px-3 py-2 shadow-pop sm:px-6 lg:bottom-0 lg:left-[192px] lg:pb-[calc(0.625rem+env(safe-area-inset-bottom))]"
       role="region"
       aria-label="音訊播放器"
     >

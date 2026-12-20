@@ -6,6 +6,7 @@ import type { Route } from "./+types/layout";
 import { RingMark } from "../../components/Logo";
 import { NavigationProgress } from "../../components/shell/Chrome";
 import { LanguageSwitch } from "../../components/shell/LanguageSwitch";
+import { ThemeSwitch } from "../../components/shell/ThemeSwitch";
 import type { AdminMe } from "../../features/admin/action";
 import { Toaster } from "../../features/admin/toast";
 import { adminGet } from "../../lib/admin.server";
@@ -106,15 +107,18 @@ export default function AdminLayout({ loaderData }: Route.ComponentProps) {
             </div>
           ))}
         </nav>
-        <div className="mt-3 border-t border-line px-2 pt-3 text-[12.5px] text-ink-3">
-          <LanguageSwitch className="mb-3" />
-          <div className="flex items-center justify-between gap-2">
+        <div className="mt-3 space-y-2 border-t border-line px-1 pt-2.5 text-[12.5px] text-ink-3">
+          <div className="flex items-center gap-1.5">
+            <LanguageSwitch variant="compact" className="min-w-0 flex-1" />
+            <ThemeSwitch variant="icon" />
+          </div>
+          <div className="flex items-center justify-between gap-2 px-1">
             <span className="truncate">{me.name}</span>
             {me.dev && <span className="rounded bg-amber/15 px-1.5 text-[11px] font-medium text-amber">{t("admin.dev_tag")}</span>}
+            <form method="post" action="/api/auth/logout" className="shrink-0">
+              <button type="submit" className="text-ink-4 hover:text-ink-2">{t("admin.sign_out")}</button>
+            </form>
           </div>
-          <form method="post" action="/api/auth/logout" className="mt-1.5">
-            <button type="submit" className="text-ink-4 hover:text-ink-2">{t("admin.sign_out")}</button>
-          </form>
         </div>
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">

@@ -310,7 +310,7 @@ export function PwaAutoPrompt() {
 /**
  * Sidebar button to manually open PWA install modal
  */
-export function SidebarPwaInstall() {
+export function SidebarPwaInstall({ variant = "default" }: { variant?: "default" | "icon" }) {
   const { t } = useI18n();
   const [standalone, setStandalone] = useState(false);
 
@@ -319,6 +319,20 @@ export function SidebarPwaInstall() {
   }, []);
 
   if (standalone) return null;
+
+  if (variant === "icon") {
+    return (
+      <button
+        type="button"
+        onClick={triggerPwaInstallModal}
+        title={t("nav.install_app")}
+        aria-label={t("nav.install_app")}
+        className="flex size-8 shrink-0 items-center justify-center rounded-full border border-line bg-bg-sunk text-ink-3 transition-colors hover:border-line-strong hover:bg-surface hover:text-accent"
+      >
+        <IconDownload size={14} />
+      </button>
+    );
+  }
 
   return (
     <button

@@ -92,11 +92,22 @@ function pageCache(req: import("node:http").IncomingMessage, res: import("node:h
     const outgoing = typeof messageOrHeaders === "string" ? headers : messageOrHeaders;
     for (const [name, value] of Object.entries(outgoing ?? {})) if (value !== undefined) res.setHeader(name, value);
     const cc = String(res.getHeader("Cache-Control") ?? "");
+    const hasLocaleCookie = /(?:^|;\s*)site_locale=(?:zh-TW|zh-CN|en)(?:;|$)/.test(String(req.headers.cookie ?? ""));
     if (!publicRead || status !== 200 || res.hasHeader("Set-Cookie") || !cc || /(?:private|no-store)/i.test(cc)) {
       res.removeHeader("Expires");
       res.setHeader("Cache-Control", "private, no-store");
       res.setHeader("X-Accel-Expires", "0");
+    } else if (hasLocaleCookie) {
+      res.removeHeader("Expires");
+      res.setHeader("Vary", "Cookie, Accept-Language");
+      res.setHeader("Cache-Control", "private, max-age=0, must-revalidate");
+      res.setHeader("X-Accel-Expires", "0");
     } else {
+      const existingVary = String(res.getHeader("Vary") ?? "");
+      const varyParts = new Set(existingVary.split(",").map((v) => v.trim().toLowerCase()).filter(Boolean));
+      varyParts.add("cookie");
+      varyParts.add("accept-language");
+      res.setHeader("Vary", [...varyParts].join(", "));
       const now = new Date();
       const nowSeconds = Math.floor(now.getTime() / 1000);
       const sharedSeconds = Number(cc.match(/(?:^|,)\s*s-maxage=(\d+)/i)?.[1] ?? 0);

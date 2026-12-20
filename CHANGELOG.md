@@ -2,6 +2,18 @@
 
 本專案遵循語意化版本（Semantic Versioning）與時序更新原則，記錄所有架構升級、功能迭代、UI/UX 優化與 Bug 修復。
 
+## [2026-12-20] — 修復繁體切換卡死 bug 與緊湊重設側邊欄
+
+- **修復無法切換繁體中文 (`apps/web/server.ts`, `apps/web/app/lib/i18n/context.tsx`, `apps/web/app/components/shell/LanguageSwitch.tsx`)**：
+  - 根因：反向代理依 URL 快取公開頁面（`public, max-age=59` 且無 `Vary: Cookie`），使用者點選「繁」重新整理時仍收到舊語系 HTML，而 `LocaleProvider` 未比對 `document.cookie` / `localStorage` 導致卡死在舊語系。
+  - `server.ts` 對公開回應加上 `Vary: Cookie, Accept-Language`；偵測到 `site_locale` cookie 時改回 `private, max-age=0, must-revalidate` 與 `X-Accel-Expires: 0`，避免代理快取跨語系污染。
+  - `LocaleProvider` 掛載時自動對齊 `site_locale` cookie / `localStorage` 並同步 `document.documentElement.lang`；`LanguageSwitch` 移除阻擋重試的 `locale !== o.key` 條件。
+- **重設側邊欄佈局 (`Sidebar.tsx`, `admin/layout.tsx`, `LanguageSwitch.tsx`, `ThemeSwitch.tsx`, `PwaInstall.tsx`, `podcast-player-bar.tsx`)**：
+  - 左上角改為緊湊水平標誌（`26px` Logo + `888news` 站名同行，不再單獨佔據空白高列）。
+  - 底部三列（語言 / 主題 / 安裝）合併為**單一 `32px` 水平工具列**：左側緊湊 `繁 | EN | 簡` 膠囊 + 中間單鍵主題循環圖示 + 右側安裝 App 圖示（側邊欄寬度微調至 `192px`，播放器 `lg:left-[192px]` 同步對齊）；後台側邊欄同步採用單列設計。
+
+---
+
 ## [2026-12-20] — 修復 `tests/analyze.test.ts` 過期簡體提示詞斷言
 
 - **測試修正 (`tests/analyze.test.ts`)**：將已不存在的舊簡體提示詞斷言（`【摘要答案前置规则` / `【标题自洽规则`）更新為符合現行 `industry/prompts/content-understanding.md` 的台灣繁體中文標題與摘要規範斷言（`## 繁體中文標題和摘要` / `一律使用台灣繁體中文`）。
