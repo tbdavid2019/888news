@@ -2,6 +2,7 @@ import { SITE, withSubject } from "@aihot/industry/site";
 import { Link, useLoaderData } from "react-router";
 import type { HotEntryView, HotResponse } from "@aihot/contracts/site";
 import { loadOr404 } from "../lib/api.server";
+import { useI18n } from "../lib/i18n";
 import { pageMeta } from "../lib/seo";
 import { monthDayTime, shortSourceName } from "../lib/format";
 import { Badge } from "../components/ui/Badge";
@@ -225,6 +226,7 @@ function Row({ e }: { e: HotEntryView }) {
 
 export default function HotPage() {
   const { hot } = useLoaderData<typeof loader>();
+  const { locale, t } = useI18n();
   const [lead, ...rest] = hot.entries;
   const runners = rest.slice(0, 2);
   const others = rest.slice(2);
@@ -237,10 +239,14 @@ export default function HotPage() {
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-hot opacity-30" />
               <span className="relative inline-flex size-2 rounded-full bg-hot" />
             </span>
-            即時熱度
+            {locale === "en" ? "Live Heat" : locale === "zh-CN" ? "即时热度" : "即時熱度"}
           </div>
-          <h1 className="mt-1.5 text-[24px] font-bold leading-[1.3] tracking-[-0.01em] text-ink lg:text-[26px]">{withSubject("熱點榜")}</h1>
-          <p className="mt-1.5 text-[13.5px] text-ink-3">過去 {hot.windowHours} 小時，資訊圈討論最多的 {hot.entries.length || 10} 件事</p>
+          <h1 className="mt-1.5 text-[24px] font-bold leading-[1.3] tracking-[-0.01em] text-ink lg:text-[26px]">{locale === "en" ? t("nav.hot") : withSubject("熱點榜")}</h1>
+          <p className="mt-1.5 text-[13.5px] text-ink-3">
+            {locale === "en"
+              ? `Top ${hot.entries.length || 10} most-discussed stories in the past ${hot.windowHours} hours`
+              : `過去 ${hot.windowHours} 小時，資訊圈討論最多的 ${hot.entries.length || 10} 件事`}
+          </p>
         </div>
         {hot.computedAt && (
           <p className="text-[12px] text-ink-4">

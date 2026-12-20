@@ -37,9 +37,15 @@ function over(key: string, limit: number, now: number): boolean {
 }
 function tooManyAttempts(ip: string): boolean {
   const now = Date.now();
-  if (attempts.size > 5000) attempts.clear();
+  if (attempts.size > 5000) {
+    for (const [k, times] of attempts) {
+      const fresh = times.filter((t) => now - t < 15 * 60_000);
+      if (fresh.length === 0) attempts.delete(k);
+      else attempts.set(k, fresh);
+    }
+  }
   const perClient = over(`ip:${ip}`, 10, now);
-  return over("all", 50, now) || perClient;
+  return over("all", 200, now) || perClient;
 }
 
 const loginPage = (returnTo: string, error?: string) => `/admin/login?${new URLSearchParams({ return: safeReturn(returnTo), ...(error ? { error } : {}) })}`;
@@ -69,7 +75,7 @@ export function adminHandler(fn: AdminHandler) {
       }
       if ((error as { code?: string }).code === "conflict") return sendProblem(req, reply, { status: 409, code: "conflict", detail: (error as Error).message });
       req.log.error({ err: error, path: req.url.split("?")[0] }, "admin api error");
-      return sendProblem(req, reply, { status: 500, code: "internal_error", detail: String((error as Error).message).slice(0, 300) });
+      return sendProblem(req, reply, { status: 500, code: "internal_error", detail: "Internal server error" });
     }
   };
 }

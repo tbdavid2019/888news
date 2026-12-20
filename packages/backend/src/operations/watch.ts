@@ -1,6 +1,7 @@
 // The worker watchdog, run from the api process: the worker cannot report its own death.
 import { sql } from "../db.ts";
-import { beijingStamp, formatAlert, formatRecovery, sendAlert, type Finding } from "../notify/feishu.ts";
+import { beijingStamp, formatAlert, formatRecovery, type Finding } from "../notify/feishu.ts";
+import { dispatchAlert } from "../notify/dispatch.ts";
 
 async function readSetting<T>(key: string): Promise<T | null> {
   const [row] = await sql<{ value: T }[]>`SELECT value FROM settings WHERE key = ${key}`;
@@ -51,7 +52,7 @@ export async function checkWorkerHeartbeat(): Promise<void> {
   const msg = stale
     ? formatAlert({ ...WORKER_DOWN, detail: `worker 心跳停在 ${beijingStamp(hb.updated_at)}；看 worker 的日志（docker compose logs worker）` }, hb.updated_at, Date.now())
     : formatRecovery(WORKER_DOWN.title, new Date(prior?.state === "down" ? prior.since : hb.updated_at), Date.now());
-  await sendAlert(msg.title, msg.lines);
+  await dispatchAlert(msg.title, msg.lines, "now");
 }
 
 export function startWorkerWatchdog(): NodeJS.Timeout {

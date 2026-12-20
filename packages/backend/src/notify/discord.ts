@@ -1,5 +1,6 @@
 import { credential } from "../config.ts";
 import { sql } from "../db.ts";
+import { createSettingsCache } from "../lib/settings-cache.ts";
 
 export interface DiscordEmbed {
   title?: string;
@@ -18,33 +19,31 @@ export interface DiscordMessagePayload {
   embeds?: DiscordEmbed[];
 }
 
-let cachedDbDiscordUrl: string | null | undefined = undefined;
+const discordUrlCache = createSettingsCache<string | null>(30_000);
 
 export function invalidateDiscordCache() {
-  cachedDbDiscordUrl = undefined;
+  discordUrlCache.invalidate();
 }
 
 export async function getDiscordWebhookUrl(): Promise<string | null> {
-  if (cachedDbDiscordUrl !== undefined) return cachedDbDiscordUrl;
+  const cached = discordUrlCache.get();
+  if (cached !== undefined) return cached;
   try {
     const [row] = await sql<{ value: Record<string, string> }[]>`SELECT value FROM settings WHERE key = 'webhook_channels'`;
     if (row?.value) {
       if (row.value.discordWebhookUrl === "" || row.value.discordWebhookUrl === "disabled") {
-        cachedDbDiscordUrl = null;
-        return null;
+        return discordUrlCache.set(null);
       }
       if (row.value.discordWebhookUrl) {
-        cachedDbDiscordUrl = row.value.discordWebhookUrl;
-        return cachedDbDiscordUrl;
+        return discordUrlCache.set(row.value.discordWebhookUrl);
       }
     }
   } catch {}
-  cachedDbDiscordUrl = credential("integrations", "DISCORD_WEBHOOK_URL") || process.env.DISCORD_WEBHOOK_URL || null;
-  return cachedDbDiscordUrl;
+  return discordUrlCache.set(credential("integrations", "DISCORD_WEBHOOK_URL") || process.env.DISCORD_WEBHOOK_URL || null);
 }
 
 export function isDiscordConfigured(): boolean {
-  return Boolean(cachedDbDiscordUrl || credential("integrations", "DISCORD_WEBHOOK_URL") || process.env.DISCORD_WEBHOOK_URL);
+  return Boolean(discordUrlCache.get() || credential("integrations", "DISCORD_WEBHOOK_URL") || process.env.DISCORD_WEBHOOK_URL);
 }
 
 export async function sendDiscordWebhook(
@@ -57,6 +56,7 @@ export async function sendDiscordWebhook(
   try {
     const res = await fetch(url, {
       method: "POST",
+      redirect: "error",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ username: "888news", ...payload }),
       signal: AbortSignal.timeout(15_000),

@@ -191,14 +191,15 @@ export async function collectFindings(now = Date.now()): Promise<Finding[]> {
 
 const MODEL_STOPS = "用到这家模型的步骤停了（看后台“模型与评测”），新内容可能进不了精选";
 const PROVIDERS: Record<string, { name: string; stops: string; where: string }> = {
-  llm: { name: "默认模型服务", stops: "新文章的精选、摘要、归组和日报停了", where: "模型服务商的控制台" },
-  zhipu: { name: "智谱", stops: MODEL_STOPS, where: "智谱开放平台" },
-  dashscope: { name: "阿里云百炼", stops: MODEL_STOPS, where: "阿里云百炼控制台" },
-  deepseek: { name: "DeepSeek", stops: MODEL_STOPS, where: "DeepSeek 开放平台" },
-  mimo: { name: "小米 MiMo", stops: MODEL_STOPS, where: "小米 MiMo 开放平台" },
-  socialdata: { name: "SocialData", stops: "X（推特）上的新内容收不到", where: "SocialData 后台" },
-  jina: { name: "Jina", stops: "部分文章取不到正文", where: "Jina 后台" },
-  dajiala: { name: "极致了（Dajiala）", stops: "公众号新文章收不到", where: "极致了后台" },
+  llm: { name: "預設模型服務", stops: "新文章的精選、摘要、歸組和日報停了", where: "模型服務商控制台" },
+  fallback_1: { name: "備援模型 1", stops: MODEL_STOPS, where: "後台模型設定" },
+  fallback_2: { name: "備援模型 2", stops: MODEL_STOPS, where: "後台模型設定" },
+  fallback_3: { name: "備援模型 3", stops: MODEL_STOPS, where: "後台模型設定" },
+  fallback_4: { name: "備援模型 4", stops: MODEL_STOPS, where: "後台模型設定" },
+  fallback_5: { name: "備援模型 5", stops: MODEL_STOPS, where: "後台模型設定" },
+  groq: { name: "Groq", stops: MODEL_STOPS, where: "Groq Console" },
+  gemini: { name: "Google Gemini", stops: MODEL_STOPS, where: "Google AI Studio" },
+  openai: { name: "OpenAI", stops: MODEL_STOPS, where: "OpenAI Platform" },
 };
 export const providerName = (service: string) => PROVIDERS[service]?.name ?? service;
 export const providerStops = (service: string) => PROVIDERS[service]?.stops ?? "相关功能停了";
@@ -257,9 +258,12 @@ export async function checkAlerts(now = Date.now()) {
     if (open && now - Date.parse(open.sentAt) <= REPEAT_MS[level]) continue;
     const since = open ? new Date(open.since) : (f.since ?? new Date(now));
     const msg = formatAlert(f, since, now, !!open);
-    await dispatchAlert(msg.title, msg.lines, level);
-    state[f.key] = { title: f.title, level, since: since.toISOString(), sentAt: new Date(now).toISOString() };
-    sent.push(f.key);
+    const result = await dispatchAlert(msg.title, msg.lines, level);
+    const allFailed = result.dispatchedChannels.length === 0 && Object.keys(result.errors).length > 0;
+    if (!allFailed) {
+      state[f.key] = { title: f.title, level, since: since.toISOString(), sentAt: new Date(now).toISOString() };
+      sent.push(f.key);
+    }
   }
   for (const key of Object.keys(state)) {
     if (found.some((f) => f.key === key)) continue;

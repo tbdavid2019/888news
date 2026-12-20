@@ -1,14 +1,16 @@
 import { credential } from "../config.ts";
 import { sql } from "../db.ts";
+import { createSettingsCache } from "../lib/settings-cache.ts";
 
-let cachedTgConfig: { botToken: string | null; chatId: string | null } | undefined = undefined;
+const tgConfigCache = createSettingsCache<{ botToken: string | null; chatId: string | null }>(30_000);
 
 export function invalidateTelegramCache() {
-  cachedTgConfig = undefined;
+  tgConfigCache.invalidate();
 }
 
 export async function getTelegramConfig(): Promise<{ botToken: string | null; chatId: string | null }> {
-  if (cachedTgConfig !== undefined) return cachedTgConfig;
+  const cached = tgConfigCache.get();
+  if (cached !== undefined) return cached;
   let botToken: string | null = null;
   let chatId: string | null = null;
   try {
@@ -27,12 +29,12 @@ export async function getTelegramConfig(): Promise<{ botToken: string | null; ch
   if (chatId === null) {
     chatId = credential("integrations", "TELEGRAM_CHAT_ID") || process.env.TELEGRAM_CHAT_ID || null;
   }
-  cachedTgConfig = { botToken, chatId };
-  return cachedTgConfig;
+  return tgConfigCache.set({ botToken, chatId });
 }
 
 export function isTelegramConfigured(): boolean {
-  if (cachedTgConfig?.botToken && cachedTgConfig?.chatId) return true;
+  const cached = tgConfigCache.get();
+  if (cached?.botToken && cached?.chatId) return true;
   const token = credential("integrations", "TELEGRAM_BOT_TOKEN") || process.env.TELEGRAM_BOT_TOKEN;
   const chat = credential("integrations", "TELEGRAM_CHAT_ID") || process.env.TELEGRAM_CHAT_ID;
   return Boolean(token && chat);
@@ -83,7 +85,8 @@ export async function sendTelegramAlert(
   lines: string[],
   level: "now" | "today" | "digest" = "now",
 ): Promise<{ ok: boolean; error?: string }> {
-  const chatId = credential("integrations", "TELEGRAM_ALERT_CHAT_ID") || credential("integrations", "TELEGRAM_CHAT_ID") || process.env.TELEGRAM_CHAT_ID;
+  const cfg = await getTelegramConfig();
+  const chatId = credential("integrations", "TELEGRAM_ALERT_CHAT_ID") || cfg.chatId;
   if (!chatId) return { ok: false, error: "Telegram chatId not configured" };
 
   const icon = level === "now" ? "🚨" : level === "today" ? "⚠️" : "📋";
@@ -101,7 +104,8 @@ export async function sendTelegramFeedback(fb: {
   screenshotUrl?: string | null;
   createdAt: Date;
 }): Promise<{ ok: boolean; error?: string }> {
-  const chatId = credential("integrations", "TELEGRAM_FEEDBACK_CHAT_ID") || credential("integrations", "TELEGRAM_CHAT_ID") || process.env.TELEGRAM_CHAT_ID;
+  const cfg = await getTelegramConfig();
+  const chatId = credential("integrations", "TELEGRAM_FEEDBACK_CHAT_ID") || cfg.chatId;
   if (!chatId) return { ok: false, error: "Telegram chatId not configured" };
 
   const safeContent = fb.content.length > 3500 ? `${fb.content.slice(0, 3500)}... (內容過長已截斷)` : fb.content;

@@ -3,6 +3,7 @@ import net from "node:net";
 import tls from "node:tls";
 import { config, credential } from "../config.ts";
 import { sql } from "../db.ts";
+import { createSettingsCache } from "../lib/settings-cache.ts";
 
 export interface EmailConfig {
   host: string | null;
@@ -24,10 +25,10 @@ export interface SendMailOptions {
   connect?: (cfg: EmailConfig) => Promise<net.Socket>;
 }
 
-let cachedDbAlertEmailTo: string | null | undefined = undefined;
+const dbAlertEmailToCache = createSettingsCache<string | null>(30_000);
 
 export function invalidateEmailCache() {
-  cachedDbAlertEmailTo = undefined;
+  dbAlertEmailToCache.invalidate();
 }
 
 export function parseEmailList(raw: string | null | undefined): string[] {
@@ -68,33 +69,35 @@ function readEnvEmailConfig(): EmailConfig {
 
 export async function getEmailConfig(): Promise<EmailConfig> {
   const envCfg = readEnvEmailConfig();
-  if (cachedDbAlertEmailTo === undefined) {
+  let dbOverride = dbAlertEmailToCache.get();
+  if (dbOverride === undefined) {
     try {
       const [row] = await sql<{ value: Record<string, string> }[]>`SELECT value FROM settings WHERE key = 'webhook_channels'`;
       if (row?.value && Object.hasOwn(row.value, "alertEmailTo")) {
         const val = row.value.alertEmailTo;
-        cachedDbAlertEmailTo = val === "" || val === "disabled" ? "" : val;
+        dbOverride = dbAlertEmailToCache.set(val === "" || val === "disabled" ? "" : val);
       } else {
-        cachedDbAlertEmailTo = null;
+        dbOverride = dbAlertEmailToCache.set(null);
       }
     } catch {
-      cachedDbAlertEmailTo = null;
+      dbOverride = null;
     }
   }
-  const to = cachedDbAlertEmailTo === ""
+  const to = dbOverride === ""
     ? []
-    : cachedDbAlertEmailTo
-      ? parseEmailList(cachedDbAlertEmailTo)
+    : dbOverride
+      ? parseEmailList(dbOverride)
       : envCfg.to;
   return { ...envCfg, to };
 }
 
 export function isEmailConfigured(): boolean {
   const envCfg = readEnvEmailConfig();
-  const to = cachedDbAlertEmailTo === ""
+  const dbOverride = dbAlertEmailToCache.get();
+  const to = dbOverride === ""
     ? []
-    : cachedDbAlertEmailTo
-      ? parseEmailList(cachedDbAlertEmailTo)
+    : dbOverride
+      ? parseEmailList(dbOverride)
       : envCfg.to;
   return Boolean(envCfg.host && envCfg.from && envCfg.user && envCfg.pass && to.length > 0);
 }
@@ -280,13 +283,19 @@ export async function sendEmailMessage(opts: SendMailOptions): Promise<{ ok: boo
     const ehloHost = config.siteUrl.replace(/^https?:\/\//, "").split("/")[0]?.split(":")[0] || "localhost";
     let ehlo = await client.command(`EHLO ${ehloHost}`, [250]);
 
+    let tlsActive = cfg.secure;
     if (!cfg.secure && !opts.connect && ehlo.lines.some((l) => /STARTTLS/i.test(l))) {
       await client.command("STARTTLS", [220]);
       client = await client.upgradeTls(cfg.host, timeoutMs);
+      tlsActive = true;
       ehlo = await client.command(`EHLO ${ehloHost}`, [250]);
     }
 
     if (cfg.user && cfg.pass) {
+      const isLocalSmtp = /^(localhost|127\.0\.0\.1|::1)$/i.test(cfg.host);
+      if (!tlsActive && !opts.connect && !isLocalSmtp && process.env.SMTP_ALLOW_INSECURE_AUTH !== "true") {
+        throw new Error("Refusing to send SMTP credentials without TLS/STARTTLS (set SMTP_SECURE=true or use a TLS-capable server)");
+      }
       const authCaps = ehlo.lines.find((l) => /^\d{3}[ -]AUTH\b/i.test(l)) ?? "";
       if (/PLAIN/i.test(authCaps) && !/LOGIN/i.test(authCaps)) {
         const token = Buffer.from(`\u0000${cfg.user}\u0000${cfg.pass}`, "utf8").toString("base64");

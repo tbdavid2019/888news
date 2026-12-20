@@ -61,7 +61,7 @@ export default function TopicPage() {
         <p className="mt-1 max-w-[640px] text-[13px] leading-relaxed text-ink-3">{topic.definition}</p>
         <div className="mt-3 flex flex-wrap items-baseline gap-x-5 gap-y-1">
           <span className="text-[12.5px] text-ink-4">
-            <span className="num mr-1 text-[20px] font-bold text-ink">{topic.total.toLocaleString("zh-CN")}</span>條精選
+            <span className="num mr-1 text-[20px] font-bold text-ink">{topic.total.toLocaleString("zh-TW")}</span>條精選
           </span>
           {topic.related.length > 0 && (
             <span className="flex flex-wrap items-center gap-1.5 text-[12.5px]">
@@ -80,7 +80,7 @@ export default function TopicPage() {
         <h2 className="text-[18px] font-bold text-ink">最新精選</h2>
         {items.length > 0 && (
           <span className="num text-[12px] text-ink-4">
-            第 {first}–{last} 條 · 共 {topic.total.toLocaleString("zh-CN")} 條
+            第 {first}–{last} 條 · 共 {topic.total.toLocaleString("zh-TW")} 條
           </span>
         )}
       </div>

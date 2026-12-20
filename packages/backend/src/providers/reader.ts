@@ -160,13 +160,14 @@ export function isNodeLevelFailure(error?: unknown, status?: number | null): boo
   if (status === 429) return true; // Rate limit from reader node
   if (status !== null && status !== undefined) {
     if (status >= 500) return true; // 500, 502, 503, 504: reader node server/gateway error
-    // Client errors: 400, 401, 403, 404, 410, 422: target page or request issue, NOT reader node failure
-    if (status >= 400 && status < 500) return false;
+    // HTTP 200 (e.g. empty body) and 4xx errors reflect the target page or request, not node health.
+    if (status === 200 || (status >= 400 && status < 500)) return false;
   }
   // If no status or network-level error:
   if (error && typeof error === "object") {
     const msg = String((error as any).message || "");
     const code = String((error as any).code || "");
+    if (/blocked|response too large|too many redirects|invalid url/i.test(msg)) return false;
     if (
       code === "ECONNREFUSED" ||
       code === "ENOTFOUND" ||
@@ -179,7 +180,7 @@ export function isNodeLevelFailure(error?: unknown, status?: number | null): boo
       return true;
     }
   }
-  return true;
+  return false;
 }
 
 export function recordNodeFailure(url: string, error?: unknown, status?: number | null, now = Date.now()): void {

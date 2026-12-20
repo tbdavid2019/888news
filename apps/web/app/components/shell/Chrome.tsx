@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { IconArrowUp } from "../icons";
+import { useI18n } from "../../lib/i18n";
 
 /** A thin accent line while a navigation is in flight (shown only if it takes a moment). */
 export function NavigationProgress({ active }: { active: boolean }) {
@@ -32,6 +33,7 @@ export function NavigationProgress({ active }: { active: boolean }) {
 /** Round "back to top" button once the reader has scrolled a screen or so. */
 export function BackToTop() {
   const [shown, setShown] = useState(false);
+  const { t } = useI18n();
   useEffect(() => {
     const onScroll = () => setShown(window.scrollY > window.innerHeight * 1.2);
     onScroll();
@@ -41,9 +43,9 @@ export function BackToTop() {
   return (
     <button
       type="button"
-      aria-label="回到頂部"
+      aria-label={t("nav.back_to_top")}
       onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}
-      className={`fixed bottom-[calc(132px+env(safe-area-inset-bottom))] right-4 z-30 flex size-10 items-center justify-center rounded-full border border-line bg-surface/90 backdrop-blur text-ink-2 shadow-md transition-all duration-200 hover:text-ink lg:bottom-20 lg:right-6 ${
+      className={`fixed bottom-[calc(132px+var(--player-h,0px)+env(safe-area-inset-bottom))] right-4 z-30 flex size-10 items-center justify-center rounded-full border border-line bg-surface/90 backdrop-blur text-ink-2 shadow-md transition-[transform,opacity,color] duration-200 hover:text-ink lg:bottom-[calc(80px+var(--player-h,0px))] lg:right-6 ${
         shown ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0"
       }`}
     >

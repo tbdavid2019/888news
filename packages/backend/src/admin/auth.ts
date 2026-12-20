@@ -180,11 +180,35 @@ export async function endSession(cookieHeader: string | undefined) {
   if (token) await sql`DELETE FROM admin_sessions WHERE id_hash = ${sha256(token)}`;
 }
 
+const SECRET_KEY_RE = /(apikey|api_key|token|secret|password|webhookurl|webhook_url)/i;
+
+/** Recursively redacts secret-bearing fields before persisting or returning audit snapshots. */
+export function redactAuditValue(value: unknown): unknown {
+  if (value === null || value === undefined) return null;
+  if (Array.isArray(value)) return value.map(redactAuditValue);
+  if (typeof value === "object") {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+      if (SECRET_KEY_RE.test(k) && typeof v === "string") {
+        if (v === "" || v === "disabled") out[k] = v;
+        else if (v === "[redacted]" || v.startsWith("***")) out[k] = v;
+        else out[k] = v.length > 4 ? `***${v.slice(-4)}` : "[redacted]";
+      } else {
+        out[k] = redactAuditValue(v);
+      }
+    }
+    return out;
+  }
+  return value;
+}
+
 /** Every manual change: who, when, what, why. */
 export async function audit(actor: string, action: string, subject: string | null, reason: string | null, before: unknown, after: unknown, requestId?: string) {
+  const safeBefore = redactAuditValue(before);
+  const safeAfter = redactAuditValue(after);
   await sql`INSERT INTO audit_log (actor, action, subject, reason, before, after, request_id)
-            VALUES (${actor}, ${action}, ${subject}, ${reason}, ${before === null || before === undefined ? null : sql.json(before as never)},
-                    ${after === null || after === undefined ? null : sql.json(after as never)}, ${requestId ?? null})`;
+            VALUES (${actor}, ${action}, ${subject}, ${reason}, ${safeBefore === null || safeBefore === undefined ? null : sql.json(safeBefore as never)},
+                    ${safeAfter === null || safeAfter === undefined ? null : sql.json(safeAfter as never)}, ${requestId ?? null})`;
 }
 
 export function actorOf(p: AdminPrincipal): string {

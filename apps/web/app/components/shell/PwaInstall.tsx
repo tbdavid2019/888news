@@ -20,8 +20,9 @@ export function isStandalone(): boolean {
 
 export function isPwaPromptDismissed(): boolean {
   if (typeof window === "undefined") return false;
-  // Test hook: URL query param ?pwa or ?install forces showing prompt
-  if (window.location.search.includes("pwa") || window.location.search.includes("install")) {
+  // Explicit test hook: exact ?pwa-prompt parameter opens modal manually.
+  const params = new URLSearchParams(window.location.search);
+  if (params.has("pwa-prompt")) {
     return false;
   }
   try {
@@ -110,21 +111,30 @@ export function PwaAutoPrompt() {
     window.addEventListener("appinstalled", handleAppInstalled);
     window.addEventListener("888news:open-pwa-modal", handleManualOpen);
 
-    // Auto-popup trigger: if not dismissed, pop up after 1.2s
-    let autoTimer: NodeJS.Timeout | null = null;
-    if (!isPwaPromptDismissed()) {
-      autoTimer = setTimeout(() => {
-        setIsOpen(true);
-      }, 1200);
+    // Only auto-open when explicitly requested via ?pwa-prompt (never interrupt first load).
+    const params = new URLSearchParams(window.location.search);
+    if (params.has("pwa-prompt")) {
+      setIsOpen(true);
     }
 
     return () => {
-      if (autoTimer) clearTimeout(autoTimer);
       window.removeEventListener("beforeinstallprompt", handleBeforeInstall);
       window.removeEventListener("appinstalled", handleAppInstalled);
       window.removeEventListener("888news:open-pwa-modal", handleManualOpen);
     };
   }, []);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        recordPwaPromptDismissed();
+        setIsOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isOpen]);
 
   if (alreadyStandalone || !isOpen) return null;
 
@@ -154,13 +164,13 @@ export function PwaAutoPrompt() {
 
   return (
     <div
-      className="fixed inset-0 z-[120] flex items-end sm:items-center justify-center bg-black/65 backdrop-blur-sm p-4 animate-in fade-in duration-200"
+      className="fixed inset-0 z-[120] flex items-end sm:items-center justify-center bg-black/65 backdrop-blur-sm p-4 anim-fade-in"
       onClick={(e) => {
         if (e.target === e.currentTarget) handleDismiss();
       }}
     >
       <div
-        className="w-full max-w-[420px] rounded-2xl border border-line bg-surface p-5 sm:p-6 shadow-2xl space-y-4 animate-in slide-in-from-bottom-4 duration-300"
+        className="w-full max-w-[420px] rounded-2xl border border-line bg-surface p-5 sm:p-6 shadow-2xl space-y-4 anim-sheet-in"
         role="dialog"
         aria-modal="true"
         aria-labelledby="pwa-install-title"
@@ -175,10 +185,10 @@ export function PwaAutoPrompt() {
             />
             <div>
               <h3 id="pwa-install-title" className="font-bold text-ink text-[17px] leading-tight">
-                {locale === "en" ? "Install 888news App" : "安裝 888news App"}
+                {locale === "en" ? "Install 888news App" : locale === "zh-CN" ? "安装 888news App" : "安裝 888news App"}
               </h3>
               <p className="text-[12.5px] text-ink-3 mt-0.5">
-                {locale === "en" ? "Add to Home Screen · Distraction-free Reading" : "加到主畫面 · 獨立全螢幕流暢閱讀"}
+                {locale === "en" ? "Add to Home Screen · Distraction-free Reading" : locale === "zh-CN" ? "加到主屏幕 · 独立全屏流畅阅读" : "加到主畫面 · 獨立全螢幕流暢閱讀"}
               </p>
             </div>
           </div>

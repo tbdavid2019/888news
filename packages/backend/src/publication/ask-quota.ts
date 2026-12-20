@@ -53,10 +53,21 @@ export function normalizeAskModel(rawModel?: string | null, fallbackToDefault = 
 // In-memory fallback in case the database is temporarily unreachable or running in mock tests
 const memoryUsage = new Map<string, { count: number; day: string }>();
 
+const MEMORY_FALLBACK_MAX = 4000;
+
 function cleanupMemoryFallback(currentDay: string) {
   if (memoryUsage.size > 2000) {
     for (const [k, v] of memoryUsage.entries()) {
       if (v.day !== currentDay) memoryUsage.delete(k);
+    }
+  }
+  if (memoryUsage.size > MEMORY_FALLBACK_MAX) {
+    const excess = memoryUsage.size - MEMORY_FALLBACK_MAX;
+    let removed = 0;
+    for (const k of memoryUsage.keys()) {
+      memoryUsage.delete(k);
+      removed += 1;
+      if (removed >= excess) break;
     }
   }
 }
@@ -92,7 +103,8 @@ export async function getAskQuota(ip: string, fingerprint?: string | null): Prom
     for (const row of rows) {
       if (row.count > maxUsed) maxUsed = row.count;
     }
-  } catch {
+  } catch (err) {
+    console.warn("[ask-quota] DB unavailable in getAskQuota, using bounded memory fallback:", err instanceof Error ? err.message : String(err));
     cleanupMemoryFallback(day);
     for (const key of keys) {
       const cached = memoryUsage.get(`${key}:${day}`);

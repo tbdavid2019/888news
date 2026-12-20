@@ -1,6 +1,6 @@
 import { FEATURES } from "@aihot/industry/features";
 import { SITE } from "@aihot/industry/site";
-import { motion } from "motion/react";
+import { motion, MotionConfig } from "motion/react";
 import { NavLink, Outlet, useLocation, useNavigation, type ShouldRevalidateFunction } from "react-router";
 import type { Route } from "./+types/layout";
 import { RingMark } from "../../components/Logo";
@@ -8,7 +8,6 @@ import { NavigationProgress } from "../../components/shell/Chrome";
 import { LanguageSwitch } from "../../components/shell/LanguageSwitch";
 import type { AdminMe } from "../../features/admin/action";
 import { Toaster } from "../../features/admin/toast";
-import { AdminAutoConverter } from "../../features/admin/AdminAutoConverter";
 import { adminGet } from "../../lib/admin.server";
 import { useI18n } from "../../lib/i18n";
 
@@ -34,7 +33,7 @@ function NavItem({ to, label, count, tone }: { to: string; label: string; count?
           {isActive && <motion.span layoutId="admin-nav" className="absolute inset-0 rounded-control bg-surface shadow-sm ring-1 ring-line" transition={{ type: "spring", stiffness: 520, damping: 38 }} />}
           <span className="relative">{label}</span>
           {!!count && (
-            <span className={`num relative min-w-5 rounded-full px-1.5 text-center text-[11px] font-semibold leading-5 ${tone === "bad" ? "bg-hot text-white" : "bg-accent-soft text-accent"}`}>{count}</span>
+            <span className={`num relative min-w-5 rounded-full px-1.5 text-center text-[11px] font-semibold leading-5 ${tone === "bad" ? "bg-hot text-hot-contrast" : "bg-accent-soft text-accent"}`}>{count}</span>
           )}
         </span>
       )}
@@ -58,7 +57,7 @@ export default function AdminLayout({ loaderData }: Route.ComponentProps) {
   const { me, counts } = loaderData;
   const navigation = useNavigation();
   const location = useLocation();
-  const { locale, t } = useI18n();
+  const { t } = useI18n();
 
   const nav: NavGroupDef[] = [
     {
@@ -84,14 +83,18 @@ export default function AdminLayout({ loaderData }: Route.ComponentProps) {
   const flat = nav.flatMap((g) => g.items);
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="flex min-h-dvh bg-bg">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[70] focus:rounded-control focus:bg-surface focus:px-3 focus:py-2">
+        {t("nav.skip_to_content")}
+      </a>
       <NavigationProgress active={navigation.state === "loading"} />
       <aside className="sticky top-0 hidden h-dvh w-[216px] shrink-0 flex-col border-r border-line bg-bg-sunk/50 px-3 py-4 lg:flex">
         <a href="/" className="mb-5 flex items-center gap-2 px-2">
           <RingMark className="size-6 text-accent" />
           <span className="text-[15px] font-semibold tracking-tight text-ink">{SITE.name} {t("admin.title")}</span>
         </a>
-        <nav className="flex-1 space-y-4 overflow-y-auto">
+        <nav aria-label="後台導覽" className="flex-1 space-y-4 overflow-y-auto">
           {nav.map((g) => (
             <div key={g.group}>
               <div className="mb-1 px-3 text-[11.5px] font-medium tracking-wide text-ink-4">{g.group}</div>
@@ -126,7 +129,7 @@ export default function AdminLayout({ loaderData }: Route.ComponentProps) {
               <LanguageSwitch />
             </div>
           </div>
-          <nav className="no-scrollbar flex gap-1 overflow-x-auto px-3 py-2">
+          <nav aria-label="後台行動版導覽" className="scrollbar-none flex gap-1 overflow-x-auto px-3 py-2">
             {flat.map((i) => {
               const active = location.pathname === i.to || location.pathname.startsWith(`${i.to}/`);
               const n = i.count ? counts[i.count] : 0;
@@ -139,12 +142,12 @@ export default function AdminLayout({ loaderData }: Route.ComponentProps) {
             })}
           </nav>
         </div>
-        <main className="min-w-0 flex-1">
+        <main id="main" className="min-w-0 flex-1">
           <Outlet />
         </main>
       </div>
       <Toaster />
-      <AdminAutoConverter locale={locale} />
     </div>
+    </MotionConfig>
   );
 }

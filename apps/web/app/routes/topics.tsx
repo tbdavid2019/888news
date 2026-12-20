@@ -1,5 +1,6 @@
 import { Link, useLoaderData } from "react-router";
 import { apiGet } from "../lib/api.server";
+import { useI18n } from "../lib/i18n";
 import { pageMeta } from "../lib/seo";
 
 interface TopicSummary {
@@ -33,12 +34,17 @@ const GROUPS = [
 
 export default function TopicsPage() {
   const { topics } = useLoaderData<typeof loader>();
+  const { locale, t } = useI18n();
   return (
     <div className="pb-10">
       <header className="pb-2 pt-5 lg:pt-1">
-        <h1 className="text-[24px] font-semibold leading-[1.3] text-ink">按技術與主題瀏覽</h1>
+        <h1 className="text-[24px] font-semibold leading-[1.3] text-ink">{locale === "en" ? t("nav.topics") : locale === "zh-CN" ? "按技术与主题浏览" : "按技術與主題瀏覽"}</h1>
         <p className="mt-1.5 text-[13px] leading-relaxed text-ink-3">
-          按公司與模型、技術方向、內容形態瀏覽 <span className="num">{topics.length}</span> 個主題，持續彙集近期焦點與精選。
+          {locale === "en" ? (
+            <>Browse <span className="num">{topics.length}</span> curated topics by company, field, and format.</>
+          ) : (
+            <>按公司與模型、技術方向、內容形態瀏覽 <span className="num">{topics.length}</span> 個主題，持續彙集近期焦點與精選。</>
+          )}
         </p>
       </header>
       {GROUPS.map((g) => (

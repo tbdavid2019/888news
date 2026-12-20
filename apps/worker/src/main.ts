@@ -56,7 +56,19 @@ const shutdown = async () => {
   stopping = true;
   console.log(JSON.stringify({ level: "info", msg: "worker stopping" }));
   clearInterval(heartbeat);
-  await new Promise<void>((resolve) => askBridge.close(() => resolve()));
+  await Promise.race([
+    new Promise<void>((resolve) => {
+      askBridge.close(() => resolve());
+      if (typeof askBridge.closeIdleConnections === "function") askBridge.closeIdleConnections();
+    }),
+    new Promise<void>((resolve) => {
+      const t = setTimeout(() => {
+        if (typeof askBridge.closeAllConnections === "function") askBridge.closeAllConnections();
+        resolve();
+      }, 5_000);
+      t.unref();
+    }),
+  ]);
   await stopBoss();
   await closeDb();
   process.exit(0);

@@ -102,48 +102,31 @@ export async function computeHotRanking(at = new Date()): Promise<{ id: number; 
   // Merged stories will combine their heat and signals, preventing duplicate entries on the leaderboard.
   const candidatePool = rows.slice(0, 15);
   let mergedAny = false;
-  if (embeddingsAvailable() && candidatePool.length >= 2) {
-    try {
-      const storyVectors = await ensureEmbeddings("story", candidatePool.map((c) => ({ id: String(c.story_id), text: c.title })));
-      for (let i = 0; i < candidatePool.length; i++) {
-        for (let j = i + 1; j < candidatePool.length; j++) {
-          const a = candidatePool[i]!;
-          const b = candidatePool[j]!;
-          const vA = storyVectors.get(String(a.story_id));
-          const vB = storyVectors.get(String(b.story_id));
-          const cosSim = vA && vB ? cosine(vA, vB) : 0;
-          const lexSim = lexicalSimilarity(a.title, b.title);
-          if (cosSim >= 0.70 || lexSim >= 0.28) {
-            try {
-              const consolidations = await consolidate([a.story_id, b.story_id]);
-              if (consolidations.some((c) => c.merge)) {
-                mergedAny = true;
-              }
-            } catch (err) {
-              console.warn(`[HotRanking] Consolidation error between story ${a.story_id} and ${b.story_id}:`, err);
-            }
-          }
-        }
+  if (candidatePool.length >= 2) {
+    let storyVectors: Map<string, number[]> | null = null;
+    if (embeddingsAvailable()) {
+      try {
+        storyVectors = await ensureEmbeddings("story", candidatePool.map((c) => ({ id: String(c.story_id), text: c.title })));
+      } catch (err) {
+        console.warn("[HotRanking] Embedding deduplication check failed, falling back to lexical:", err);
       }
-    } catch (err) {
-      console.warn("[HotRanking] Embedding deduplication check failed, falling back to lexical:", err);
     }
-  }
-
-  if (!mergedAny && candidatePool.length >= 2) {
     for (let i = 0; i < candidatePool.length; i++) {
       for (let j = i + 1; j < candidatePool.length; j++) {
         const a = candidatePool[i]!;
         const b = candidatePool[j]!;
+        const vA = storyVectors?.get(String(a.story_id));
+        const vB = storyVectors?.get(String(b.story_id));
+        const cosSim = vA && vB ? cosine(vA, vB) : 0;
         const lexSim = lexicalSimilarity(a.title, b.title);
-        if (lexSim >= 0.28) {
+        if (cosSim >= 0.70 || lexSim >= 0.28) {
           try {
             const consolidations = await consolidate([a.story_id, b.story_id]);
             if (consolidations.some((c) => c.merge)) {
               mergedAny = true;
             }
           } catch (err) {
-            console.warn(`[HotRanking] Lexical consolidation error between story ${a.story_id} and ${b.story_id}:`, err);
+            console.warn(`[HotRanking] Consolidation error between story ${a.story_id} and ${b.story_id}:`, err);
           }
         }
       }

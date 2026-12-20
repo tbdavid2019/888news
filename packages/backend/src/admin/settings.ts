@@ -7,6 +7,7 @@ import sharp from "sharp";
 import { config, credential } from "../config.ts";
 import { sql } from "../db.ts";
 import { sha256 } from "../lib/ids.ts";
+import { assertPublicUrl } from "../lib/url.ts";
 import { loadContact, type ContactSettings } from "../site/contact.ts";
 import { audit } from "./auth.ts";
 import { invalidateSlackCache, sendSlackAlert } from "../notify/slack.ts";
@@ -165,12 +166,25 @@ export async function saveWebhookSettings(
     if (val !== undefined) {
       const trimmed = (val ?? "").trim();
       if (!trimmed || trimmed === "-") {
-        delete next[key];
+        // Persist explicit "disabled" sentinel so clearing a channel overrides .env fallback.
+        next[key] = "disabled";
       } else {
         next[key] = trimmed;
       }
     }
   };
+
+  const validateWebhookUrl = async (label: string, raw: string | null | undefined) => {
+    const trimmed = (raw ?? "").trim();
+    if (!trimmed || trimmed === "-") return;
+    if (!config.allowPrivateNetworkFetch && !trimmed.startsWith("https://")) {
+      throw new Error(`${label} 必須使用 HTTPS 網址`);
+    }
+    await assertPublicUrl(trimmed, config.allowPrivateNetworkFetch);
+  };
+
+  await validateWebhookUrl("Slack Webhook URL", input.slackWebhookUrl);
+  await validateWebhookUrl("Discord Webhook URL", input.discordWebhookUrl);
 
   updateField("slackWebhookUrl", input.slackWebhookUrl);
   updateField("discordWebhookUrl", input.discordWebhookUrl);
@@ -355,6 +369,12 @@ export async function saveLlmSettings(
       if (trimmed === "-") {
         delete next[k];
       } else if (trimmed) {
+        if (/BaseUrl$/.test(k)) {
+          if (!config.allowPrivateNetworkFetch && !trimmed.startsWith("https://")) {
+            throw new Error(`${k} 必須使用 HTTPS 網址`);
+          }
+          await assertPublicUrl(trimmed, config.allowPrivateNetworkFetch);
+        }
         next[k] = trimmed;
       }
     }

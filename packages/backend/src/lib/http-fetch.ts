@@ -63,7 +63,7 @@ export const DEFAULT_UA = `Mozilla/5.0 (compatible; ${SITE.crawlerName}/1.0; +${
 export const BOT_UA = `${SITE.crawlerName}/1.0 (+${config.siteUrl}/about)`;
 
 function buildHeaders(custom: Record<string, string> | undefined, userAgent: string, forceUa: boolean): Record<string, string> {
-  const out: Record<string, string> = { "accept-language": "zh-CN,zh;q=0.9,en;q=0.8" };
+  const out: Record<string, string> = { "accept-language": "zh-TW,zh;q=0.9,en;q=0.8" };
   let hasCustomUa = false;
   for (const [k, v] of Object.entries(custom ?? {})) {
     if (k.toLowerCase() === "user-agent") {
@@ -143,6 +143,22 @@ export async function guardedFetch(input: string, opts: GuardedFetchOptions = {}
   const first = await fetchWithRedirects(input, opts, route, buildHeaders(opts.headers, DEFAULT_UA, false), signal, canFallback ? 419 : undefined);
   if (first !== null) return first;
   return (await fetchWithRedirects(input, opts, route, buildHeaders(opts.headers, BOT_UA, true), signal))!;
+}
+
+export async function guardedStreamFetch(
+  url: string,
+  init: { method?: string; headers?: Record<string, string>; body?: string; signal?: AbortSignal; redirect?: "error" | "manual" },
+): Promise<Response> {
+  await assertPublicUrl(url, false);
+  const agent = (directAgent ??= new Agent({ connect: { lookup: guardedLookup as never } }));
+  return (await undiciFetch(url, {
+    method: init.method ?? "GET",
+    headers: init.headers,
+    body: init.body,
+    redirect: init.redirect ?? "error",
+    signal: init.signal,
+    dispatcher: agent,
+  })) as unknown as Response;
 }
 
 /** DNS lookup cannot be cancelled, but a timed-out lookup must never continue into a fetch. */

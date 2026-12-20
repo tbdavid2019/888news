@@ -100,7 +100,7 @@ export function HeatChart({ points }: { points: HeatPoint[] }) {
       <div className="relative mt-4">
         <svg
           viewBox={`0 0 ${W} ${H}`}
-          className="block h-auto w-full touch-pan-y select-none outline-none"
+          className="block h-auto w-full touch-pan-y select-none outline-none focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 focus-visible:rounded-control"
           role="img"
           aria-label={`熱度走勢：當前 ${Math.round(last.p!.heat)}，峰值 ${Math.round(peak.p!.heat)}`}
           tabIndex={0}

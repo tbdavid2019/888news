@@ -142,6 +142,25 @@ function FormattedAnswer({ text, sources }: { text: string; sources: Source[] })
 
         return <p key={bIdx} className="whitespace-pre-wrap">{renderInline(trimmed, sources)}</p>;
       })}
+      {sources.length > 0 && (
+        <div className="mt-3 border-t border-line/60 pt-2">
+          <div className="mb-1 text-[11.5px] font-medium text-ink-4">參考來源</div>
+          <ol className="space-y-1 text-[12px] text-ink-3">
+            {sources.slice(0, 6).map((s, idx) => {
+              const href = safeUrl(s.url);
+              if (!href) return null;
+              return (
+                <li key={href + idx} className="truncate">
+                  <span className="mr-1.5 font-mono text-[11px] text-ink-4">[{idx + 1}]</span>
+                  <a href={href} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+                    {s.title || href}
+                  </a>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      )}
     </div>
   );
 }
@@ -333,7 +352,7 @@ export function AskCompanion() {
         data = rawText ? JSON.parse(rawText) : {};
       } catch {
         if (ac.signal.aborted) return;
-        throw new Error(rawText ? rawText.slice(0, 150) : `服務器未回應 (${res.status})`);
+        throw new Error(`無法解析模型服務回應 (HTTP ${res.status})`);
       }
 
       if (!res.ok || !data.models) {
@@ -370,8 +389,6 @@ export function AskCompanion() {
     setRememberKey(cfg.rememberKey);
     setMounted(true);
 
-    void refreshQuota();
-
     if (activeKey.trim()) {
       void fetchModelList(activeKey, cfg.provider, cfg.baseUrl || "", true);
     }
@@ -397,6 +414,11 @@ export function AskCompanion() {
   }, []);
 
   // Debounced auto-fetch on key input
+  useEffect(() => {
+    if (!mounted) return;
+    if (companion.isOpen && !quota) void refreshQuota();
+  }, [companion.isOpen, mounted]);
+
   useEffect(() => {
     if (!mounted) return;
     const trimmed = key.trim();
@@ -749,9 +771,9 @@ export function AskCompanion() {
           type="button"
           onClick={toggleCompanion}
           aria-label="打開 AI 伴隨問答"
-          className="fixed bottom-[calc(76px+env(safe-area-inset-bottom))] right-4 z-40 flex items-center gap-2 rounded-full border border-accent/40 bg-accent px-4 py-2.5 text-white dark:text-gray-950 shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-200 lg:bottom-6 lg:right-6"
+          className="fixed bottom-[calc(76px+var(--player-h,0px)+env(safe-area-inset-bottom))] right-4 z-40 flex items-center gap-2 rounded-full border border-accent/40 bg-accent px-4 py-2.5 text-accent-contrast shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-[transform,box-shadow] duration-200 lg:bottom-[calc(24px+var(--player-h,0px))] lg:right-6"
         >
-          <Bot size={18} className="text-white dark:text-gray-950 shrink-0" />
+          <Bot size={18} className="text-accent-contrast shrink-0" />
           <span className="text-[13.5px] font-semibold tracking-wide hidden sm:inline">AI 伴隨問答</span>
         </button>
       )}
@@ -794,7 +816,8 @@ export function AskCompanion() {
               <button
                 type="button"
                 onClick={() => setShowSettings(!showSettings)}
-                className={`rounded p-1 text-[12px] transition-colors ${showSettings ? "bg-accent text-white dark:text-gray-950" : "text-ink-3 hover:text-ink hover:bg-surface"}`}
+                aria-pressed={showSettings}
+                className={`flex min-h-8 min-w-8 items-center justify-center rounded p-1.5 text-[12px] transition-colors ${showSettings ? "bg-accent text-accent-contrast" : "text-ink-3 hover:text-ink hover:bg-surface"}`}
                 title="模型設定"
                 aria-label="模型設定"
               >
@@ -804,7 +827,7 @@ export function AskCompanion() {
                 <button
                   type="button"
                   onClick={() => { setTurns([]); setQuestion(""); setActiveQuestion(""); }}
-                  className="rounded p-1 text-[12px] text-ink-3 hover:text-ink hover:bg-surface transition-colors"
+                  className="flex min-h-8 min-w-8 items-center justify-center rounded p-1.5 text-[12px] text-ink-3 hover:text-ink hover:bg-surface transition-colors"
                   title="清空對話"
                   aria-label="清空對話"
                 >
@@ -814,7 +837,7 @@ export function AskCompanion() {
               <button
                 type="button"
                 onClick={closeCompanion}
-                className="rounded p-1 text-ink-3 hover:text-ink hover:bg-surface transition-colors ml-0.5"
+                className="ml-0.5 flex min-h-8 min-w-8 items-center justify-center rounded p-1.5 text-ink-3 hover:text-ink hover:bg-surface transition-colors"
                 title="關閉"
                 aria-label="關閉"
               >
@@ -852,13 +875,13 @@ export function AskCompanion() {
                   </p>
                 </div>
               ) : (
-                <div className="rounded-xl bg-emerald-500/10 border border-emerald-500/20 p-2.5 text-[12px] text-ink-2 space-y-1">
-                  <div className="flex items-center justify-between font-semibold text-emerald-600 dark:text-emerald-400">
+                <div className="rounded-xl bg-ok-soft border border-ok/25 p-2.5 text-[12px] text-ink-2 space-y-1">
+                  <div className="flex items-center justify-between font-semibold text-ok-ink">
                     <span className="flex items-center gap-1.5">
                       <ShieldCheck size={13} />
                       <span>自備金鑰 (BYOK) 生效中</span>
                     </span>
-                    <span className="text-[11px] font-normal text-emerald-700 dark:text-emerald-300">無限則暢享</span>
+                    <span className="text-[11px] font-normal text-ok-ink">無限則暢享</span>
                   </div>
                   <p className="text-ink-3 leading-relaxed text-[11.5px]">
                     已啟用您自備的 {PROVIDERS[provider]?.label || provider} 金鑰，不受每日 6 則限制，隱私零落盤。
@@ -866,6 +889,11 @@ export function AskCompanion() {
                 </div>
               )}
 
+              <details open={!isUsingDefault} className="rounded-xl border border-line/70 bg-surface p-2.5">
+                <summary className="cursor-pointer select-none text-[12.5px] font-semibold text-ink-2">
+                  進階：自備 API 金鑰（BYOK）
+                </summary>
+                <div className="mt-2.5 space-y-2.5">
               <div className="grid grid-cols-2 gap-2">
                 <label className="block space-y-1">
                   <span className="text-[12px] text-ink-3">自備服務商</span>
@@ -955,7 +983,7 @@ export function AskCompanion() {
                   )}
 
                   {modelError && (
-                    <div className="rounded bg-red-500/10 px-2 py-1 text-[11.5px] text-red-600 dark:text-red-400 flex items-center justify-between gap-1">
+                    <div className="rounded bg-hot-soft px-2 py-1 text-[11.5px] text-hot flex items-center justify-between gap-1">
                       <span className="inline-flex items-center gap-1">
                         <AlertCircle size={13} className="shrink-0 text-current" />
                         <span>{modelError}</span>
@@ -993,18 +1021,20 @@ export function AskCompanion() {
                   )}
                 </div>
               )}
+                </div>
+              </details>
 
               <div className="flex items-center justify-between pt-1">
                 <button
                   type="button"
                   onClick={() => setShowSettings(false)}
-                  className="rounded bg-accent px-3 py-1 text-[12px] font-semibold text-white dark:text-gray-950 hover:opacity-90 transition-opacity"
+                  className="rounded bg-accent px-3 py-1 text-[12px] font-semibold text-accent-contrast hover:opacity-90 transition-opacity"
                 >
                   確認收起設定
                 </button>
                 <span className="inline-flex items-center gap-1 text-[11px] text-ink-4">
                   <Lock size={12} />
-                  <span>Key 僅存本地，無狀態串流</span>
+                  <span>金鑰僅存本機瀏覽器</span>
                 </span>
               </div>
             </div>
@@ -1140,8 +1170,8 @@ export function AskCompanion() {
 
             {/* Quota Exceeded Prompt Card */}
             {isUsingDefault && quota && (quota.quotaExceeded || quota.remaining <= 0) && (
-              <div className="rounded-xl border border-amber-500/30 bg-amber-500/5 p-3 text-[12.5px] space-y-2">
-                <div className="flex items-center gap-1.5 font-bold text-amber-600 dark:text-amber-400">
+              <div className="rounded-xl border border-amber/30 bg-amber-soft p-3 text-[12.5px] space-y-2">
+                <div className="flex items-center gap-1.5 font-bold text-amber-ink">
                   <AlertCircle size={15} className="shrink-0" />
                   <span>今日免費額度（6則）已全數用完</span>
                 </div>
@@ -1151,7 +1181,7 @@ export function AskCompanion() {
                 <button
                   type="button"
                   onClick={() => setShowSettings(true)}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3 py-1.5 text-[12px] font-semibold text-white dark:text-gray-950 shadow-xs hover:opacity-90 transition-opacity"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3 py-1.5 text-[12px] font-semibold text-accent-contrast shadow-xs hover:opacity-90 transition-opacity"
                 >
                   <Settings size={13} />
                   <span>設定自備金鑰 (BYOK)</span>
@@ -1163,7 +1193,7 @@ export function AskCompanion() {
           {/* Input Footer */}
           <form onSubmit={submit} className="shrink-0 border-t border-line bg-surface p-2.5">
             {error && (
-              <p role="alert" className="mb-1 inline-flex items-center gap-1 text-[12px] text-red-500 font-medium">
+              <p role="alert" className="mb-1 inline-flex items-center gap-1 text-[12px] text-hot font-medium">
                 <AlertCircle size={13} className="shrink-0 text-current" />
                 <span>{error}</span>
               </p>
@@ -1171,7 +1201,9 @@ export function AskCompanion() {
 
             <div className="relative flex items-end gap-1.5">
               <textarea
-                className="w-full resize-none rounded-xl border border-line bg-surface-2 px-3 py-2 text-[13.5px] text-ink outline-none focus:border-accent max-h-24 min-h-[42px] leading-relaxed"
+                aria-label="輸入問題向 AI 伴隨助手發問"
+                disabled={Boolean(isUsingDefault && quota && (quota.quotaExceeded || quota.remaining <= 0))}
+                className="w-full resize-none rounded-xl border border-line bg-surface-2 px-3 py-2 text-[13.5px] text-ink outline-none focus:border-accent max-h-24 min-h-[42px] leading-relaxed disabled:opacity-60"
                 rows={1}
                 maxLength={2000}
                 value={question}
@@ -1209,8 +1241,8 @@ export function AskCompanion() {
               ) : (
                 <button
                   type="submit"
-                  disabled={!question.trim()}
-                  className="shrink-0 rounded-xl bg-accent px-3.5 py-2 text-[13px] font-semibold text-white dark:text-gray-950 shadow-xs hover:opacity-90 disabled:opacity-40 transition-all cursor-pointer disabled:cursor-not-allowed"
+                  disabled={!question.trim() || Boolean(isUsingDefault && quota && (quota.quotaExceeded || quota.remaining <= 0))}
+                  className="shrink-0 rounded-xl bg-accent px-3.5 py-2 text-[13px] font-semibold text-accent-contrast shadow-xs hover:opacity-90 disabled:opacity-40 transition-opacity cursor-pointer disabled:cursor-not-allowed"
                 >
                   發送
                 </button>

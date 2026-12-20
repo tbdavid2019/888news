@@ -330,7 +330,7 @@ export default function ItemPage() {
               href={item.links.original}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-raised px-3 py-1 text-[13px] font-medium text-ink-2 shadow-2xs hover:border-accent hover:text-accent transition-colors"
+              className="group inline-flex items-center gap-1.5 rounded-full border border-line bg-raised px-3 py-1 text-[13px] font-medium text-ink-2 shadow-2xs hover:border-accent hover:text-accent transition-colors"
               title={isX ? "在 X (Twitter) 檢視原始推文" : `前往 ${item.source.name} 閱讀原文`}
             >
               {item.source.iconUrl && !isX && (
@@ -372,15 +372,15 @@ export default function ItemPage() {
           <div className="mt-6 rounded-2xl border border-accent/25 bg-accent/[0.03] p-4 sm:p-5 shadow-xs">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-accent text-white shadow-2xs">
+                <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-contrast shadow-2xs">
                   <Bot size={17} />
                 </div>
                 <div>
-                  <h4 className="text-[14.5px] font-bold text-ink">AI 伴隨問答</h4>
+                  <h2 className="text-[14.5px] font-bold text-ink">AI 伴隨問答</h2>
                 </div>
               </div>
               <span className="shrink-0 whitespace-nowrap rounded-md bg-accent/10 px-2 py-0.5 text-[11px] font-medium text-accent">
-                自備 Key 深度分析
+                每日免費額度 · 支援自備金鑰
               </span>
             </div>
             <p className="mt-2 text-[13px] leading-relaxed text-ink-3">
@@ -420,7 +420,7 @@ export default function ItemPage() {
                   summary: item.summary || "",
                   url: item.links.original,
                 })}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3.5 py-1.5 text-[12.5px] font-semibold text-white shadow-2xs hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3.5 py-1.5 text-[12.5px] font-semibold text-accent-contrast shadow-2xs hover:opacity-90 active:scale-[0.98] transition-[opacity,transform] cursor-pointer"
               >
                 <MessageSquare size={13} className="shrink-0" />
                 <span>本篇發問</span>
@@ -429,21 +429,21 @@ export default function ItemPage() {
           </div>
 
           {item.tags.includes("Podcast") && (
-            <div className="mt-6 rounded-2xl border border-line-soft bg-bg-card p-5 shadow-xs">
+            <div className="mt-6 rounded-2xl border border-line-soft bg-surface p-5 shadow-xs">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div className="flex items-center gap-3.5">
                   <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-2xl text-accent">
                     <Mic size={24} className="text-accent" />
                   </div>
                   <div>
-                    <h4 className="text-[16px] font-bold text-ink">Podcast 專家音訊節目</h4>
+                    <h2 className="text-[16px] font-bold text-ink">Podcast 專家音訊節目</h2>
                     <p className="text-[14px] text-ink-3">收錄於 888news Podcast 智庫專區，包含精華摘要與上市公司即時行情</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
                   <Link
                     to="/podcast/recommend"
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-accent px-4 py-2 text-[14px] font-semibold text-white shadow-xs hover:bg-accent/90 transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-accent px-4 py-2 text-[14px] font-semibold text-accent-contrast shadow-xs hover:opacity-90 transition-opacity"
                   >
                     前往 Podcast 智庫
                   </Link>
@@ -470,7 +470,7 @@ export default function ItemPage() {
 
           {/* Non-X article without embedded fulltext: prominent "Read Original" card */}
           {!item.body && !isX && (
-            <div className="mt-8 rounded-2xl border border-line bg-surface-raised p-5 sm:p-6 shadow-xs">
+            <div className="mt-8 rounded-2xl border border-line bg-raised p-5 sm:p-6 shadow-xs">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div className="space-y-1.5">
                   <div className="flex items-center gap-2">
@@ -479,9 +479,9 @@ export default function ItemPage() {
                     </span>
                     <span className="text-[13px] text-ink-4 font-mono">{hostOf(item.links.original)}</span>
                   </div>
-                  <h4 className="text-[17px] sm:text-[18px] font-bold text-ink leading-snug">
+                  <h2 className="text-[17px] sm:text-[18px] font-bold text-ink leading-snug">
                     {item.originalTitle || item.title}
-                  </h4>
+                  </h2>
                   <p className="text-[14.5px] text-ink-3 leading-relaxed">
                     本文為 888news 精選之重點導讀。若需閱讀作者完整原文、技術細節與官方討論，請前往原始網站。
                   </p>
@@ -490,7 +490,7 @@ export default function ItemPage() {
                   href={item.links.original}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-[14.5px] font-semibold text-white shadow-sm hover:opacity-90 active:scale-[0.98] transition-all"
+                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-[14.5px] font-semibold text-accent-contrast shadow-sm hover:opacity-90 active:scale-[0.98] transition-[opacity,transform]"
                 >
                   <span>{originalLabel}</span>
                   <IconExternal size={15} />
@@ -592,7 +592,7 @@ export default function ItemPage() {
             <Comments
               slug={`news-${item.id}`}
               title={item.title}
-              url={`https://news2.david888.com/items/${item.id}`}
+              url={`${siteUrl()}/items/${item.id}`}
               published={publishedIso}
             />
           </section>

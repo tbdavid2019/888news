@@ -47,8 +47,10 @@ export default function MorePage() {
     {
       title: t("nav.section.content"),
       rows: [
+        { to: "/hot", label: t("nav.hot"), icon: <IconFlame size={18} /> },
         { to: "/topics", label: t("nav.topics"), icon: <IconGrid size={18} /> },
-        { to: "/podcast/recommend", label: "Podcast 智庫", icon: <IconMic size={18} /> },
+        { to: "/podcast/recommend", label: t("nav.podcast"), icon: <IconMic size={18} /> },
+        { to: "/starred", label: t("nav.starred"), icon: <IconBookmark size={18} /> },
         ...(FEATURES.leaderboard ? [{ to: "/leaderboard", label: t("nav.leaderboard"), icon: <IconChart size={18} /> }] : []),
         ...(FEATURES.codexResetMonitor ? [{ to: "/resets", label: t("nav.codex_reset"), icon: <IconHistory size={18} /> }] : []),
         { to: "/agent", label: t("nav.agent"), icon: <IconPlug size={18} /> },
@@ -56,10 +58,7 @@ export default function MorePage() {
     },
     {
       title: t("settings.appearance"),
-      rows: [
-        { to: "/hot", label: t("nav.hot"), icon: <IconFlame size={18} /> },
-        { to: "/starred", label: t("nav.starred"), icon: <IconBookmark size={18} /> },
-      ],
+      rows: [],
     },
     {
       title: t("nav.section.more"),

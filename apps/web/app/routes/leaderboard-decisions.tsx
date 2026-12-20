@@ -363,7 +363,7 @@ export default function LeaderboardDecisionsPage() {
               )}
             </div>
 
-            <div className="pt-1">
+            <div className="hidden pt-1 sm:block">
               <PillTabs
                 layoutId="lb-criteria-tabs"
                 label="評估維度切換"
@@ -449,21 +449,23 @@ export default function LeaderboardDecisionsPage() {
                     </span>
                   </span>
                 )}
-                <Select
-                  value={effectiveDomainKey}
-                  onChange={(e) => setSelectedDomain(e.target.value)}
-                  aria-label="快速選擇領域"
-                >
-                  {domains.map((d) => (
-                    <option key={d.value} value={d.value}>
-                      {d.label} ({(d.shareOfTotal * 100).toFixed(1)}%)
-                    </option>
-                  ))}
-                </Select>
+                <div className="sm:hidden">
+                  <Select
+                    value={effectiveDomainKey}
+                    onChange={(e) => setSelectedDomain(e.target.value)}
+                    aria-label="快速選擇領域"
+                  >
+                    {domains.map((d) => (
+                      <option key={d.value} value={d.value}>
+                        {d.label} ({(d.shareOfTotal * 100).toFixed(1)}%)
+                      </option>
+                    ))}
+                  </Select>
+                </div>
               </div>
             </div>
 
-            <div className="pt-1">
+            <div className="hidden pt-1 sm:block">
               <PillTabs
                 layoutId="lb-domains-tabs"
                 label="領域類別切換"

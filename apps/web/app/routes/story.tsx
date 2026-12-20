@@ -396,7 +396,7 @@ export default function StoryPage() {
             <Comments
               slug={`story-${story.publicId}`}
               title={story.title}
-              url={`https://news2.david888.com/story/${story.publicId}`}
+              url={`${siteUrl()}/story/${story.publicId}`}
               published={story.firstReportAt ?? undefined}
             />
           </Panel>

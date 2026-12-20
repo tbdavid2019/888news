@@ -9,9 +9,10 @@ import { sql } from "../db.ts";
 import { sha256 } from "../lib/ids.ts";
 import { feishuInternalEnabled, forwardFeedbackToFeishu } from "../notify/feishu.ts";
 import { dispatchFeedback } from "../notify/dispatch.ts";
-import { isSlackConfigured } from "../notify/slack.ts";
-import { isDiscordConfigured } from "../notify/discord.ts";
-import { isTelegramConfigured } from "../notify/telegram.ts";
+import { getSlackWebhookUrl } from "../notify/slack.ts";
+import { getDiscordWebhookUrl } from "../notify/discord.ts";
+import { getTelegramConfig } from "../notify/telegram.ts";
+import { getEmailConfig } from "../notify/email.ts";
 
 export class FeedbackRejected extends Error {
   readonly status: number;
@@ -86,7 +87,14 @@ export async function submitFeedback(input: FeedbackInput): Promise<{ id: number
  */
 export async function forwardFeedback(id: number): Promise<"sent" | "disabled"> {
   const feishuOn = feishuInternalEnabled();
-  const webhooksOn = isSlackConfigured() || isDiscordConfigured() || isTelegramConfigured();
+  const [slackUrl, discordUrl, tgCfg, emailCfg] = await Promise.all([
+    getSlackWebhookUrl(),
+    getDiscordWebhookUrl(),
+    getTelegramConfig(),
+    getEmailConfig(),
+  ]);
+  const emailOn = Boolean(emailCfg.host && emailCfg.from && emailCfg.user && emailCfg.pass && emailCfg.to.length > 0);
+  const webhooksOn = Boolean(slackUrl || discordUrl || (tgCfg.botToken && tgCfg.chatId) || emailOn);
   if (!feishuOn && !webhooksOn) return "disabled";
 
   const [fb] = await sql<{ id: number; content: string; email: string | null; note: string | null; page_url: string | null; screenshot_key: string | null; created_at: Date }[]>`

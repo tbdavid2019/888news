@@ -6,6 +6,7 @@ import { timingSafeEqual } from "node:crypto";
 import { config, credential } from "@aihot/backend/config";
 import { askWorkerHost } from "@aihot/backend/lib/ask-network";
 import { assertPublicUrl } from "@aihot/backend/lib/url";
+import { guardedStreamFetch } from "@aihot/backend/lib/http-fetch";
 
 const DEFAULT_CHAT_ENDPOINTS: Record<string, string> = {
   openai: "https://api.openai.com/v1/chat/completions",
@@ -166,12 +167,19 @@ async function handleAskModels(req: IncomingMessage, res: ServerResponse) {
 
     let providerRes: Response;
     try {
-      providerRes = await fetch(endpointUrl, {
-        method: "GET",
-        redirect: "error",
-        signal: combinedSignal,
-        headers,
-      });
+      providerRes = provider === "custom"
+        ? await guardedStreamFetch(endpointUrl, {
+            method: "GET",
+            redirect: "error",
+            signal: combinedSignal,
+            headers,
+          })
+        : await fetch(endpointUrl, {
+            method: "GET",
+            redirect: "error",
+            signal: combinedSignal,
+            headers,
+          });
     } catch (fetchErr: any) {
       if (abortController.signal.aborted) return;
       return reply(res, 502, { error: `Model provider connection failed: ${fetchErr?.message || "timeout"}` });
@@ -317,9 +325,9 @@ async function handleAskStream(req: IncomingMessage, res: ServerResponse) {
     const isReasoningModel = /r1|reasoner|o1|o3/i.test(model);
     let providerRes: Response;
     try {
-      providerRes = await fetch(endpointUrl, {
+      const fetchInit = {
         method: "POST",
-        redirect: "error",
+        redirect: "error" as const,
         signal: combinedSignal,
         headers: {
           "content-type": "application/json",
@@ -331,7 +339,10 @@ async function handleAskStream(req: IncomingMessage, res: ServerResponse) {
           stream: stream !== false,
           max_tokens: isReasoningModel ? 4096 : 2048,
         }),
-      });
+      };
+      providerRes = provider === "custom"
+        ? await guardedStreamFetch(endpointUrl, fetchInit)
+        : await fetch(endpointUrl, fetchInit);
     } catch (fetchErr: any) {
       if (abortController.signal.aborted) return;
       return reply(res, 502, { error: `Model provider connection failed: ${fetchErr?.message || "timeout"}` });

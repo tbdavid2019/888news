@@ -63,6 +63,7 @@ function pageHref(params: URLSearchParams, page: number) {
 
 export default function AllPage() {
   const { data } = useLoaderData<typeof loader>();
+  const { locale, t } = useI18n();
   const [params] = useSearchParams();
   const navigation = useNavigation();
   const f = data.filters;
@@ -76,14 +77,14 @@ export default function AllPage() {
     return `/all?${sp}`;
   };
   const title = f.q ? `搜尋“${f.q}”` : f.tag ? `#${f.tag}` : null;
-  const updated = new Date(data.freshness).toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Shanghai" });
+  const updated = new Date(data.freshness).toLocaleTimeString(locale === "en" ? "en-US" : locale === "zh-CN" ? "zh-CN" : "zh-TW", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Taipei" });
 
   return (
     <div className="pb-6">
       {/* Desktop, as on 精選: the title, then one filter row with the search field aligned on the right. */}
       <div className="hidden lg:block">
         <div className="flex items-center justify-between">
-          <h1 className="text-[24px] font-semibold leading-[1.3] text-ink">{title ?? "全部動態"}</h1>
+          <h1 className="text-[24px] font-semibold leading-[1.3] text-ink">{title ?? t("nav.all")}</h1>
           <a
             href="/feed/all.xml"
             target="_blank"
@@ -105,7 +106,7 @@ export default function AllPage() {
       <div className="lg:hidden">
         <div className="flex items-baseline justify-between pb-3 pt-5">
           <div className="flex items-center gap-2">
-            <h1 className="text-[22px] font-bold text-ink">{title ?? "全部動態"}</h1>
+            <h1 className="text-[22px] font-bold text-ink">{title ?? t("nav.all")}</h1>
             <a
               href="/feed/all.xml"
               target="_blank"

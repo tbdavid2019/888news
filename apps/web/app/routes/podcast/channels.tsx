@@ -76,7 +76,7 @@ export default function PodcastChannelsPage() {
             </Link>
             <Link
               to="/podcast/channels"
-              className="rounded-lg bg-bg-card px-4 py-2 text-ink shadow-xs transition-colors"
+              className="rounded-lg bg-surface px-4 py-2 text-ink shadow-xs transition-colors"
             >
               全部頻道目錄
             </Link>
@@ -91,7 +91,7 @@ export default function PodcastChannelsPage() {
               onClick={() => setActiveTab("all")}
               className={`rounded-lg px-3.5 py-2 text-[15px] font-medium transition-colors ${
                 activeTab === "all"
-                  ? "bg-accent text-white shadow-xs"
+                  ? "bg-accent text-accent-contrast shadow-xs"
                   : "bg-bg-sunk text-ink-3 hover:text-ink border border-line-soft"
               }`}
             >
@@ -102,7 +102,7 @@ export default function PodcastChannelsPage() {
               onClick={() => setActiveTab("followed")}
               className={`rounded-lg px-3.5 py-2 text-[15px] font-medium transition-colors ${
                 activeTab === "followed"
-                  ? "bg-accent text-white shadow-xs"
+                  ? "bg-accent text-accent-contrast shadow-xs"
                   : "bg-bg-sunk text-ink-3 hover:text-ink border border-line-soft"
               }`}
             >
@@ -116,7 +116,7 @@ export default function PodcastChannelsPage() {
               placeholder="搜尋頻道名稱或簡介..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full rounded-xl border border-line-soft bg-bg-card px-4 py-2 text-[15px] text-ink placeholder:text-ink-4 focus:border-accent focus:outline-hidden"
+              className="w-full rounded-xl border border-line-soft bg-surface px-4 py-2 text-[15px] text-ink placeholder:text-ink-4 focus:border-accent focus:outline-hidden"
             />
           </div>
         </div>

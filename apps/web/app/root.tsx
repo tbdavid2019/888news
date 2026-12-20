@@ -54,15 +54,19 @@ if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || wi
 interface SiteMeta {
   changelogVersion: string | null;
   locale: Locale;
+  gaId: string | null;
+  insightFlareUrl: string | null;
 }
 
 export async function loader({ request }: Route.LoaderArgs) {
   const locale = detectLocale(request);
+  const gaId = process.env.GA_MEASUREMENT_ID || "G-FYPFFMVB2F";
+  const insightFlareUrl = process.env.INSIGHTFLARE_SCRIPT_URL || "https://888ga.joinit.tw/script.js?siteId=a88aea65-eea9-4ea1-aae2-01883c0a07b5";
   try {
-    const meta = await apiGet<Omit<SiteMeta, "locale">>("/api/site/meta", { signal: request.signal });
-    return { ...meta, locale };
+    const meta = await apiGet<Omit<SiteMeta, "locale" | "gaId" | "insightFlareUrl">>("/api/site/meta", { signal: request.signal });
+    return { ...meta, locale, gaId, insightFlareUrl } satisfies SiteMeta;
   } catch {
-    return { changelogVersion: null, locale } satisfies SiteMeta;
+    return { changelogVersion: null, locale, gaId, insightFlareUrl } satisfies SiteMeta;
   }
 }
 
@@ -71,6 +75,12 @@ export const shouldRevalidate: ShouldRevalidateFunction = () => false;
 export function Layout({ children }: { children: React.ReactNode }) {
   const rootData = useRouteLoaderData<typeof loader>("root");
   const locale = rootData?.locale ?? "zh-TW";
+  const { pathname } = useLocation();
+  const isAdmin = pathname === "/admin" || pathname.startsWith("/admin/");
+  const gaId = !isAdmin && rootData?.gaId && /^G-[A-Z0-9]+$/i.test(rootData.gaId) ? rootData.gaId : null;
+  const insightFlareUrl = !isAdmin && rootData?.insightFlareUrl && /^https:\/\//.test(rootData.insightFlareUrl)
+    ? rootData.insightFlareUrl
+    : null;
 
   return (
     <html lang={locale} suppressHydrationWarning>
@@ -84,20 +94,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta name="apple-mobile-web-app-title" content={SITE.name} />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="application-name" content={SITE.name} />
-        {/* Google tag (gtag.js) */}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-FYPFFMVB2F" />
-        <script defer src="https://888ga.joinit.tw/script.js?siteId=a88aea65-eea9-4ea1-aae2-01883c0a07b5" />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-FYPFFMVB2F');
-`,
-          }}
-        />
+        {/* Public analytics trackers — never injected on /admin routes. */}
+        {gaId ? <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} /> : null}
+        {insightFlareUrl ? <script defer src={insightFlareUrl} /> : null}
+        {gaId ? (
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', ${JSON.stringify(gaId)});`,
+            }}
+          />
+        ) : null}
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: `
 if (typeof window !== 'undefined') {

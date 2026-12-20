@@ -4,6 +4,7 @@
 import type { z } from "zod";
 import { config, credential } from "../config.ts";
 import { sha256 } from "../lib/ids.ts";
+import { createSettingsCache } from "../lib/settings-cache.ts";
 import { completeReceipt, paidRequest, ProviderRejectedError, rejectReceivedResponse } from "./receipts.ts";
 import { sql } from "../db.ts";
 import { canExecute, computeJitterDelay, recordFailure, recordSuccess, withConcurrencyLimit } from "./circuit-breaker.ts";
@@ -30,28 +31,28 @@ function extraFromEnv(value: string | undefined): Record<string, unknown> | unde
   }
 }
 
-let cachedDbLlmConfig: Record<string, string> | null | undefined = undefined;
+const dbLlmConfigCache = createSettingsCache<Record<string, string>>(30_000);
 
 export function invalidateLlmConfigCache() {
-  cachedDbLlmConfig = undefined;
+  dbLlmConfigCache.invalidate();
 }
 
 export async function getDbLlmConfig(): Promise<Record<string, string>> {
-  if (cachedDbLlmConfig !== undefined && cachedDbLlmConfig !== null) return cachedDbLlmConfig;
+  const cached = dbLlmConfigCache.get();
+  if (cached !== undefined) return cached;
   try {
     const [row] = await sql<{ value: Record<string, string> }[]>`SELECT value FROM settings WHERE key = 'llm_config'`;
-    cachedDbLlmConfig = row?.value ?? {};
+    return dbLlmConfigCache.set(row?.value ?? {});
   } catch {
-    cachedDbLlmConfig = {};
+    return {};
   }
-  return cachedDbLlmConfig;
 }
 
 export const MODELS: Record<string, ModelSpec> = {
   // Read from the environment or DB settings at call time.
   default: {
     key: "default", service: "llm", baseUrlEnv: "LLM_BASE_URL", apiKeyEnv: "LLM_API_KEY",
-    get model() { return cachedDbLlmConfig?.llmModel ?? process.env.LLM_MODEL ?? "gpt-6-luna"; },
+    get model() { return dbLlmConfigCache.get()?.llmModel ?? process.env.LLM_MODEL ?? "gpt-6-luna"; },
     get extra() { return extraFromEnv(process.env.LLM_EXTRA_JSON); },
     get jsonMode() { return process.env.LLM_JSON_MODE !== "false"; },
     get vision() { return process.env.LLM_VISION === "true"; },
@@ -127,27 +128,27 @@ export const MODELS: Record<string, ModelSpec> = {
   // --- Configurable Multi-Tier Fallbacks ---
   fallback_1: {
     key: "fallback_1", service: "fallback_1", baseUrlEnv: "LLM_FALLBACK_1_BASE_URL", apiKeyEnv: "LLM_FALLBACK_1_API_KEY",
-    get model() { return cachedDbLlmConfig?.llmFallback1Model ?? process.env.LLM_FALLBACK_1_MODEL ?? ""; },
+    get model() { return dbLlmConfigCache.get()?.llmFallback1Model ?? process.env.LLM_FALLBACK_1_MODEL ?? ""; },
     jsonMode: true,
   },
   fallback_2: {
     key: "fallback_2", service: "fallback_2", baseUrlEnv: "LLM_FALLBACK_2_BASE_URL", apiKeyEnv: "LLM_FALLBACK_2_API_KEY",
-    get model() { return cachedDbLlmConfig?.llmFallback2Model ?? process.env.LLM_FALLBACK_2_MODEL ?? ""; },
+    get model() { return dbLlmConfigCache.get()?.llmFallback2Model ?? process.env.LLM_FALLBACK_2_MODEL ?? ""; },
     jsonMode: true,
   },
   fallback_3: {
     key: "fallback_3", service: "fallback_3", baseUrlEnv: "LLM_FALLBACK_3_BASE_URL", apiKeyEnv: "LLM_FALLBACK_3_API_KEY",
-    get model() { return cachedDbLlmConfig?.llmFallback3Model ?? process.env.LLM_FALLBACK_3_MODEL ?? ""; },
+    get model() { return dbLlmConfigCache.get()?.llmFallback3Model ?? process.env.LLM_FALLBACK_3_MODEL ?? ""; },
     jsonMode: true,
   },
   fallback_4: {
     key: "fallback_4", service: "fallback_4", baseUrlEnv: "LLM_FALLBACK_4_BASE_URL", apiKeyEnv: "LLM_FALLBACK_4_API_KEY",
-    get model() { return cachedDbLlmConfig?.llmFallback4Model ?? process.env.LLM_FALLBACK_4_MODEL ?? ""; },
+    get model() { return dbLlmConfigCache.get()?.llmFallback4Model ?? process.env.LLM_FALLBACK_4_MODEL ?? ""; },
     jsonMode: true,
   },
   fallback_5: {
     key: "fallback_5", service: "fallback_5", baseUrlEnv: "LLM_FALLBACK_5_BASE_URL", apiKeyEnv: "LLM_FALLBACK_5_API_KEY",
-    get model() { return cachedDbLlmConfig?.llmFallback5Model ?? process.env.LLM_FALLBACK_5_MODEL ?? "gpt-6-luna"; },
+    get model() { return dbLlmConfigCache.get()?.llmFallback5Model ?? process.env.LLM_FALLBACK_5_MODEL ?? "gpt-6-luna"; },
     jsonMode: true,
   },
 };
@@ -223,9 +224,11 @@ export function escapeControlCharsInStrings(json: string): string {
 }
 
 function isConnectFailure(error: unknown): boolean {
-  if (error instanceof Error && (error.name === "TimeoutError" || error.name === "AbortError")) return true;
+  // Only pre-send connection failures qualify as ProviderRejectedError.
+  // Request timeouts/aborts occur after the POST may have been accepted & billed,
+  // so they must remain receipt status 'unknown' to prevent automatic double billing.
   const code = (error as { cause?: { code?: string } })?.cause?.code ?? (error as { code?: string })?.code;
-  return ["ECONNREFUSED", "ENOTFOUND", "EAI_AGAIN", "UND_ERR_CONNECT_TIMEOUT", "ECONNRESET_BEFORE_SEND", "CERT_HAS_EXPIRED", "ETIMEDOUT"].includes(code ?? "");
+  return ["ECONNREFUSED", "ENOTFOUND", "EAI_AGAIN", "UND_ERR_CONNECT_TIMEOUT", "ECONNRESET_BEFORE_SEND", "CERT_HAS_EXPIRED"].includes(code ?? "");
 }
 
 export function getBaseUrl(spec: ModelSpec): string | null {
@@ -325,6 +328,7 @@ export async function testModelConnection(
     };
     const res = await fetch(url, {
       method: "POST",
+      redirect: "error",
       headers: {
         "content-type": "application/json",
         authorization: `Bearer ${apiKey}`,
@@ -425,6 +429,7 @@ async function executeSingleModel<S extends z.ZodType>(
       try {
         res = await fetch(`${baseUrl.replace(/\/$/, "")}/chat/completions`, {
           method: "POST",
+          redirect: "error",
           headers: { "content-type": "application/json", authorization: `Bearer ${apiKey}` },
           body: JSON.stringify(body),
           signal: AbortSignal.timeout(opts.timeoutMs ?? 120_000),

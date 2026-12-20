@@ -18,13 +18,15 @@ await seedTopics().catch((err) => console.error("[Startup] seedTopics failed:", 
 
 const app = await buildApp();
 await app.listen({ port: config.apiPort, host: process.env.API_HOST || "127.0.0.1" });
-startHeartbeat(`api:${config.apiPort}`);
-startWorkerWatchdog();
+const heartbeat = startHeartbeat(`api:${config.apiPort}`);
+const watchdog = startWorkerWatchdog();
 
 let stopping = false;
 const shutdown = async () => {
   if (stopping) return;
   stopping = true;
+  clearInterval(heartbeat);
+  clearInterval(watchdog);
   await app.close();
 
   await closeDb();

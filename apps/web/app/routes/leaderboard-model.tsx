@@ -368,7 +368,7 @@ export default function LeaderboardModelPage() {
       </section>
 
       {d.market?.openrouterRank != null && (
-        <section className="mt-6 rounded-card border border-line bg-card p-4 sm:p-5" aria-label="市場調用熱度">
+        <section className="mt-6 rounded-card border border-line bg-surface p-4 sm:p-5" aria-label="市場調用熱度">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3.5">
               <span className="grid size-10 shrink-0 place-items-center rounded-control bg-accent/10 font-bold tracking-tight text-accent">

@@ -108,10 +108,17 @@ export default function SelectBenchRun({ loaderData: d }: Route.ComponentProps) 
               <tbody>
                 {d.rows.map((r) => (
                   <Fragment key={r.case_id}>
-                    <tr className="cursor-pointer border-b border-line/70 hover:bg-bg-sunk/50" onClick={() => setOpen(open === r.case_id ? null : r.case_id)}>
+                    <tr className="border-b border-line/70 hover:bg-bg-sunk/50">
                       <td className="max-w-[420px] px-3 py-2.5">
-                        <div className="line-clamp-2 text-ink">{r.title}</div>
-                        <div className="mt-0.5 text-[11.5px] text-ink-4">{r.stratum ?? "—"} · {r.case_id}</div>
+                        <button
+                          type="button"
+                          aria-expanded={open === r.case_id}
+                          onClick={() => setOpen(open === r.case_id ? null : r.case_id)}
+                          className="w-full text-left"
+                        >
+                          <div className="line-clamp-2 text-ink">{r.title}</div>
+                          <div className="mt-0.5 text-[11.5px] text-ink-4">{r.stratum ?? "—"} · {r.case_id}</div>
+                        </button>
                       </td>
                       <td className="px-3 py-2.5"><Badge tone={GOLD[r.gold]?.[1] ?? "muted"}>{GOLD[r.gold]?.[0] ?? r.gold}</Badge></td>
                       {d.run.models.map((m) => <td key={m} className="px-3 py-2.5">{verdict(r.by_model[m], r.gold)}</td>)}

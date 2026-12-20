@@ -2,7 +2,7 @@
 // Every route goes through adminHandler (session + CSRF); manual changes are audited in the modules.
 import { readFile } from "node:fs/promises";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
-import { actorOf } from "@aihot/backend/admin/auth";
+import { actorOf, audit } from "@aihot/backend/admin/auth";
 
 import { importSelectBenchRun, listSelectBenchRuns, selectBenchRun } from "@aihot/backend/admin/selectbench";
 import { modelsOverview, switchModel } from "@aihot/backend/admin/models";
@@ -140,8 +140,10 @@ export function registerAdmin(app: FastifyInstance) {
     const b = body<{ target: "default" | "fallback_1" | "fallback_2" | "fallback_3" | "fallback_4" | "fallback_5" }>(req);
     return testModelConnection(b.target);
   }));
-  app.post("/api/admin/settings/llm/requeue", adminHandler(async () => {
-    return requeueAllWaitingArticles();
+  app.post("/api/admin/settings/llm/requeue", adminHandler(async (_req, _reply, admin) => {
+    const result = await requeueAllWaitingArticles();
+    await audit(actorOf(admin), "settings.llm.requeue", "settings:llm_config", "Manual requeue of waiting articles (last 30 days)", null, result);
+    return result;
   }));
   app.put("/api/admin/settings/webhooks", adminHandler(async (req, _reply, admin) => {
     const b = body<{ slackWebhookUrl?: string; discordWebhookUrl?: string; telegramBotToken?: string; telegramChatId?: string; alertEmailTo?: string; reason?: string }>(req);

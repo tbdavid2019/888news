@@ -248,7 +248,8 @@ export async function requeueAllWaitingArticles(): Promise<{ count: number }> {
         processing_attempts = 0,
         processing_retry_at = NULL,
         processing_error = NULL
-    WHERE processing_state = 'new' OR processing_state = 'failed'
+    WHERE (processing_state = 'new' OR processing_state = 'failed')
+      AND fetched_at > now() - interval '30 days'
     RETURNING id`;
   for (const r of rows.slice(0, 500)) await queueProcessing(r.id);
   return { count: rows.length };

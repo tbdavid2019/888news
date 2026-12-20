@@ -6,10 +6,11 @@
 
 把多家公开评测（Artificial Analysis、LMArena、LiveBench、Epoch、EQ-Bench、Vals 等）的成绩放在一起，算出一个尽量不和已知成绩冲突的完整排名，另有编程、推理、知识等分类榜。方法对读者公开：
 
-- `/leaderboard/rules`：排名怎么算（共识方法 v15，加权不完整 Kemeny 排序）。
+- `/leaderboard/rules`：排名怎么算（共识方法 v17，加权不完整 Kemeny 排序）。
 - `/leaderboard/sources`：每个评测来源测什么、状态如何、是否参与排名。
+- `/leaderboard/decisions`：OpenRouter 决策模型分类份额与变化观察榜。
 
-**更新**：每 3 小时（02:05、05:05、08:05、11:05、14:05、17:05、20:05、23:05）检查一遍所有上游。某个来源抓取失败时沿用它上一份快照；只有证据真的变了，才发布新的一轮。新装好的站在 worker 第一次启动时会立刻算一轮。
+**更新**：每 3 小时（00:05、03:05、06:05、09:05、12:05、15:05、18:05、21:05，`Asia/Shanghai`）检查一遍所有上游。某个来源抓取失败时沿用它上一份快照；只有证据真的变了，才发布新的一轮。新装好的站在 worker 第一次启动时会立刻算一轮。
 
 **需要的 key**：
 
@@ -30,7 +31,7 @@ node --env-file=.env scripts/import-leaderboard-prices.ts
 |---|---|
 | `packages/backend/src/leaderboard/source-registry.json` | 评测来源登记：分组、状态、份额、说明 |
 | `packages/backend/src/leaderboard/fetch/sources/` | 每个上游一个读取器 |
-| `packages/backend/src/leaderboard/method/` | v15 的计算（`v15.ts`、`kemeny.ts`） |
+| `packages/backend/src/leaderboard/method/` | v17 的计算（`consensus.ts`、`kemeny.ts`） |
 | `apps/web/app/features/leaderboard/`、`apps/web/app/routes/leaderboard*.tsx` | 页面 |
 
 **工具**：
@@ -40,13 +41,13 @@ node --env-file=.env scripts/lb-round.ts --fetch      # 立刻抓一遍并算一
 node --env-file=.env scripts/lb-fetch-check.ts        # 只抓不写，和已存的快照逐行对比，检查读取器
 ```
 
-**改方法**：`v15.ts` 里的每个常数都是方法的一部分，改了会改变读者看到的排名。改方法时，把 `/leaderboard/rules` 页面上的文字一起改掉，并升方法版本：页面上写的必须和实际算法一致。
+**改方法**：`consensus.ts` 里的每个常数都是方法的一部分，改了会改变读者看到的排名。改方法时，把 `/leaderboard/rules` 页面上的文字一起改掉，并升方法版本：页面上写的必须和实际算法一致。
 
-## Codex 重置监控（`/codex-reset`）
+## 多平台重置监控（`/resets`、`/codex-reset`）
 
-盯 OpenAI Codex 团队的 Tibo（X 账号 @thsottiaux）发布的 Codex 用量重置消息：预告、进展、确认完成、撤回，给出预计生效时间和原帖链接。机器可读的接口是 `/api/v1/codex-resets`。
+同时追踪 Codex（`@thsottiaux`）、Antigravity、Claude（`@ClaudeDevs`）、Grok 的用量重置消息：预告、进展、确认完成、撤回，给出预计生效时间和原帖链接。机器可读接口为 `/api/v1/codex-resets`。
 
-- 需要 `SOCIALDATA_API_KEY` 读 X。没有这个 key 时监控不运行，页面上只会显示“暂无重置记录”，这种情况建议把模块关掉。
+- 支持 `SOCIALDATA_API_KEY` 读取 X；未配置时自动降级使用 `2md` Universal Reader 与已采集文章同步。
 - 平时每 5 分钟看一次，有预告或故障时 3 分钟一次；每天 04:40 再回看过去 48 小时补漏。
 - 帖子由模型识别（`MONITOR_MODEL`，默认用默认模型），但状态怎么变由代码决定：模型的措辞本身不能确认任何事。
 - 拿不准的识别会停在后台“Codex 重置”页等人看，可以改归属、补充、撤回。

@@ -31,7 +31,7 @@ export const PodcastEpisodeCard: FC<PodcastEpisodeCardProps> = ({
   const speakersText = [hostsText, guestsText].filter(Boolean).join(" · ");
 
   return (
-    <article className="group relative flex flex-col justify-between rounded-xl border border-line-soft bg-bg-card p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-line hover:shadow-md">
+    <article className="group relative flex flex-col justify-between rounded-xl border border-line-soft bg-surface p-5 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-line hover:shadow-md">
       {/* Top Header: Channel Attribution & Actions */}
       <div className="flex items-center justify-between gap-3 pb-3">
         <div className="flex min-w-0 items-center gap-2.5">
@@ -151,8 +151,8 @@ export const PodcastEpisodeCard: FC<PodcastEpisodeCardProps> = ({
               onClick={() => onPlay(episode)}
               className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[14px] font-medium transition-colors ${
                 isPlaying
-                  ? "bg-accent text-white"
-                  : "bg-accent-soft text-accent hover:bg-accent hover:text-white"
+                  ? "bg-accent text-accent-contrast"
+                  : "bg-accent-soft text-accent hover:bg-accent hover:text-accent-contrast"
               }`}
             >
               {isPlaying ? (
@@ -179,7 +179,7 @@ export const PodcastEpisodeCard: FC<PodcastEpisodeCardProps> = ({
               href={episode.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[14px] font-medium bg-bg-sunk text-ink-3 hover:bg-accent hover:text-white transition-colors border border-line-soft"
+              className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[14px] font-medium bg-bg-sunk text-ink-3 hover:bg-accent hover:text-accent-contrast transition-colors border border-line-soft"
               title={episode.url.includes("youtube") ? "在 YouTube 開啟收看" : "開啟原文連結"}
             >
               <svg

@@ -72,7 +72,7 @@ export default function PodcastChannelDetailPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
       {/* Channel Header Banner */}
-      <div className="flex flex-col gap-6 rounded-2xl border border-line-soft bg-bg-card p-6 shadow-xs sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-6 rounded-2xl border border-line-soft bg-surface p-6 shadow-xs sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-5">
           {channel.coverUrl ? (
             <img
@@ -111,7 +111,7 @@ export default function PodcastChannelDetailPage() {
             className={`flex items-center gap-1.5 rounded-xl px-4 py-2 text-[15px] font-medium transition-all ${
               isFollowed
                 ? "bg-ok-soft text-ok border border-ok/20 hover:bg-rose-500/10 hover:text-rose-500"
-                : "bg-accent text-white shadow-xs hover:bg-accent/90"
+                : "bg-accent text-accent-contrast shadow-xs hover:bg-accent/90"
             }`}
           >
             {isFollowed ? "已追蹤" : "+ 追蹤頻道"}

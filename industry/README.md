@@ -10,8 +10,10 @@
 | `sources.json` | 首次启动时导入的示范信源 |
 | `prompts/` | 每一步的提示词：预筛、评分、写作、结构化、归组、综述、日报、翻译 |
 | `selection.ts` | 入选门槛 |
-| `features.ts` | 模型榜、Codex 重置监控的开关 |
+| `features.ts` | 模型榜、多平台重置监控（Codex / Antigravity / Claude / Grok）的开关 |
+| `podcasts.json` | 全球 Podcast 频道目录 |
 | `brand/` | 图标、Logo、日报周报月报的报头字 |
 | `pages/` | 使用规则、隐私说明（模板，上线前按实际情况改写） |
 | `changelog.json` | 更新日志 |
 | `gold.example.jsonl` | 精选评测样本的格式示例 |
+| `relation-gold.example.jsonl` | 事件归组评测样本的格式示例 |

@@ -46,7 +46,7 @@ export const PodcastEntityRibbon: FC<PodcastEntityRibbonProps> = ({
           onClick={() => onSelect(null)}
           className={`shrink-0 rounded-full px-4 py-1.5 text-[15px] sm:text-[16px] font-medium transition-all ${
             selectedEntity === null
-              ? "bg-accent text-white shadow-sm ring-2 ring-accent/30"
+              ? "bg-accent text-accent-contrast shadow-sm ring-2 ring-accent/30"
               : "border border-line-soft bg-bg-sunk text-ink-2 hover:border-line hover:bg-bg-subtle hover:text-ink"
           }`}
         >
@@ -62,7 +62,7 @@ export const PodcastEntityRibbon: FC<PodcastEntityRibbonProps> = ({
               onClick={() => onSelect(isActive ? null : item.id)}
               className={`shrink-0 rounded-full px-4 py-1.5 text-[15px] sm:text-[16px] font-medium transition-all ${
                 isActive
-                  ? "bg-accent text-white shadow-sm ring-2 ring-accent/30"
+                  ? "bg-accent text-accent-contrast shadow-sm ring-2 ring-accent/30"
                   : "border border-line-soft bg-bg-sunk text-ink-2 hover:border-line hover:bg-bg-subtle hover:text-ink"
               }`}
             >

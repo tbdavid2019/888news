@@ -2,6 +2,41 @@
 
 本專案遵循語意化版本（Semantic Versioning）與時序更新原則，記錄所有架構升級、功能迭代、UI/UX 優化與 Bug 修復。
 
+## [2026-12-20] — Impeccable + EGM 全面體檢修復（資安、計費、快取、對比、A11y、效能、文件同步）
+
+- **資安與計費止血（P0/P1）**：
+  - `audit()` 加入統一 `redactAuditValue()` 遮罩敏感金鑰／Webhook Secret（`packages/backend/src/admin/auth.ts`），並新增增量 migration `database/migrations/0049_redact_audit_secrets.sql` 清理既有 `audit_log` 敏感列。
+  - `packages/backend/src/providers/llm.ts`：`isConnectFailure()` 移除 `TimeoutError` / `AbortError`，避免已送出請求誤判為 `ProviderRejectedError` 而觸發重複計費重試；加上 `redirect: "error"`。
+  - `packages/backend/src/lib/http-fetch.ts` + `apps/worker/src/ask.ts`：新增 `guardedStreamFetch`（`undici` `guardedLookup`），修復自訂 BYOK 端點的 DNS-rebinding TOCTOU SSRF；`accept-language` 調整為 `zh-TW`。
+  - `packages/backend/src/security/turnstile.ts`：備援模式強制驗證 `_dwell_token`、20s 快取 `probeCloudflareHealth()`，生產環境禁止使用硬編碼 fallback secret。
+  - `apps/api/src/app.ts` + `apps/api/src/routes/admin-auth.ts`：`trustProxy` 改依 `TRUST_PROXY=true` 控制；修復 `attempts` Map 整表清空問題並移除 500 內部錯誤細節外洩，放寬全域鎖定門檻至 200。
+  - `packages/backend/src/operations/backup.ts`：`pg_dump` 改透過 `PGHOST`/`PGUSER`/`PGPASSWORD` 等環境變數傳遞憑證，避免暴露於 CLI argv。
+  - `packages/backend/src/notify/email.ts`：非本機 SMTP 未啟用 TLS / `STARTTLS` 時拒絕明文送出憑證。
+  - `packages/backend/src/admin/settings.ts`：儲存 LLM／Webhook URL 時強制驗證 HTTPS 與 `assertPublicUrl`；清空 Webhook 寫入 `"disabled"` sentinel 以真正覆蓋 `.env`。
+  - `apps/web/app/lib/markdown.ts`：`inline()` 新增 `safeHref()` 驗證 URL scheme（僅允許 `http:`、`https:` 與安全相對路徑）。
+  - `apps/web/app/root.tsx`：GA4 與 InsightFlare 追蹤腳本一律不在 `/admin` 路由載入，並改支援環境變數 `GA_MEASUREMENT_ID` / `INSIGHTFLARE_SCRIPT_URL`。
+- **跨進程設定一致性與可靠性**：
+  - 新增 `packages/backend/src/lib/settings-cache.ts`（30s TTL），統一替換 `llm.ts`、`slack.ts`、`discord.ts`、`telegram.ts`、`email.ts` 原本無 TTL 的記憶體快取。
+  - `telegram.ts` 修復 `sendTelegramAlert` / `sendTelegramFeedback` 忽略 DB `chatId` 的問題；`slack.ts` / `discord.ts` 加上 `redirect: "error"`。
+  - `operations/feedback.ts` 改為非同步檢查所有管道並補上 Email；`operations/watch.ts` 改走 `dispatchAlert`；`operations/alerts.ts` 更新 `PROVIDERS` 名單且全部管道失敗時不更新 `sentAt` 抑制重試。
+  - `events/hot.ts` 移除重複的第二次 O(n²) `lexSim >= 0.28` 併群迴圈。
+  - `providers/circuit-breaker.ts` 分離 `retryAfterUntil`（上限 300s）並限制 `waitQueue` 上限 64；`providers/reader.ts` 不再因 HTTP 200 空內容或政策攔截誤觸熔斷。
+  - `media/images.ts` `produce()` 改為原子暫存檔 + rename 寫入；`publication/ask-quota.ts` 記錄 DB fallback 並限制記憶體表上限；`jobs/content.ts` + `routes/admin.ts` 為手動重排加上 30 天視窗與 audit 紀錄；`apps/api/src/main.ts` 與 `apps/worker/src/main.ts` 完善優雅關機 timer 與 `askBridge.close()` 超時清理。
+- **前端視覺、無障礙、效能與 i18n（保留 `JetBrains Mono` 等寬字型）**：
+  - `apps/web/app/app.css`：移除重複註冊的 `Gen Jyuu Gothic` `@font-face`（保留 `@fontsource/genjyuu-gothic` 單一來源）；`--font-sans` 保留 `JetBrains Mono` 等寬優先；修正 `--surface-raised` → `--raised`；新增 `--hot-contrast`、`--ok-contrast`，調整淺色 `--amber` 與暗色 `--ink-4`/`--rank-rest` 提升 WCAG 對比；新增 `--player-h` 變數；柔和化 `prefers-reduced-motion`。
+  - 全面修正 13 處暗色 `bg-accent text-white`（對比 1.83:1）改用 `text-accent-contrast`，以及未定義 `bg-bg-card` / `bg-surface-raised` / `bg-card` token（`item.tsx`、`podcast-*.tsx`、`routes/podcast/*`、`leaderboard-model.tsx`、`AskCompanion.tsx`、`toast.tsx`、`admin/ui.tsx`、`Controls.tsx`）。
+  - `podcast-player-bar.tsx`、`Chrome.tsx`、`AskCompanion.tsx`：透過 `--player-h` 修正行動版底部播放器與 `MobileTabBar` / 浮動按鈕重疊，補齊播放器 `aria-label`、`aria-valuetext`、載入/錯誤狀態與行動版精簡佈局。
+  - `PwaInstall.tsx`：移除進站 1.2s 自動強制彈窗（僅保留手動觸發與 `?pwa-prompt` 測試參數），補上 Escape 關閉、移除無效 `animate-in` class 改用既有動畫。
+  - `AskCompanion.tsx`：BYOK 設定摺疊為「進階：自備 API 金鑰（BYOK）」`<details>`；改為開啟面板時才拉取 quota；回答下方顯示引用 `sources[]`；隱藏原始回應文字截圖；補齊 `aria-pressed`、`<textarea aria-label>` 與額度用盡停用；改用語意化色彩 token。
+  - `AutoConverter.tsx` + `admin/layout.tsx`：刪除重複的 `AdminAutoConverter.tsx`；`opencc-js` 改為 `useEffect` 動態 import；後台加上 `<MotionConfig reducedMotion="user">`、skip link、`#main`、`nav aria-label` 並修正 `no-scrollbar` → `scrollbar-none`。
+  - `more.tsx`、`nav.ts`、`item.tsx`、`story.tsx`、`HeatChart.tsx`、`selectbench-run.tsx`、`leaderboard-decisions.tsx`：調整「更多」分組、`MORE_PATHS` 補上 `/resets`/`/codex-reset`/`/changelog`、修正標題層級與 `siteUrl()`、移除硬編碼網域、改善鍵盤 focus 與響應式重複篩選器。
+  - 補齊 `Chrome.tsx`、`ThemeSwitch.tsx`、`PhoneBar.tsx`、`all.tsx`、`hot.tsx`、`topics.tsx`、`topic.tsx` 的 `useI18n()` / `zh-TW` 格式一致性。
+- **清理與文件同步**：
+  - 刪除 7 個未追蹤的 `*.sync-conflict-*` 衝突檔。
+  - 同步更新 `README.md`、`AGENTS.md`、`docs/customize.md`、`docs/deploy.md`、`docs/leaderboard.md`、`docs/selection.md`、`industry/README.md`、`industry/pages/privacy.md` 以消除與程式碼的漂移。
+
+---
+
 ## [2026-12-16] — 切換 InsightFlare 追蹤器網域至 `888ga.joinit.tw`
 
 - **更新追蹤器網域 (`apps/web/app/root.tsx`)**：將 InsightFlare script 網域由 `https://insightflare.raspy-salad-a4b7.workers.dev` 更新為自訂網域 `https://888ga.joinit.tw`（siteId `a88aea65-eea9-4ea1-aae2-01883c0a07b5`），避免 `*.workers.dev` 遭到阻斷。

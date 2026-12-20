@@ -5,15 +5,29 @@ function esc(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
+function safeHref(raw: string): string | null {
+  const decoded = raw.replace(/&amp;/g, "&").trim();
+  if (/^\/(?!\/)/.test(decoded) || decoded.startsWith("#")) return raw.trim();
+  try {
+    const parsed = new URL(decoded);
+    if (parsed.protocol === "http:" || parsed.protocol === "https:") return raw.trim();
+  } catch {
+    return null;
+  }
+  return null;
+}
+
 function inline(s: string, site: string): string {
   let out = esc(s);
   out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
   out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   out = out.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_m, text: string, href: string) => {
+    const validated = safeHref(href);
+    if (!validated) return text;
     // A link to this site's own address becomes an in-site path; any other address opens in a new tab.
-    const own = href === site || href.startsWith(`${site}/`);
-    const external = /^https?:\/\//.test(href) && !own;
-    const h = own ? href.slice(site.length) || "/" : href;
+    const own = validated === site || validated.startsWith(`${site}/`);
+    const external = /^https?:\/\//.test(validated) && !own;
+    const h = own ? validated.slice(site.length) || "/" : validated;
     return `<a href="${h}"${external ? ' target="_blank" rel="noopener noreferrer"' : ""}>${text}</a>`;
   });
   // Bare URLs.

@@ -1,6 +1,6 @@
-import { getSlackWebhookUrl, isSlackConfigured, sendSlackAlert, sendSlackFeedback } from "./slack.ts";
-import { getDiscordWebhookUrl, isDiscordConfigured, sendDiscordAlert, sendDiscordFeedback } from "./discord.ts";
-import { getTelegramConfig, isTelegramConfigured, sendTelegramAlert, sendTelegramFeedback } from "./telegram.ts";
+import { getSlackWebhookUrl, sendSlackAlert, sendSlackFeedback } from "./slack.ts";
+import { getDiscordWebhookUrl, sendDiscordAlert, sendDiscordFeedback } from "./discord.ts";
+import { getTelegramConfig, sendTelegramAlert, sendTelegramFeedback } from "./telegram.ts";
 import { getEmailConfig, sendEmailAlert, sendEmailFeedback } from "./email.ts";
 import { feishuInternalEnabled, sendAlert as sendFeishuAlert } from "./feishu.ts";
 

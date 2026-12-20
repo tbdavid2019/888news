@@ -142,8 +142,13 @@ async function produce(url: string, mode: string): Promise<{ body: Buffer; type:
   const res = await original(url);
   const image = await resizeImage(res.body, res.headers.get("content-type") ?? "", mode);
   await mkdir(path.dirname(file), { recursive: true });
-  await writeFile(file, image.body);
-  await writeFile(`${file}.type`, image.type);
+  const suffix = `${process.pid}.${Date.now()}.${Math.random().toString(36).slice(2, 8)}.tmp`;
+  const tmpBody = `${file}.${suffix}`;
+  const tmpType = `${file}.type.${suffix}`;
+  await writeFile(tmpBody, image.body);
+  await writeFile(tmpType, image.type);
+  await rename(tmpBody, file);
+  await rename(tmpType, `${file}.type`);
   return image;
 }
 

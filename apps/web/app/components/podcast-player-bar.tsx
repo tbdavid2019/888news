@@ -23,15 +23,35 @@ export const PodcastPlayerBar: FC<PodcastPlayerBarProps> = ({ episode, onClose }
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [playbackRate, setPlaybackRate] = useState(1);
+  const [isLoading, setIsLoading] = useState(false);
+  const [audioError, setAudioError] = useState<string | null>(null);
+
+  const open = Boolean(episode && episode.audioUrl);
+
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    document.documentElement.style.setProperty("--player-h", open ? "88px" : "0px");
+    return () => {
+      document.documentElement.style.setProperty("--player-h", "0px");
+    };
+  }, [open]);
 
   useEffect(() => {
     if (!episode || !audioRef.current) return;
+    setAudioError(null);
+    setIsLoading(true);
     audioRef.current.currentTime = 0;
     setCurrentTime(0);
     audioRef.current
       .play()
-      .then(() => setIsPlaying(true))
-      .catch(() => setIsPlaying(false));
+      .then(() => {
+        setIsPlaying(true);
+        setIsLoading(false);
+      })
+      .catch(() => {
+        setIsPlaying(false);
+        setIsLoading(false);
+      });
   }, [episode?.id]);
 
   if (!episode || !episode.audioUrl) return null;
@@ -42,7 +62,11 @@ export const PodcastPlayerBar: FC<PodcastPlayerBarProps> = ({ episode, onClose }
       audioRef.current.pause();
       setIsPlaying(false);
     } else {
-      audioRef.current.play().then(() => setIsPlaying(true)).catch(() => {});
+      setAudioError(null);
+      audioRef.current
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => setAudioError("無法播放音訊，請稍後再試"));
     }
   };
 
@@ -70,7 +94,7 @@ export const PodcastPlayerBar: FC<PodcastPlayerBarProps> = ({ episode, onClose }
 
   return (
     <div
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-line-soft bg-bg-card/95 backdrop-blur-md px-4 py-2.5 shadow-2xl transition-all sm:px-6"
+      className="fixed inset-x-0 bottom-[calc(54px+env(safe-area-inset-bottom))] z-50 border-t border-line bg-surface/95 backdrop-blur-md px-3 py-2 shadow-pop sm:px-6 lg:bottom-0 lg:left-[180px] lg:pb-[calc(0.625rem+env(safe-area-inset-bottom))]"
       role="region"
       aria-label="音訊播放器"
     >
@@ -84,42 +108,59 @@ export const PodcastPlayerBar: FC<PodcastPlayerBarProps> = ({ episode, onClose }
         }}
         onLoadedMetadata={() => {
           if (audioRef.current) setDuration(audioRef.current.duration || 0);
+          setIsLoading(false);
+        }}
+        onWaiting={() => setIsLoading(true)}
+        onPlaying={() => {
+          setIsLoading(false);
+          setIsPlaying(true);
+          setAudioError(null);
+        }}
+        onPause={() => setIsPlaying(false)}
+        onError={() => {
+          setIsLoading(false);
+          setIsPlaying(false);
+          setAudioError("音訊載入失敗");
         }}
         onEnded={() => setIsPlaying(false)}
       />
 
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-3 gap-y-1.5 sm:flex-nowrap sm:gap-4">
         {/* Left: Info */}
-        <div className="flex min-w-0 flex-1 items-center gap-3">
+        <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
           {episode.podcastCoverUrl ? (
             <img
               src={episode.podcastCoverUrl}
               alt=""
-              className="size-11 shrink-0 rounded-lg object-cover border border-line-soft shadow-xs"
+              className="size-10 shrink-0 rounded-lg object-cover border border-line-soft shadow-xs sm:size-11"
             />
           ) : (
-            <div className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-base">
-              🎙️
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent sm:size-11" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="size-5">
+                <path d="M7 4a3 3 0 0 1 6 0v6a3 3 0 1 1-6 0V4Z" />
+                <path d="M5.5 9.643a.75.75 0 0 0-1.5 0V10c0 3.06 2.29 5.585 5.25 5.954V17.5h-1.5a.75.75 0 0 0 0 1.5h4.5a.75.75 0 0 0 0-1.5h-1.5v-1.546A6.001 6.001 0 0 0 16 10v-.357a.75.75 0 0 0-1.5 0V10a4.5 4.5 0 0 1-9 0v-.357Z" />
+              </svg>
             </div>
           )}
           <div className="min-w-0">
-            <h4 className="truncate text-[15px] sm:text-[16px] font-semibold text-ink">
+            <p className="truncate text-[14.5px] sm:text-[15.5px] font-semibold text-ink">
               {episode.titleZh || episode.title}
-            </h4>
-            <p className="truncate text-[13px] sm:text-[14px] text-ink-3">
-              {episode.podcastTitle}
+            </p>
+            <p className="truncate text-[13px] text-ink-3">
+              {audioError ? <span className="text-hot">{audioError}</span> : isLoading ? `${episode.podcastTitle} · 載入中…` : episode.podcastTitle}
             </p>
           </div>
         </div>
 
         {/* Center: Controls & Slider */}
-        <div className="flex flex-col items-center gap-1 flex-1 max-w-xl">
-          <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:flex-1 sm:max-w-xl sm:flex-col sm:gap-1">
+          <div className="flex items-center gap-2 sm:gap-3">
             {/* Skip -15s */}
             <button
               type="button"
               onClick={() => handleSkip(-15)}
-              className="rounded-full p-1.5 text-ink-3 hover:bg-bg-sunk hover:text-ink transition-colors"
+              aria-label="倒轉 15 秒"
+              className="hidden min-h-8 min-w-8 items-center justify-center rounded-full p-1.5 text-ink-3 hover:bg-bg-sunk hover:text-ink transition-colors sm:flex"
               title="倒轉 15 秒"
             >
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="size-4">
@@ -131,7 +172,8 @@ export const PodcastPlayerBar: FC<PodcastPlayerBarProps> = ({ episode, onClose }
             <button
               type="button"
               onClick={togglePlay}
-              className="flex size-9 items-center justify-center rounded-full bg-accent text-white shadow-md hover:bg-accent/90 transition-transform active:scale-95"
+              aria-label={isPlaying ? "暫停播放" : "開始播放"}
+              className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent text-accent-contrast shadow-md hover:opacity-90 transition-transform active:scale-95 sm:size-9"
             >
               {isPlaying ? (
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="size-4">
@@ -148,7 +190,8 @@ export const PodcastPlayerBar: FC<PodcastPlayerBarProps> = ({ episode, onClose }
             <button
               type="button"
               onClick={() => handleSkip(15)}
-              className="rounded-full p-1.5 text-ink-3 hover:bg-bg-sunk hover:text-ink transition-colors"
+              aria-label="快轉 15 秒"
+              className="hidden min-h-8 min-w-8 items-center justify-center rounded-full p-1.5 text-ink-3 hover:bg-bg-sunk hover:text-ink transition-colors sm:flex"
               title="快轉 15 秒"
             >
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="size-4">
@@ -160,7 +203,8 @@ export const PodcastPlayerBar: FC<PodcastPlayerBarProps> = ({ episode, onClose }
             <button
               type="button"
               onClick={cyclePlaybackRate}
-              className="rounded px-1.5 py-0.5 font-mono text-[11px] font-semibold text-ink-3 hover:bg-bg-sunk hover:text-ink border border-line-soft"
+              aria-label={`切換播放倍速，目前 ${playbackRate} 倍`}
+              className="min-h-8 min-w-9 rounded px-2 py-1 font-mono text-[12px] font-semibold text-ink-3 hover:bg-bg-sunk hover:text-ink border border-line-soft"
               title="切換播放倍速"
             >
               {playbackRate}x
@@ -168,7 +212,7 @@ export const PodcastPlayerBar: FC<PodcastPlayerBarProps> = ({ episode, onClose }
           </div>
 
           {/* Slider and Timers */}
-          <div className="flex w-full items-center gap-2">
+          <div className="hidden w-full items-center gap-2 sm:flex">
             <span className="font-mono text-[12px] text-ink-4 w-10 text-right">
               {formatTime(currentTime)}
             </span>
@@ -178,6 +222,8 @@ export const PodcastPlayerBar: FC<PodcastPlayerBarProps> = ({ episode, onClose }
               max={duration || 100}
               value={currentTime}
               onChange={handleSeek}
+              aria-label="播放進度"
+              aria-valuetext={`${formatTime(currentTime)} / ${formatTime(duration)}`}
               className="h-1 flex-1 cursor-pointer appearance-none rounded-lg bg-line-soft accent-accent"
             />
             <span className="font-mono text-[12px] text-ink-4 w-10">
@@ -187,11 +233,12 @@ export const PodcastPlayerBar: FC<PodcastPlayerBarProps> = ({ episode, onClose }
         </div>
 
         {/* Right: Close button */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1">
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full p-1.5 text-ink-4 hover:bg-bg-sunk hover:text-ink transition-colors"
+            aria-label="關閉播放器"
+            className="flex min-h-9 min-w-9 items-center justify-center rounded-full p-1.5 text-ink-4 hover:bg-bg-sunk hover:text-ink transition-colors"
             title="關閉播放器"
           >
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" className="size-4">

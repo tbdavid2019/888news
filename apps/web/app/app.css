@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
-   AIHOT design tokens — the look of the original site: warm off-white paper,
-   ink text, one teal accent (cyan in dark), hairline borders, no gradients.
-   Components use the semantic names below; values change per theme only.
+   888news design tokens — warm newsprint paper, ink text, navy/saffron
+   accent, hairline borders. Components use the semantic names below; values
+   change per theme only.
    --------------------------------------------------------------------------- */
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme {
-  --font-sans: "JetBrains Mono", "Gen Jyuu Gothic", "GenJyuuGothic", "源柔黑體", "源柔黑体", "源柔ゴシック", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
+  --font-sans: "JetBrains Mono", "Genjyuu Gothic", "Gen Jyuu Gothic", "GenJyuuGothic", "源柔黑體", "源柔黑体", "源柔ゴシック", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
   --font-mono: "JetBrains Mono", "Gen Jyuu Gothic Monospace", "GenJyuuGothicMonospace", "源柔ゴシック等幅", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 
   /* Brand (VI), fixed across themes. */
@@ -45,12 +45,14 @@
   --color-note: var(--note);
   --color-hot: var(--hot);
   --color-hot-soft: var(--hot-soft);
+  --color-hot-contrast: var(--hot-contrast);
   --color-amber: var(--amber);
   --color-amber-ink: var(--amber-ink);
   --color-amber-soft: var(--amber-soft);
   --color-ok: var(--ok);
   --color-ok-soft: var(--ok-soft);
   --color-ok-ink: var(--ok-ink);
+  --color-ok-contrast: var(--ok-contrast);
   --color-cal-plain: var(--cal-plain);
   --color-cal-confirmed: var(--cal-confirmed);
   --color-cal-announced: var(--cal-announced);
@@ -92,6 +94,7 @@
   /* The phone shell (below lg): the top bar's height, which sticky headers inside pages sit below, and
      side gutters that keep clear of the notch in landscape. The desktop shell has no top bar. */
   --bar-h: 48px;
+  --player-h: 0px;
   --gutter-l: max(16px, env(safe-area-inset-left));
   --gutter-r: max(16px, env(safe-area-inset-right));
   --font-size-cjk-floor: 13px;
@@ -120,12 +123,14 @@
   --note: #524632;
   --hot: #a9471d;
   --hot-soft: rgba(169, 71, 29, 0.10);
-  --amber: #b07500;
+  --hot-contrast: #ffffff;
+  --amber: #8a5b00;
   --amber-ink: #7a4e00;
   --amber-soft: rgba(255, 176, 16, 0.18);
   --ok: #236c4b;
   --ok-soft: rgba(35, 108, 75, 0.10);
   --ok-ink: #164d33;
+  --ok-contrast: #ffffff;
   /* Reset monitor: days mixed from the landed (green) and announced (amber) tones over the surface. */
   --cal-plain: rgba(43, 37, 26, 0.024);
   --cal-confirmed: color-mix(in srgb, var(--ok-ink) 12%, var(--surface));
@@ -175,7 +180,7 @@
   --ink: #f7f4ed;
   --ink-2: #e4dfd3;
   --ink-3: #bab4a6;
-  --ink-4: #989284;
+  --ink-4: #a29c8e;
   --line: rgba(221, 197, 139, 0.12);
   --line-strong: rgba(221, 197, 139, 0.22);
   --line-soft: rgba(221, 197, 139, 0.08);
@@ -187,17 +192,19 @@
   --note: #b6b0a2;
   --hot: #f0714b;
   --hot-soft: rgba(240, 113, 75, 0.14);
+  --hot-contrast: #171210;
   --amber: #ffb010;
   --amber-ink: #ffc247;
   --amber-soft: rgba(255, 176, 16, 0.14);
   --ok: #51cf8f;
   --ok-soft: rgba(81, 207, 143, 0.14);
   --ok-ink: #71dfa7;
+  --ok-contrast: #0b2417;
   --cal-plain: rgba(255, 255, 255, 0.03);
   --rank-1: #f0714b;
   --rank-2: #f29359;
   --rank-3: #ffb010;
-  --rank-rest: #918b7d;
+  --rank-rest: #a29c8e;
   --shadow-card: none;
   --shadow-card-hover: none;
   --shadow-soft: 0 6px 18px rgba(0, 0, 0, 0.35);
@@ -207,49 +214,7 @@
   --code-bg: #091018;
   --selection: rgba(255, 176, 16, 0.30);
 }
-/* Gen Jyuu Gothic (源柔黑體 / 源柔ゴシック) font mappings & webfont fallback */
-@font-face {
-  font-family: "Gen Jyuu Gothic";
-  src:
-    local("Gen Jyuu Gothic"),
-    local("Genjyuu Gothic"),
-    local("GenJyuuGothic"),
-    local("源柔黑體"),
-    local("源柔黑体"),
-    local("源柔ゴシック"),
-    local("Gen Jyuu Gothic Regular"),
-    local("GenJyuuGothic-Regular"),
-    url("@fontsource/genjyuu-gothic/files/genjyuu-gothic-latin-400-normal.woff2") format("woff2");
-  font-weight: 100 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Gen Jyuu Gothic";
-  src:
-    local("Gen Jyuu Gothic Medium"),
-    local("Genjyuu Gothic Medium"),
-    local("GenJyuuGothic-Medium"),
-    url("@fontsource/genjyuu-gothic/files/genjyuu-gothic-latin-500-normal.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Gen Jyuu Gothic";
-  src:
-    local("Gen Jyuu Gothic Bold"),
-    local("Genjyuu Gothic Bold"),
-    local("GenJyuuGothic-Bold"),
-    local("源柔黑體 Bold"),
-    local("源柔ゴシック Bold"),
-    url("@fontsource/genjyuu-gothic/files/genjyuu-gothic-latin-700-normal.woff2") format("woff2");
-  font-weight: 600 900;
-  font-style: normal;
-  font-display: swap;
-}
+/* Genjyuu Gothic webfont faces are registered once via @fontsource/genjyuu-gothic in root.tsx. */
 
 @layer base {
   html {
@@ -455,11 +420,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  html {
+    scroll-behavior: auto;
+  }
+  .anim-sheet-in, .anim-sheet-out, .anim-drop-in, .anim-drop-out,
+  .anim-zoom-in, .anim-zoom-out, .anim-slide-in-x, .anim-swap-in,
+  .anim-bump, .anim-pop-in, .anim-collapse-in, .anim-collapse-out,
+  .anim-notice-in, .anim-draw {
+    animation: aihot-fade-in 120ms ease-out both;
   }
   ::view-transition-group(*),
   ::view-transition-old(*),
@@ -555,7 +523,7 @@
   padding: 1.25em;
   border-radius: var(--radius-card);
   border: 1px solid var(--line);
-  background: var(--surface-raised);
+  background: var(--raised);
   box-shadow: var(--shadow-card);
   -webkit-overflow-scrolling: touch;
 }

@@ -1,5 +1,6 @@
 import { credential } from "../config.ts";
 import { sql } from "../db.ts";
+import { createSettingsCache } from "../lib/settings-cache.ts";
 
 export interface SlackMessagePayload {
   text: string;
@@ -14,33 +15,31 @@ export interface SlackMessagePayload {
   }>;
 }
 
-let cachedDbSlackUrl: string | null | undefined = undefined;
+const slackUrlCache = createSettingsCache<string | null>(30_000);
 
 export function invalidateSlackCache() {
-  cachedDbSlackUrl = undefined;
+  slackUrlCache.invalidate();
 }
 
 export async function getSlackWebhookUrl(): Promise<string | null> {
-  if (cachedDbSlackUrl !== undefined) return cachedDbSlackUrl;
+  const cached = slackUrlCache.get();
+  if (cached !== undefined) return cached;
   try {
     const [row] = await sql<{ value: Record<string, string> }[]>`SELECT value FROM settings WHERE key = 'webhook_channels'`;
     if (row?.value) {
       if (row.value.slackWebhookUrl === "" || row.value.slackWebhookUrl === "disabled") {
-        cachedDbSlackUrl = null;
-        return null;
+        return slackUrlCache.set(null);
       }
       if (row.value.slackWebhookUrl) {
-        cachedDbSlackUrl = row.value.slackWebhookUrl;
-        return cachedDbSlackUrl;
+        return slackUrlCache.set(row.value.slackWebhookUrl);
       }
     }
   } catch {}
-  cachedDbSlackUrl = credential("integrations", "SLACK_WEBHOOK_URL") || process.env.SLACK_WEBHOOK_URL || null;
-  return cachedDbSlackUrl;
+  return slackUrlCache.set(credential("integrations", "SLACK_WEBHOOK_URL") || process.env.SLACK_WEBHOOK_URL || null);
 }
 
 export function isSlackConfigured(): boolean {
-  return Boolean(cachedDbSlackUrl || credential("integrations", "SLACK_WEBHOOK_URL") || process.env.SLACK_WEBHOOK_URL);
+  return Boolean(slackUrlCache.get() || credential("integrations", "SLACK_WEBHOOK_URL") || process.env.SLACK_WEBHOOK_URL);
 }
 
 export async function sendSlackWebhook(
@@ -53,6 +52,7 @@ export async function sendSlackWebhook(
   try {
     const res = await fetch(url, {
       method: "POST",
+      redirect: "error",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(payload),
       signal: AbortSignal.timeout(15_000),

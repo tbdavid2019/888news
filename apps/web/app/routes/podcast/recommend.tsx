@@ -90,7 +90,7 @@ export default function PodcastRecommendPage() {
           <div className="flex items-center gap-1.5 rounded-xl bg-bg-sunk p-1 border border-line-soft text-[15px] font-medium">
             <Link
               to="/podcast/recommend"
-              className="rounded-lg bg-bg-card px-4 py-2 text-ink shadow-xs transition-colors"
+              className="rounded-lg bg-surface px-4 py-2 text-ink shadow-xs transition-colors"
             >
               推薦單集
             </Link>

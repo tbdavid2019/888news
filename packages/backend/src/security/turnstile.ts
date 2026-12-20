@@ -43,7 +43,12 @@ const circuitBreaker: CircuitBreakerState = {
 const fallbackSubmissions = new Map<string, number[]>();
 
 function getSecretForDwell(): string {
-  return credential("auth", "SESSION_SECRET") ?? "turnstile-fallback-secret-2026";
+  const secret = credential("auth", "SESSION_SECRET");
+  if (secret) return secret;
+  if (config.environmentName === "production") {
+    throw new Error("SESSION_SECRET is required for Turnstile dwell token signing in production");
+  }
+  return "turnstile-fallback-dev-only";
 }
 
 /**
@@ -140,20 +145,29 @@ export function isTurnstileDegraded(now = Date.now()): boolean {
   return false;
 }
 
+let lastProbeAt = 0;
+let lastProbeOk = true;
+const PROBE_CACHE_MS = 20_000;
+
 /**
  * Active probe to verify if Cloudflare challenges service is reachable.
- * Uses a fast 1500ms timeout to avoid delaying real visitors.
+ * Cached for 20s to avoid outbound amplification on tokenless bursts.
  */
-export async function probeCloudflareHealth(): Promise<boolean> {
+export async function probeCloudflareHealth(now = Date.now()): Promise<boolean> {
+  if (lastProbeAt > 0 && now - lastProbeAt < PROBE_CACHE_MS) {
+    return lastProbeOk;
+  }
   try {
     const res = await fetch("https://challenges.cloudflare.com/cdn-cgi/trace", {
       method: "GET",
       signal: AbortSignal.timeout(1500),
     });
-    return res.ok;
+    lastProbeOk = res.ok;
   } catch {
-    return false;
+    lastProbeOk = false;
   }
+  lastProbeAt = now;
+  return lastProbeOk;
 }
 
 /**
@@ -179,6 +193,8 @@ export function resetTurnstileState(): void {
   circuitBreaker.status = "HEALTHY";
   circuitBreaker.consecutiveFailures = 0;
   circuitBreaker.lastFailureTime = 0;
+  lastProbeAt = 0;
+  lastProbeOk = true;
   fallbackSubmissions.clear();
 }
 
@@ -202,27 +218,34 @@ function executeFallback(
     };
   }
 
-  // 2. Enforce human dwell time via cryptographically signed token
-  if (dwellToken) {
-    const dwell = verifyDwellToken(dwellToken, action);
-    if (!dwell.valid) {
-      if (dwell.reason === "too_fast") {
-        return {
-          ok: false,
-          status: 400,
-          code: "too_fast",
-          message: "表單提交過快，請稍候重試。",
-          mode: "fallback",
-        };
-      }
+  // 2. Enforce human dwell time via cryptographically signed token (required in fallback mode)
+  if (!dwellToken) {
+    return {
+      ok: false,
+      status: 400,
+      code: "invalid_dwell_token",
+      message: "缺少安全驗證標記，請重新整理頁面後再試。",
+      mode: "fallback",
+    };
+  }
+  const dwell = verifyDwellToken(dwellToken, action);
+  if (!dwell.valid) {
+    if (dwell.reason === "too_fast") {
       return {
         ok: false,
         status: 400,
-        code: "invalid_dwell_token",
-        message: "驗證逾期或無效，請重新整理頁面後再試。",
+        code: "too_fast",
+        message: "表單提交過快，請稍候重試。",
         mode: "fallback",
       };
     }
+    return {
+      ok: false,
+      status: 400,
+      code: "invalid_dwell_token",
+      message: "驗證逾期或無效，請重新整理頁面後再試。",
+      mode: "fallback",
+    };
   }
 
   console.warn(JSON.stringify({

@@ -75,7 +75,7 @@
 
 ## 5. 门槛与校准：`industry/selection.ts`
 
-两次评分之和 ≥ 2 × 门槛才入选。默认门槛（T1 60、T1_5 65、T2 76）是 AIHOT 在 AI 领域校准出来的，换了行业和提示词，需要重新校准：
+默认评分调用次数为 **`SCORE_CALLS=1`**（可在环境变量调整）。默认门槛（T1 `60`、T1_5 `65`、T2 `76`，另有分类门槛 `classes` 与 `browseFloor: 40`）是示例行业校准结果，换了行业和提示词需要重新校准：
 
 1. 从你的信源里挑 100–200 条资料，自己标“该选 / 不该选”，存成 `.data/gold.jsonl`（格式见 [精选与校准](selection.md)，`industry/gold.example.jsonl` 有两条示例）。
 2. 运行 `node --env-file=.env scripts/eval-selection.ts --gold .data/gold.jsonl`，看准确率、查准率、查全率，和不同门槛下的结果。
@@ -95,11 +95,11 @@
 - `logo.svg`、`icon.png`（512）、`icon-192.png`、`apple-icon.png`（180）、`favicon.ico`：站点图标。
 - `nameplates/`：日报、周报、月报页顶部的报头字（比如“AI日报”）。换了行业词以后重新生成：
   ```bash
-  npm pack @fontsource/noto-sans-sc@5.3.0 && tar xzf fontsource-noto-sans-sc-5.3.0.tgz
+  npm pack @fontsource/noto-sans-tc@5.3.0 && tar xzf fontsource-noto-sans-tc-5.3.0.tgz
   node scripts/nameplates.ts package
   ```
 - 关于页的二维码：在后台“设置”里上传，或者把图片放进 `industry/brand/contact/`。
-- 网页左上角的站名标志在 `apps/web/app/components/Logo.tsx`，默认用站名文字；有自己的 Logo 可以换成图片。
+- 网页左上角的站名标志在 `apps/web/app/components/Logo.tsx`，默认渲染 `/logo.svg`。
 
 请不要使用 AIHOT 的名字和 Logo。
 

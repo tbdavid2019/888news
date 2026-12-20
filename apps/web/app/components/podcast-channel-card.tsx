@@ -11,7 +11,7 @@ export const PodcastChannelCard: FC<PodcastChannelCardProps> = ({ channel }) => 
   const isFollowed = useIsPodcastFollowed(channel.id);
 
   return (
-    <div className="group relative flex items-center justify-between gap-3.5 rounded-xl border border-line-soft bg-bg-card p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-line hover:shadow-md">
+    <div className="group relative flex items-center justify-between gap-3.5 rounded-xl border border-line-soft bg-surface p-4 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-line hover:shadow-md">
       {/* Left: Avatar & Meta */}
       <Link
         to={`/podcast/channels/${channel.slug || channel.id}`}
@@ -54,7 +54,7 @@ export const PodcastChannelCard: FC<PodcastChannelCardProps> = ({ channel }) => 
         className={`flex size-8 shrink-0 items-center justify-center rounded-lg transition-all ${
           isFollowed
             ? "bg-ok-soft text-ok hover:bg-rose-500/10 hover:text-rose-500"
-            : "bg-amber-500 text-white hover:bg-amber-600 shadow-xs"
+            : "bg-saffron text-saffron-ink hover:opacity-90 shadow-xs"
         }`}
       >
         {isFollowed ? (

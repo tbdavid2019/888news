@@ -36,15 +36,15 @@
 
 | 特性維度 | 原版 AIHOT | 888news（本專案分支） |
 |---|---|---|
-| **預設語系** | 簡體中文 (`zh-CN`) | **台灣繁體中文 (`zh-TW`)**，支援 `twp` 台灣用語伺服端動態轉換 |
-| **計費與幣別** | 預設人民幣 (CNY ¥) | **預設美元 (USD $) 並支援新台幣 (TWD NT$)**，徹底剔除人民幣依賴 |
-| **即時告警與廣播** | 僅支援飛書 (Feishu) | **Slack、Discord、Telegram** 國際化即時 Webhook 告警與廣播 |
-| **X (Twitter) 採集** | 必須付費訂閱 SocialData API | **原生整合 `2md.aiurl.tw`**，免 API Key 即刻抓取 X 推文與多媒體 |
+| **預設語系** | 簡體中文 (`zh-CN`) | **台灣繁體中文 (`zh-TW`)**，後端寫入前詞彙正規化 + 客戶端 OpenCC `twp` 自動轉換 |
+| **計費與幣別** | 預設人民幣 (CNY ¥) | **預設新台幣 (TWD NT$) 並支援美元 (USD $)**（固定參考匯率顯示；後端仍保留 `USD/CNY` 快照換算） |
+| **即時告警與廣播** | 僅支援飛書 (Feishu) | **Slack、Discord、Telegram、SMTP Email** 國際化即時告警與廣播（保留可選飛書） |
+| **X (Twitter) 採集** | 必須付費訂閱 SocialData API | **整合 `2md` Universal Reader 叢集**，免 API Key 即可抓取 X 推文與全文 |
 | **行動端與 PWA** | 一般響應式網頁 | **完整 PWA 化**，支援 Android / iOS Safari「加到主畫面」獨立安裝與離線快取 |
 | **Docker 鏡像** | 需本機自行編譯 | **官方 GHCR 多架構預編譯映像檔** (`ghcr.io/tbdavid2019/888news`)，隨拉即跑 |
 | **自動化部署** | 手動拉取更新 | **GitHub Actions 矩陣建置 + Watchtower** 無感自動輪詢熱更新 |
-| **Podcast 智庫與上市公司行情** | 無 | **收錄 100+ 全球頂尖 Podcast、零磁碟串流播放器、聯動 Yahoo Finance 即時美股/台股行情，並雙向匯流全站動態** |
-| **閱讀排版與字體規範** | 預設系統無襯線字體 | **導入 `JetBrains Mono`（Google Fonts 可變字型）+ `Gen Jyuu Gothic`（源柔黑體），嚴格落實中文字級 $\ge$ 12pt (16px) 標準** |
+| **Podcast 智庫與上市公司行情** | 無 | **收錄 100 檔 Podcast、零磁碟串流播放器、聯動 Yahoo Finance 行情，並匯流全站動態** |
+| **閱讀排版與字體規範** | 預設系統無襯線字體 | **`JetBrains Mono` 等寬優先 + `Genjyuu Gothic`（源柔黑體），CJK 字級下限 `13px`** |
 
 ---
 
@@ -54,7 +54,7 @@
 
 每天科技圈有成千上萬條資訊發布，但其中 90% 都是同質公關稿、轉述水文與瑣碎雜訊。888news 透過完整的流水線處理：
 1. **盯住海量信源**：官方部落格、科技媒體、X / Twitter、GitHub Releases、研究機構等。
-2. **雙引擎決策預篩與深度評分**：先由本地 Clef-flash / Jev 決策引擎秒級過濾低分雜訊（0 Token 消耗），再由精選大模型進行五維品味裁決，只有高價值情報才能入選。
+2. **預篩、評分與寫作管線**：透過 `chatJson` 直接執行預篩 (`runPrefilter`) → 0–100 評分 (`runScores`，低於 `NOISE_SCORE_CUTOFF` 雜訊短路過濾) → 結構化抽取 (`runStructure`) → 標題摘要與推薦理由寫作。
 3. **事件聚類與熱度榜**：運用向量相似度與模型二次驗證，將多篇報導同一事件的內容歸組為單一事件，計算獨立討論源，真實反映熱點排行。
 4. **全平台交付**：提供網頁、PWA 應用、深淺色切換、RSS 訂閱、RESTful OpenAPI、MCP (Model Context Protocol) 以及 `llms.txt`。
 
@@ -65,7 +65,7 @@
 ### 🌐 1. 全方位多語系與台灣在地化 (Multi-Language & Localization)
 - **繁 | EN | 简 平滑切換**：以台灣繁體中文（`zh-TW`）為核心，提供繁中、英文（`en`）、簡中（`zh-CN`）完整介面字典支援。
 - **三層台灣用語根治（Prompt + 確定性詞彙守衛 + OpenCC 修補）**：結合純台灣正體中文提示詞（`rules-taiwan-zh.md`）、後端寫入前確定性正規化守衛 `normalizeTaiwanTerms`（自動轉換如 `上面級 → 上級火箭`、`助推器 → 推進器`、`數據庫 → 資料庫`、`服務器 → 伺服器`、`智慧體 → AI 助理` 等並避開程式碼與 URL），以及前端 OpenCC `tw-fixup` 防誤轉保護（修正 `系統／實例／連接器`），確保全站用語純正道地。
-- **美元與新台幣切換**：完全移除人民幣顯示，預設採用美元（USD $），並提供即時匯率轉換切換為新台幣（NT$）。
+- **新台幣與美元切換**：預設顯示新台幣（TWD NT$），可切換為美元（USD $），使用固定參考換算係數（`format.ts`）呈現成本與定價。
 
 ### 📱 2. 完整 PWA 支援 (Progressive Web App)
 - **原生 App 級安裝體驗**：完整配置 Web Manifest、Apple Mobile Web App Meta 標籤與高解析向量圖示。
@@ -81,22 +81,19 @@
 - **同一件事只看一次**：不論多少家媒體轉載、社群如何討論，同一事件彙整為一個主卡片，後續發展串聯在事件時間軸上。
 - **防灌水熱度評分**：單一媒體發十篇僅計一次權重，結合 48 小時時間衰減演算法，精準呈現真正引起全網關注的重要趨勢。
 
-### 🛡️ 5. 全球頂級 LLM 支援、多級熔斷防驚群 Fallback
-- **廣泛服務商相容**：原生預設整合 Groq（Llama 3.3 70B, DeepSeek R1, GPT-OSS）、Google Gemini（2.5 Flash, 2.5 Pro）、OpenAI（GPT-4o, GPT-4o-mini）以及任何相容 OpenAI 的 API 端點。
-- **三級容災架構 (`Primary` $\rightarrow$ `Fallback 1` $\rightarrow$ `Fallback 2`)**：遇到 Rate Limit (HTTP 429) 或 5xx 故障時自動無縫降級，保障 24/7 流水線不停擺。
-- **熔斷器 (Circuit Breaker) & 防驚群效應 (Anti-Thundering Herd)**：具備隨機抖動退避與併發限制信號量，徹底消除峰值流量瞬間壓垮備用 LLM 的驚群效應。
+### 🛡️ 5. 全球頂級 LLM 支援、6 槽位容災與熔斷防驚群 Fallback
+- **廣泛服務商相容**：原生預設整合 Groq、Google Gemini、OpenAI 以及任何相容 OpenAI 的 API 端點，並支援後台動態設定（DB 覆寫搭配 30s TTL 快取）。
+- **六槽位容災架構 (`Primary` + `Fallback 1–5`)**：遇到 Rate Limit (HTTP 429) 或 5xx 故障時自動依序降級，保障 24/7 流水線不停擺。
+- **熔斷器 (Circuit Breaker) & 防驚群效應**：具備 `Retry-After` 上限（300s）、隨機抖動退避與併發限制信號量（含佇列上限），避免壓垮備援端點。
 
-### ⚡ 6. 本地/雲端雙引擎結構化決策加速（Clef-flash & TypeSafe Jev System One）
-- **徹底告別 Groq Token 消耗與 Rate Limit**：將「大模型深度寫作」與「前置結構化決策」職責分離。大量進線材料先由專屬決策引擎處理，預篩 BLOCK 或初評 < 35 分雜訊直接短路丟棄，**Groq Token 消耗暴降 80%~90%**。
-- **四層級聯決策架構**：
-  - **Tier 0-A（自建 Clef 主力端點，GPU 極速）**：優先呼叫 `https://clef.create360.ai/v1`（RTX A4000 GPU，`--ubatch 4096`，延遲 ~0.5s，0 Token 成本）。
-  - **Tier 0-B（自建 Clef 備援端點，自建雙機容災）**：主力異常或逾時自動平滑切換至 `https://clef.aiurl.tw/v1`。
-  - **Tier 1（雲端極速備援）**：內建 TypeSafe Jev 決策模型（`api.typesafe.ai/v1/systemone`），延遲僅 ~350ms，支援多金鑰自動輪換與 402/429 故障轉移。
-  - **Tier 2（常規大模型兜底）**：當決策引擎均不可用時，自動平滑降級回常規 LLM 預篩，確保服務 100% 不中斷。
+### ⚡ 6. AI 伴隨問答、讀者留言與多平台重置監控
+- **AI 伴隨問答 (`AskCompanion`)**：支援站方預設每日免費額度與可折疊的進階 BYOK（自備 API 金鑰，僅存本機瀏覽器、經由 Worker 私有橋接 `ASK_WORKER_PORT` 串流轉發且零落盤）。
+- **讀者留言（Garrul）與多平台重置監控**：支援文章與事件頁討論串，並同步追蹤 Codex、Antigravity、Claude、Grok 四大平台額度重置動態（`/resets`）。
+- **OpenRouter 決策模型觀察榜**：`/leaderboard/decisions` 呈現分類調用份額與變化。
 
-### 📡 7. 多渠道 Webhook 通知 (Slack / Discord / Telegram)
-- 揮別單一通訊軟體限制，全方位支援 **Slack**、**Discord**、**Telegram** 即時 Webhook 與 Bot 通知。
-- 系統告警（如 LLM 降級觸發、採集靜默警報、每日情報摘要）與使用者提交之意見反饋均可即時、非同步並行廣播至指定頻道。
+### 📡 7. 多渠道通知 (Slack / Discord / Telegram / SMTP Email)
+- 全方位支援 **Slack**、**Discord**、**Telegram** 與 **SMTP Email**（強制 TLS / STARTTLS 保護憑證），並保留可選飛書。
+- 系統告警與使用者提交之意見反饋均可非同步並行廣播至指定頻道；稽核紀錄會自動遮罩所有 API Key / Token / Webhook Secret。
 
 ### 🔌 8. 為 AI Agent 與開放生態而生
 - **Model Context Protocol (MCP)**：內建 MCP Server，任何 AI Agent（如 Claude Desktop、Cursor、Cline）均可直接掛載為工具，呼叫最新情報與搜尋。
@@ -107,11 +104,11 @@
 - **零磁碟 HTML5 音訊串流播放器**：嚴格落實「零磁碟政策」，直接由客戶端串流遠端媒體，不下載、不佔用本機伺服器磁碟；支援 15 秒快進/倒退、浮動播放列、進度拖曳與時長計算。
 - **Local-First 頻道關注與單集收藏**：採用 `useSyncExternalStore` 離線狀態管理，無須登入即可跨頁面記憶關注與收藏。
 - **Yahoo Finance 上市公司行情聯動（100% 真實數據）**：徹底剔除假資料與 0.00% 佔位符，快取 118+ 檔美股/台股（如 NVDA、TSMC 2330.TW、UMC、META、AMZN、GOOGL、MSFT、GS、JPM 等）即時價格與漲跌百分比。
-- **雙向生態打通**：Podcast 節目自動登記為正式信源並經由決策引擎評分（85分）歸類為 `#專家觀點`，無縫匯流進入「全部 AI 動態」與「精選」串流，並於單篇詳情頁內建專屬引流導航卡片。
+- **雙向生態打通**：Podcast 節目自動登記為正式信源，依中文標題/摘要完整性與評分規則（有完整中文內容預設 65 分，否則 58 分；門檻 ≥ 76 才進入精選）匯流至「全部動態」，並於單篇詳情頁內建專屬引流卡片。
 
 ### 📖 10. 頂級正體中文排版規範與雙字型整合 (Craft & Typography)
-- **JetBrains Mono + Gen Jyuu Gothic（源柔黑體）雙字型整合**：引入 Google Fonts `JetBrains Mono`（全字重可變字型與等寬代碼/數字字體，支援光學尺寸調整）與 `Gen Jyuu Gothic`（源柔黑體 / 源柔ゴシック，圓潤高可讀性中文字體），字型兼具現代極簡科技感與柔和排版美學。
-- **嚴格執行 12pt（16px）中文字級標準**：中文介面所有文字至少 16px；標題可依層級放大，數字與程式碼保留適合其用途的密集尺寸。
+- **JetBrains Mono + Genjyuu Gothic（源柔黑體）雙字型整合**：`--font-sans` 以 `JetBrains Mono` 等寬優先搭配 `Genjyuu Gothic`（由 `@fontsource/genjyuu-gothic` 單一註冊），兼具鮮明等寬視覺與柔和中文可讀性。
+- **CJK 可讀字級下限**：主內文採 `16px–18px` 閱讀尺度，並以 `--font-size-cjk-floor: 13px` 保障輔助資訊在行動裝置上的清晰度。
 
 ---
 

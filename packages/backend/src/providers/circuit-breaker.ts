@@ -15,6 +15,7 @@ export interface ProviderCircuit {
   lastFailureTime: number;
   openedAt: number;
   cooldownMs: number;
+  retryAfterUntil: number;
   inFlightCanary: boolean;
   activeCount: number;
   waitQueue: Array<() => void>;
@@ -31,6 +32,7 @@ function getCircuit(key: string, opts?: CircuitBreakerOptions): ProviderCircuit 
       lastFailureTime: 0,
       openedAt: 0,
       cooldownMs: opts?.cooldownMs ?? 60_000,
+      retryAfterUntil: 0,
       inFlightCanary: false,
       activeCount: 0,
       waitQueue: [],
@@ -40,9 +42,13 @@ function getCircuit(key: string, opts?: CircuitBreakerOptions): ProviderCircuit 
   return c;
 }
 
+function openUntil(c: ProviderCircuit): number {
+  return Math.max(c.openedAt + c.cooldownMs, c.retryAfterUntil);
+}
+
 export function getCircuitState(key: string): CircuitState {
   const c = getCircuit(key);
-  if (c.state === "OPEN" && Date.now() - c.openedAt >= c.cooldownMs) {
+  if (c.state === "OPEN" && Date.now() >= openUntil(c)) {
     c.state = "HALF_OPEN";
   }
   return c.state;
@@ -64,10 +70,11 @@ export function canExecute(key: string, opts?: CircuitBreakerOptions): CanExecut
   const now = Date.now();
 
   if (c.state === "OPEN") {
-    if (now - c.openedAt >= c.cooldownMs) {
+    const until = openUntil(c);
+    if (now >= until) {
       c.state = "HALF_OPEN";
     } else {
-      return { allow: false, isCanary: false, state: "OPEN", reason: `Circuit is OPEN (cooldown remaining: ${Math.ceil((c.openedAt + c.cooldownMs - now) / 1000)}s)` };
+      return { allow: false, isCanary: false, state: "OPEN", reason: `Circuit is OPEN (cooldown remaining: ${Math.ceil((until - now) / 1000)}s)` };
     }
   }
 
@@ -90,6 +97,7 @@ export function canExecute(key: string, opts?: CircuitBreakerOptions): CanExecut
 export function recordSuccess(key: string): void {
   const c = getCircuit(key);
   c.failureCount = 0;
+  c.retryAfterUntil = 0;
   c.inFlightCanary = false;
   c.state = "CLOSED";
 }
@@ -103,18 +111,19 @@ export function recordFailure(key: string, error: unknown, status?: number | nul
     c.cooldownMs = opts.cooldownMs;
   }
   const threshold = opts?.failureThreshold ?? 3;
-  c.lastFailureTime = Date.now();
+  const now = Date.now();
+  c.lastFailureTime = now;
   c.inFlightCanary = false;
   c.failureCount += 1;
 
   // Immediate trip on HTTP 429 (Rate Limit) or consecutive failures >= threshold
   if (status === 429 || c.failureCount >= threshold || c.state === "HALF_OPEN") {
     c.state = "OPEN";
-    c.openedAt = Date.now();
-    // Support dynamic Retry-After cooldown if provided in header or error
+    c.openedAt = now;
+    // Support dynamic Retry-After cooldown capped at 300s without mutating base cooldownMs.
     if (status === 429 && typeof error === "object" && error !== null && "retryAfterSeconds" in error) {
       const sec = Number((error as { retryAfterSeconds?: number }).retryAfterSeconds);
-      if (Number.isFinite(sec) && sec > 0) c.cooldownMs = sec * 1000;
+      if (Number.isFinite(sec) && sec > 0) c.retryAfterUntil = now + Math.min(sec * 1000, 300_000);
     }
   }
 }
@@ -138,6 +147,9 @@ export async function withConcurrencyLimit<T>(
 ): Promise<T> {
   const c = getCircuit(key);
   if (c.activeCount >= maxConcurrency) {
+    if (c.waitQueue.length >= 64) {
+      throw new Error(`Concurrency queue full for ${key}`);
+    }
     // Wait until an active slot is released
     await new Promise<void>((resolve) => {
       c.waitQueue.push(resolve);
