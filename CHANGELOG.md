@@ -2,6 +2,12 @@
 
 本專案遵循語意化版本（Semantic Versioning）與時序更新原則，記錄所有架構升級、功能迭代、UI/UX 優化與 Bug 修復。
 
+## [2026-12-20] — 修復 `tests/analyze.test.ts` 過期簡體提示詞斷言
+
+- **測試修正 (`tests/analyze.test.ts`)**：將已不存在的舊簡體提示詞斷言（`【摘要答案前置规则` / `【标题自洽规则`）更新為符合現行 `industry/prompts/content-understanding.md` 的台灣繁體中文標題與摘要規範斷言（`## 繁體中文標題和摘要` / `一律使用台灣繁體中文`）。
+
+---
+
 ## [2026-12-20] — 移除 `docker-compose.yml` 內建的舊版 Watchtower
 
 - **解耦部署策略 (`docker-compose.yml`, `docs/deploy.md`)**：移除內建且已停更的 `containrrr/watchtower` 服務，保留 `com.centurylinklabs.watchtower.enable=true` 與 `scope=888news` label，改由宿主機外部統一以 `ghcr.io/nicholas-fedor/watchtower:latest` 管理自動更新。
