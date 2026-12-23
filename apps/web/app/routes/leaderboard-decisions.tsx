@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link, useLoaderData } from "react-router";
 import type { Route } from "./+types/leaderboard-decisions";
-import type { LbDecisionsBoardResponse } from "@aihot/contracts/leaderboard";
-import { SITE } from "@aihot/industry/site";
+import type { LbDecisionsBoardResponse } from "@888news/contracts/leaderboard";
+import { SITE } from "@888news/industry/site";
 import { IconArrowUpRight } from "../components/icons";
 import { Select } from "../components/ui/Controls";
 import { PillTabs } from "../components/ui/Tabs";

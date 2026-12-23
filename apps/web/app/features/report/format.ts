@@ -1,5 +1,5 @@
 // Names, dates and grouping for daily, weekly and monthly reports.
-import type { ReportNavigationEntry, ReportKind } from "@aihot/contracts/site";
+import type { ReportNavigationEntry, ReportKind } from "@888news/contracts/site";
 import { beijingWeekday } from "../../lib/format";
 
 export const KINDS: ReportKind[] = ["daily", "weekly", "monthly"];
@@ -27,7 +27,7 @@ export function isoWeekRange(key: string): [string, string] {
   return [ymd(monday), ymd(new Date(monday.getTime() + 6 * 86400000))];
 }
 
-import { withSubject } from "@aihot/industry/site";
+import { withSubject } from "@888news/industry/site";
 
 /** First and last day of a month key such as 2026-08. */
 export function monthRange(key: string): [string, string] {

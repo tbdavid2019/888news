@@ -1,4 +1,4 @@
-import type { LbBoardEntry } from "@aihot/contracts/leaderboard";
+import type { LbBoardEntry } from "@888news/contracts/leaderboard";
 import weights from "./model-weights.json" with { type: "json" };
 import { providerSlugOf } from "./providers.ts";
 import { BOARD_LIMIT } from "./registry.ts";

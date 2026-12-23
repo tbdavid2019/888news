@@ -8,8 +8,8 @@ import type {
   LbDecisionEntry,
   LbDecisionMarketShareEntry,
   LbDecisionsBoardResponse,
-} from "@aihot/contracts/leaderboard";
-import { LEADERBOARD_PUBLIC_BOARDS } from "@aihot/contracts/taxonomy";
+} from "@888news/contracts/leaderboard";
+import { LEADERBOARD_PUBLIC_BOARDS } from "@888news/contracts/taxonomy";
 import { sql } from "../db.ts";
 import { guardedFetch } from "../lib/http-fetch.ts";
 import { modelSlug } from "./fetch/identity.ts";

@@ -2,7 +2,7 @@
 // context are stored before the cursor moves; recognition runs afterwards in publication order.
 // Normal cadence is 5 minutes, as the public v1 description states; after an outage or an
 // announcement it is 3 minutes for a while.
-import { getMonitorPlatform, MONITOR_PLATFORMS, type MonitorPlatformId } from "@aihot/contracts/monitor";
+import { getMonitorPlatform, MONITOR_PLATFORMS, type MonitorPlatformId } from "@888news/contracts/monitor";
 import { sql } from "../db.ts";
 import { shutdownSignal } from "../jobs/queue.ts";
 import { credential } from "../config.ts";
@@ -12,7 +12,7 @@ import { deliverContent } from "../notify/deliver.ts";
 import { applyRecognition } from "./assemble.ts";
 import { recognizePost, type ContextInput, type OpenEventInput } from "./recognize.ts";
 import { bjIso, codexResetsSnapshot, MONITOR_PAGE_URL } from "./read.ts";
-import { SITE } from "@aihot/industry/site";
+import { SITE } from "@888news/industry/site";
 
 export const AUTHOR = "thsottiaux";
 const NORMAL_EVERY_MS = 5 * 60_000;

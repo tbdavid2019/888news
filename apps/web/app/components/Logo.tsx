@@ -1,5 +1,5 @@
 // The site's logo from /logo.svg.
-import { SITE } from "@aihot/industry/site";
+import { SITE } from "@888news/industry/site";
 
 export function Wordmark({ size = 36, className = "" }: { size?: number; className?: string }) {
   return (

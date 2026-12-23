@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { parseYahooChartQuote } from "@aihot/backend/providers/market";
+import { parseYahooChartQuote } from "@888news/backend/providers/market";
 
 test("parseYahooChartQuote correctly extracts price and percentage change", () => {
   const mockYahooResponse = {

@@ -8,7 +8,7 @@ import {
   parseCompactCount,
   parseOpenRouterDecisionsHtml,
   parseOpenRouterMarketShareHtml,
-} from "@aihot/backend/leaderboard/openrouter-decisions";
+} from "@888news/backend/leaderboard/openrouter-decisions";
 
 test("parseCompactCount parses k/m/b/t suffixes, requests labels, and plain numbers", () => {
   assert.equal(parseCompactCount("891M requests"), 891_000_000);

@@ -2,7 +2,7 @@ import { data, redirect } from "react-router";
 import { detectLocale } from "./i18n/detect.ts";
 import { localizeData } from "./i18n/converter.server.ts";
 import type { Locale } from "./i18n/types.ts";
-import { SITE } from "@aihot/industry/site";
+import { SITE } from "@888news/industry/site";
 
 
 const API_BASE = process.env.API_BASE_URL || "http://127.0.0.1:3001";
@@ -24,7 +24,7 @@ export async function apiGet<T>(
   init?: { signal?: AbortSignal; headers?: Record<string, string>; responseHeaders?: Headers; request?: Request; locale?: Locale }
 ): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`, {
-    headers: { accept: "application/json", "x-aihot-ssr": "1", ...init?.headers },
+    headers: { accept: "application/json", "x-888news-ssr": "1", ...init?.headers },
     signal: init?.signal ? AbortSignal.any([init.signal, AbortSignal.timeout(15_000)]) : AbortSignal.timeout(15_000),
   });
   if (!res.ok) {

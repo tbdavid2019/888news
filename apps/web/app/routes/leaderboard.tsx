@@ -1,8 +1,8 @@
 import { Link, data, useLoaderData } from "react-router";
 import { useEffect, useState } from "react";
 import type { Route } from "./+types/leaderboard";
-import type { LbBoardResponse } from "@aihot/contracts/leaderboard";
-import { SITE } from "@aihot/industry/site";
+import type { LbBoardResponse } from "@888news/contracts/leaderboard";
+import { SITE } from "@888news/industry/site";
 import { edgeTtl, loadOr404 } from "../lib/api.server";
 import { breadcrumbLd, pageMeta, siteUrl, titled } from "../lib/seo";
 import { BoardTable, SORTS, type SortKey } from "../features/leaderboard/BoardTable";

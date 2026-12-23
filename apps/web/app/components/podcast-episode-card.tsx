@@ -1,5 +1,5 @@
 import type { FC } from "react";
-import type { PodcastEpisodeItem } from "@aihot/backend/publication/podcast";
+import type { PodcastEpisodeItem } from "@888news/backend/publication/podcast";
 import { useIsPodcastEpisodeStarred, toggleStarPodcastEpisode } from "../lib/local-state";
 
 export interface PodcastEpisodeCardProps {

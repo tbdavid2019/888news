@@ -1,11 +1,11 @@
 // Recognition of Tibo's posts: the model translates and states what the post claims; code checks
 // the boundaries (kinds, actions, times, relations) independent of wording.
 import { z } from "zod";
-import { getMonitorPlatform, type MonitorPlatformId } from "@aihot/contracts/monitor";
+import { getMonitorPlatform, type MonitorPlatformId } from "@888news/contracts/monitor";
 import { modelFor } from "../editorial/models.ts";
 import { chatJson } from "../providers/llm.ts";
 import { pacificParts } from "./time.ts";
-import { SITE } from "@aihot/industry/site";
+import { SITE } from "@888news/industry/site";
 
 export const RECOGNIZE_PROMPT_VERSION = "reset-monitor-2026-11-26.1";
 

@@ -1,4 +1,4 @@
-import { beijingDate, beijingTime, beijingWeekday } from "@aihot/contracts/time";
+import { beijingDate, beijingTime, beijingWeekday } from "@888news/contracts/time";
 import type { Locale } from "./i18n/types.ts";
 
 export { beijingDate, beijingTime, beijingWeekday };

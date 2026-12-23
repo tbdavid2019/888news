@@ -1,5 +1,5 @@
 import type { FC } from "react";
-import type { PodcastChannelItem } from "@aihot/backend/publication/podcast";
+import type { PodcastChannelItem } from "@888news/backend/publication/podcast";
 import { useIsPodcastFollowed, toggleFollowPodcast } from "../lib/local-state";
 import { Link } from "react-router";
 

@@ -10,8 +10,8 @@ x-app: &app
     - "com.centurylinklabs.watchtower.scope=888news"
   environment: &app-env
     NODE_ENV: production
-    DATABASE_URL: postgres://aihot:${POSTGRES_PASSWORD:-aihot}@db:5432/aihot
-    AIHOT_DATA_DIR: /data
+    DATABASE_URL: ${DATABASE_URL:-postgres://${POSTGRES_USER:-888news}:${POSTGRES_PASSWORD:-888news}@db:5432/${POSTGRES_DB:-888news}}
+    NEWS888_DATA_DIR: /data
     API_BASE_URL: http://api:3001
     LOCAL_ROUTER_URL: http://web:3000
   volumes:
@@ -25,13 +25,13 @@ services:
     image: postgres:17-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_USER: aihot
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-aihot}
-      POSTGRES_DB: aihot
+      POSTGRES_USER: ${POSTGRES_USER:-888news}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-888news}
+      POSTGRES_DB: ${POSTGRES_DB:-888news}
     volumes:
       - db:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U aihot -d aihot"]
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-888news} -d $${POSTGRES_DB:-888news}"]
       interval: 5s
       timeout: 5s
       retries: 30

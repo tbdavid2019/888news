@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { SITE } from "@aihot/industry/site";
+import { SITE } from "@888news/industry/site";
 import { categoryFilters } from "../app/features/feed/category-filters.ts";
 
 test("the security filter belongs to both feed rows and clears competing filters", () => {

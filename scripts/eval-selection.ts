@@ -9,10 +9,10 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
-import { REPO_ROOT } from "@aihot/backend/config";
-import { closeDb, sql } from "@aihot/backend/db";
-import { ANALYZE_PROMPT_VERSION, normalizeAnalysis, runAnalysis, type AnalyzeInputArticle } from "@aihot/backend/editorial/analyze";
-import { importSelectBenchRun } from "@aihot/backend/admin/selectbench";
+import { REPO_ROOT } from "@888news/backend/config";
+import { closeDb, sql } from "@888news/backend/db";
+import { ANALYZE_PROMPT_VERSION, normalizeAnalysis, runAnalysis, type AnalyzeInputArticle } from "@888news/backend/editorial/analyze";
+import { importSelectBenchRun } from "@888news/backend/admin/selectbench";
 
 const { values } = parseArgs({
   options: {

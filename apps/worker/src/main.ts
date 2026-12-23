@@ -1,18 +1,18 @@
 // Worker process: queues and schedules for collection, processing, events, reports, monitors and ops.
-import { assertProductionSecrets } from "@aihot/backend/config";
-import { FEATURES } from "@aihot/industry/features";
-import { closeDb, sql } from "@aihot/backend/db";
-import { getBoss, stopBoss } from "@aihot/backend/jobs/queue";
-import { registerContentJobs } from "@aihot/backend/jobs/content";
-import { registerSourceJobs } from "@aihot/backend/jobs/sources";
-import { registerEventJobs } from "@aihot/backend/jobs/events";
-import { registerNotifyJobs } from "@aihot/backend/jobs/notify";
-import { registerPublicationJobs } from "@aihot/backend/jobs/publication";
-import { importOfficialPrices, syncLeaderboardCatalog } from "@aihot/backend/leaderboard/prices";
+import { assertProductionSecrets } from "@888news/backend/config";
+import { FEATURES } from "@888news/industry/features";
+import { closeDb, sql } from "@888news/backend/db";
+import { getBoss, stopBoss } from "@888news/backend/jobs/queue";
+import { registerContentJobs } from "@888news/backend/jobs/content";
+import { registerSourceJobs } from "@888news/backend/jobs/sources";
+import { registerEventJobs } from "@888news/backend/jobs/events";
+import { registerNotifyJobs } from "@888news/backend/jobs/notify";
+import { registerPublicationJobs } from "@888news/backend/jobs/publication";
+import { importOfficialPrices, syncLeaderboardCatalog } from "@888news/backend/leaderboard/prices";
 import { registerSchedules } from "./schedules.ts";
-import { ensureContentTargets } from "@aihot/backend/notify/deliver";
+import { ensureContentTargets } from "@888news/backend/notify/deliver";
 import { startAskBridge } from "./ask.ts";
-import { startHeartbeat } from "@aihot/backend/operations/heartbeat";
+import { startHeartbeat } from "@888news/backend/operations/heartbeat";
 
 assertProductionSecrets([["auth", "IMG_PROXY_SIGN_SECRET"]]);
 

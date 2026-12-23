@@ -1,6 +1,6 @@
-import { SITE, withSubject } from "@aihot/industry/site";
+import { SITE, withSubject } from "@888news/industry/site";
 import { Link, useLoaderData } from "react-router";
-import type { HotEntryView, HotResponse } from "@aihot/contracts/site";
+import type { HotEntryView, HotResponse } from "@888news/contracts/site";
 import { loadOr404 } from "../lib/api.server";
 import { useI18n } from "../lib/i18n";
 import { pageMeta } from "../lib/seo";

@@ -1,8 +1,8 @@
 // Reader-facing leaderboard vocabulary: evaluation sources, board copy, score formats and brand marks.
 // Scoring weights and eligibility never come from here; they come from the computation run.
-import type { LeaderboardBoardKey } from "@aihot/contracts/taxonomy";
-import type { LbBoardMeta, LbBrand, LbScoreFormat, LbSourceStatus } from "@aihot/contracts/leaderboard";
-import { SITE } from "@aihot/industry/site";
+import type { LeaderboardBoardKey } from "@888news/contracts/taxonomy";
+import type { LbBoardMeta, LbBrand, LbScoreFormat, LbSourceStatus } from "@888news/contracts/leaderboard";
+import { SITE } from "@888news/industry/site";
 import registryData from "./source-registry.json" with { type: "json" };
 import { providerSlugOf } from "./providers.ts";
 

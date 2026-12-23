@@ -1,19 +1,21 @@
 // Reader state kept only in this browser; nothing about a reader leaves it. Storage failures degrade
 // silently. Keep the keys and formats once readers have data under them.
 import { useSyncExternalStore } from "react";
-import { beijingDate } from "@aihot/contracts/time";
+import { beijingDate } from "@888news/contracts/time";
 
 export const KEYS = {
-  starred: "aihot-starred-items",
-  read: "aihot-read-items",
-  theme: "aihot-theme",
-  changelogSeen: "aihot-changelog-seen-version",
-  feedbackDraft: "aihot-feedback-draft-v1",
-  followedPodcasts: "aihot-followed-podcasts",
-  starredPodcasts: "aihot-starred-podcasts",
-  byokConfig: "aihot-byok-config-v1",
-  deviceFingerprint: "aihot-device-fp-v1",
+  starred: "888news-starred-items",
+  read: "888news-read-items",
+  theme: "888news-theme",
+  changelogSeen: "888news-changelog-seen-version",
+  feedbackDraft: "888news-feedback-draft-v1",
+  followedPodcasts: "888news-followed-podcasts",
+  starredPodcasts: "888news-starred-podcasts",
+  byokConfig: "888news-byok-config-v1",
+  deviceFingerprint: "888news-device-fp-v1",
 } as const;
+
+const LEGACY_KEY_PREFIX = "aihot-";
 
 export const STARRED_LIMIT = 500;
 export const READ_LIMIT = 5000;
@@ -42,7 +44,24 @@ function storage(kind: "local" | "session"): Storage | null {
 
 export function readRaw(key: string, kind: "local" | "session" = "local"): string | null {
   try {
-    return storage(kind)?.getItem(key) ?? null;
+    const s = storage(kind);
+    if (!s) return null;
+    const current = s.getItem(key);
+    if (current !== null) return current;
+    if (kind === "local" && key.startsWith("888news-")) {
+      const legacyKey = `${LEGACY_KEY_PREFIX}${key.slice("888news-".length)}`;
+      const legacy = s.getItem(legacyKey);
+      if (legacy !== null) {
+        try {
+          s.setItem(key, legacy);
+          s.removeItem(legacyKey);
+        } catch {
+          // ignore quota/write failures during best-effort migration
+        }
+        return legacy;
+      }
+    }
+    return null;
   } catch {
     return null;
   }
@@ -246,7 +265,7 @@ export function resolvedTheme(pref: ThemePreference = getThemePreference()): "li
 }
 
 /** Inline script run before paint so the first frame already has the reader's theme. */
-export const THEME_BOOT_SCRIPT = `(function(){try{var t=localStorage.getItem('${KEYS.theme}');if(t==='"light"'||t==='"dark"')t=JSON.parse(t);if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})();`;
+export const THEME_BOOT_SCRIPT = `(function(){try{var t=localStorage.getItem('${KEYS.theme}')||localStorage.getItem('aihot-theme');if(t==='"light"'||t==='"dark"')t=JSON.parse(t);if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})();`;
 
 // --- changelog red dot ---
 export function getChangelogSeen(): string | null {

@@ -1,8 +1,8 @@
 // Scans podcast_episodes, articles, and translations tables for unrendered Markdown tables in HTML,
 // safely converting <p>| ... <br>|---|...</p> into clean, sanitized <table> elements.
 // Supports dry-run: node --env-file=.env scripts/repair-podcast-tables.ts [--dry-run]
-import { sql, closeDb } from "@aihot/backend/db";
-import { renderTablesInHtml, sanitizeBody } from "@aihot/backend/content/sanitize";
+import { sql, closeDb } from "@888news/backend/db";
+import { renderTablesInHtml, sanitizeBody } from "@888news/backend/content/sanitize";
 
 async function main() {
   const dryRun = process.argv.includes("--dry-run");

@@ -4,7 +4,7 @@ import {
   loadPodcastChannels,
   loadPodcastRecommend,
   loadPodcastTickers,
-} from "@aihot/backend/publication/podcast";
+} from "@888news/backend/publication/podcast";
 import { sendJsonWithEtag } from "../http/respond.ts";
 
 export function registerPodcast(app: FastifyInstance) {

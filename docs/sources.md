@@ -95,4 +95,4 @@ Content-Type: application/json
 - 每次最多 50 条；每个客户端每分钟最多 10 次。
 - 返回 `{"ok": true, "created": <新建条数>}`。缺标题或网址的条目会被跳过，同一请求里重复的网址只取第一条。
 - `sourceId` 不存在时会自动建一个 `external` 信源，默认不进公开页面：到后台把它的参与方式改成 `editorial` 才会出现在站上。
-- 条目的 `raw._aihot.backfill` 为 `true` 时按历史回灌处理（不进入“今天”、不推送）。
+- 条目的 `raw._888news.backfill` 为 `true` 时按历史回灌处理（不进入“今天”、不推送）。

@@ -2,7 +2,7 @@
 // node scripts/mcp-check.ts [url]
 import { Client } from "@modelcontextprotocol/client";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
-import { MCP_TOOL_NAMES as T } from "@aihot/contracts/mcp";
+import { MCP_TOOL_NAMES as T } from "@888news/contracts/mcp";
 
 const url = new URL(process.argv[2] ?? "http://127.0.0.1:3001/api/mcp");
 const client = new Client({ name: "news888-mcp-check", version: "1.0.0" });

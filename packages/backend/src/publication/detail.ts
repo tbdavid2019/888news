@@ -1,5 +1,5 @@
 // Item detail and Markdown export, both behind the same visibility and licence rules.
-import type { ItemDetail, SiteItemDetail, OutlineEntry, RelatedItemRef, StoryRef } from "@aihot/contracts/site";
+import type { ItemDetail, SiteItemDetail, OutlineEntry, RelatedItemRef, StoryRef } from "@888news/contracts/site";
 import TurndownService from "turndown";
 import { sql } from "../db.ts";
 import { proxyBodyImages } from "../media/imgproxy.ts";
@@ -8,7 +8,7 @@ import { ITEM_COLUMNS, ITEM_FROM, selectedCondition, toItemSummary, xView, type 
 import { itemUrl } from "./links.ts";
 import { rankRelatedItems, type RelatedCandidateRow } from "./related.ts";
 import { hasItemPage } from "./rules.ts";
-import { SITE } from "@aihot/industry/site";
+import { SITE } from "@888news/industry/site";
 import { stripTags } from "../lib/text.ts";
 
 interface DetailRow extends ItemRow {

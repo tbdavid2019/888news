@@ -1,8 +1,8 @@
 import { test, after } from "node:test";
 import assert from "node:assert/strict";
-import { normalizeAskModel, currentQuotaDay, getAskQuota, consumeAskQuota } from "@aihot/backend/publication/ask-quota";
-import { config } from "@aihot/backend/config";
-import { closeDb } from "@aihot/backend/db";
+import { normalizeAskModel, currentQuotaDay, getAskQuota, consumeAskQuota } from "@888news/backend/publication/ask-quota";
+import { config } from "@888news/backend/config";
+import { closeDb } from "@888news/backend/db";
 
 after(async () => {
   await closeDb();
@@ -101,7 +101,7 @@ test("consumeAskQuota handles long fingerprints and refunds correctly", async ()
   const res = await consumeAskQuota(testIp, longFp);
   assert.equal(res.allowed, true);
 
-  const { refundAskQuota } = await import("@aihot/backend/publication/ask-quota");
+  const { refundAskQuota } = await import("@888news/backend/publication/ask-quota");
   await refundAskQuota(testIp, longFp);
 
   const status = await getAskQuota(testIp, longFp);

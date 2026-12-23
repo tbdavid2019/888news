@@ -4,8 +4,8 @@
 import './setup.ts';
 import assert from 'node:assert/strict';
 import { after, test } from 'node:test';
-import { sql, closeDb } from '@aihot/backend/db';
-import { invalidateLeaderboard, loadModel, loadBoard, loadRulesData } from '@aihot/backend/leaderboard/read';
+import { sql, closeDb } from '@888news/backend/db';
+import { invalidateLeaderboard, loadModel, loadBoard, loadRulesData } from '@888news/backend/leaderboard/read';
 
 after(closeDb);
 

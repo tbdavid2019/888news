@@ -74,7 +74,7 @@ test("BYOK /ask-models validates providers and custom HTTPS URLs", async () => {
 });
 
 test("worker network defaults match container and local deployments", async () => {
-  const { askWorkerHost, askWorkerUrl } = await import("@aihot/backend/lib/ask-network");
+  const { askWorkerHost, askWorkerUrl } = await import("@888news/backend/lib/ask-network");
   assert.equal(askWorkerHost(false), "127.0.0.1");
   assert.equal(askWorkerHost(true), "0.0.0.0");
   assert.equal(askWorkerUrl(false), "http://127.0.0.1:3002");

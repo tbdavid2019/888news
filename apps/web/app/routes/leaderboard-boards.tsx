@@ -1,5 +1,5 @@
 import { Link, Outlet } from "react-router";
-import { SITE } from "@aihot/industry/site";
+import { SITE } from "@888news/industry/site";
 import { BoardTabs } from "../features/leaderboard/BoardTabs";
 import { IconArrowUpRight, IconInfo } from "../components/icons";
 import { PhoneBar } from "../components/shell/PhoneBar";

@@ -29,7 +29,7 @@
 - [x] 5.3 Build 3-column responsive episode card component with host/guest roster, AI summary, topic pills, and directional stock ticker badges (`apps/web/app/components/podcast-episode-card.tsx`)
 - [x] 5.4 Build channel card component with follower metrics and optimistic follow toggle in `apps/web/app/components/podcast-channel-card.tsx`
 - [x] 5.5 Implement persistent floating bottom audio player bar (`apps/web/app/components/podcast-player-bar.tsx`) with 15s skip and progress slider
-- [x] 5.6 Register `/podcast/recommend`, `/podcast/channels`, and `/podcast/channels/:slug` in `apps/web/app/routes.ts` and build route views, verifying web build succeeds (`npm run build -w @aihot/web`)
+- [x] 5.6 Register `/podcast/recommend`, `/podcast/channels`, and `/podcast/channels/:slug` in `apps/web/app/routes.ts` and build route views, verifying web build succeeds (`npm run build -w @888news/web`)
 
 ## 6. Remote Verification & Acceptance (`news2.david888.com`)
 

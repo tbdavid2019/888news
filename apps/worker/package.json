@@ -1,5 +1,5 @@
 {
-  "name": "@aihot/worker",
+  "name": "@888news/worker",
   "private": true,
   "type": "module",
   "scripts": {
@@ -7,8 +7,8 @@
     "start": "node src/main.ts"
   },
   "dependencies": {
-    "@aihot/backend": "*",
-    "@aihot/contracts": "*",
-    "@aihot/industry": "*"
+    "@888news/backend": "*",
+    "@888news/contracts": "*",
+    "@888news/industry": "*"
   }
 }

@@ -9,7 +9,7 @@ import {
   parseEmailList,
   sendEmailMessage,
   type EmailConfig,
-} from "@aihot/backend/notify/email";
+} from "@888news/backend/notify/email";
 
 test("parseEmailList and extractAddress normalize mailboxes and filter invalid values", () => {
   assert.deepEqual(parseEmailList("a@example.com, invalid; b@example.org\nc@example.net"), [

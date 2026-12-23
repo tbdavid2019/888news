@@ -5,12 +5,12 @@ import { tag } from "./setup.ts";
 import assert from "node:assert/strict";
 import http from "node:http";
 import { after, before, test } from "node:test";
-import { config } from "@aihot/backend/config";
-import { closeDb, sql } from "@aihot/backend/db";
-import { stopBoss } from "@aihot/backend/jobs/queue";
-import { extractArticleBody, readable } from "@aihot/backend/content/extract";
-import { collectSource } from "@aihot/backend/sources/collect";
-import { updateSource } from "@aihot/backend/admin/sources";
+import { config } from "@888news/backend/config";
+import { closeDb, sql } from "@888news/backend/db";
+import { stopBoss } from "@888news/backend/jobs/queue";
+import { extractArticleBody, readable } from "@888news/backend/content/extract";
+import { collectSource } from "@888news/backend/sources/collect";
+import { updateSource } from "@888news/backend/admin/sources";
 
 const T = tag();
 const LONG = `${"A card label that swallowed the summary of the article it links to, ".repeat(2)}${T}`;

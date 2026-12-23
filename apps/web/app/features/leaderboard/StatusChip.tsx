@@ -1,5 +1,5 @@
-import type { LbSourceStatus } from "@aihot/contracts/leaderboard";
-import { LB_SOURCE_STATUS_LABELS } from "@aihot/contracts/leaderboard";
+import type { LbSourceStatus } from "@888news/contracts/leaderboard";
+import { LB_SOURCE_STATUS_LABELS } from "@888news/contracts/leaderboard";
 
 const STATUS_TONE: Record<LbSourceStatus, string> = {
   ranked: "border-accent/30 text-accent",

@@ -177,7 +177,7 @@ docker compose up -d --build
 | `SITE_ICP` | 網站備案號（選填，若無備案保持為空即可） | `null` |
 | `GITHUB_REPO_URL` | 開源專案 GitHub 倉庫連結 | `https://github.com/tbdavid2019/888news` |
 | `ADMIN_PASSWORD` | 管理後台登入密碼 | 由 `init-env.ts` 隨機生成 |
-| `DATABASE_URL` | PostgreSQL 連線字串 | `postgres://user:pass@127.0.0.1:5432/aihot` |
+| `DATABASE_URL` | PostgreSQL 連線字串 | `postgres://user:pass@127.0.0.1:5432/888news` |
 | **`LLM_API_KEY`** | 主要大模型 API 金鑰 | 自行填寫（OpenAI / Groq / Gemini 等） |
 | **`LLM_BASE_URL`** | 主要大模型 API 端點 | `https://api.openai.com/v1` 等 |
 | **`LLM_MODEL`** | 主要大模型名稱 | `gpt-4o-mini` / `deepseek-flash` 等 |

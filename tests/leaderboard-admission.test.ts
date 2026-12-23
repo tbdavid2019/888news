@@ -3,9 +3,9 @@
 // composites lose their parts; publication time or attempts become run time/N.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { admissionOf, annotateEvaluation } from "@aihot/backend/leaderboard/fetch/admission";
-import { configurationOf, scaffolded } from "@aihot/backend/leaderboard/fetch/configuration";
-import type { FetchResult, ParsedRow } from "@aihot/backend/leaderboard/fetch/types";
+import { admissionOf, annotateEvaluation } from "@888news/backend/leaderboard/fetch/admission";
+import { configurationOf, scaffolded } from "@888news/backend/leaderboard/fetch/configuration";
+import type { FetchResult, ParsedRow } from "@888news/backend/leaderboard/fetch/types";
 
 const row = (name = "gpt-6-1-sol"): ParsedRow => ({
   sourceModelName: name, baseName: name, configuration: configurationOf(["max"]),

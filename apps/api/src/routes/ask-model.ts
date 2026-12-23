@@ -1,8 +1,8 @@
 // Forward reader-initiated BYOK and default companion requests to the worker without persisting or logging the key or prompt.
 import type { FastifyInstance } from "fastify";
-import { askWorkerUrl } from "@aihot/backend/lib/ask-network";
-import { config, credential } from "@aihot/backend/config";
-import { getAskQuota, consumeAskQuota, refundAskQuota, normalizeAskModel } from "@aihot/backend/publication/ask-quota";
+import { askWorkerUrl } from "@888news/backend/lib/ask-network";
+import { config, credential } from "@888news/backend/config";
+import { getAskQuota, consumeAskQuota, refundAskQuota, normalizeAskModel } from "@888news/backend/publication/ask-quota";
 
 export function registerAskModel(app: FastifyInstance) {
   // Query reader's daily quota status

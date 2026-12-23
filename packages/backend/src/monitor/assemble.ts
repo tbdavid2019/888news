@@ -1,7 +1,7 @@
 // Turns a recognized post into monitor facts: events (announce → progress → confirm, amend,
 // withdraw), the post's activity role, outage links and the hot-scanning window. Code decides what
 // a proposition may change; the model's wording never confirms anything on its own.
-import type { MonitorPlatformId } from "@aihot/contracts/monitor";
+import type { MonitorPlatformId } from "@888news/contracts/monitor";
 import { sql, type Tx } from "../db.ts";
 import type { Proposition, Recognition } from "./recognize.ts";
 import { estimateFor, resolveStatedTime, scheduleFrom, type Schedule } from "./time.ts";

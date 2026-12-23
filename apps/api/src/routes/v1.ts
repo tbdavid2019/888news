@@ -1,16 +1,16 @@
 // Public API v1 (long-term). Field shapes follow reference/public-v1.openapi.json 2.0.0 (the paths stay /api/v1).
-import { FEATURES } from "@aihot/industry/features";
+import { FEATURES } from "@888news/industry/features";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
-import { V1_CACHE_CONTROL } from "@aihot/contracts/http-policy";
-import { PUBLIC_API_CATEGORY_KEYS, type PublicApiCategoryKey } from "@aihot/contracts/taxonomy";
-import { InvalidCursorError } from "@aihot/backend/lib/cursor";
-import { SearchBusyError } from "@aihot/backend/publication/pool";
-import { selectedChanges, selectedSnapshot, SnapshotRequiredError, v1Items } from "@aihot/backend/publication/v1";
-import { resolveStory, v1HotTopics, v1Story } from "@aihot/backend/publication/stories";
-import { v1Dailies, v1Daily } from "@aihot/backend/publication/reports";
-import { parseMonitorPlatform } from "@aihot/contracts/monitor";
-import { codexResetsRecent, codexResetsSnapshot } from "@aihot/backend/monitor/read";
-import { isValidDate } from "@aihot/contracts/time";
+import { V1_CACHE_CONTROL } from "@888news/contracts/http-policy";
+import { PUBLIC_API_CATEGORY_KEYS, type PublicApiCategoryKey } from "@888news/contracts/taxonomy";
+import { InvalidCursorError } from "@888news/backend/lib/cursor";
+import { SearchBusyError } from "@888news/backend/publication/pool";
+import { selectedChanges, selectedSnapshot, SnapshotRequiredError, v1Items } from "@888news/backend/publication/v1";
+import { resolveStory, v1HotTopics, v1Story } from "@888news/backend/publication/stories";
+import { v1Dailies, v1Daily } from "@888news/backend/publication/reports";
+import { parseMonitorPlatform } from "@888news/contracts/monitor";
+import { codexResetsRecent, codexResetsSnapshot } from "@888news/backend/monitor/read";
+import { isValidDate } from "@888news/contracts/time";
 import { applyPublicHeaders, QueryError, sendJsonWithEtag, sendProblem, strictQuery } from "../http/respond.ts";
 
 type Handler = (req: FastifyRequest, reply: FastifyReply) => Promise<unknown>;

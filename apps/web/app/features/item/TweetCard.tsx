@@ -1,4 +1,4 @@
-import type { SiteItemDetail } from "@aihot/contracts/site";
+import type { SiteItemDetail } from "@888news/contracts/site";
 import { fullDateTime, relativeTime } from "../../lib/format";
 import { useI18n } from "../../lib/i18n";
 import { IconArrowUpRight, IconExternal } from "../../components/icons";

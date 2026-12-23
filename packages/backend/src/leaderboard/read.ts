@@ -1,6 +1,6 @@
 // Leaderboard read layer: every leaderboard page reads the latest published run through here.
 // Page reads never compute rankings; they only format what the run stored.
-import { LEADERBOARD_BOARD_LABELS, LEADERBOARD_PUBLIC_BOARDS, type LeaderboardBoardKey } from "@aihot/contracts/taxonomy";
+import { LEADERBOARD_BOARD_LABELS, LEADERBOARD_PUBLIC_BOARDS, type LeaderboardBoardKey } from "@888news/contracts/taxonomy";
 import type {
   LbBoardEntry,
   LbBoardResponse,
@@ -18,7 +18,7 @@ import type {
   LbSourceRow,
   LbSourcesResponse,
   LbSourceSummary,
-} from "@aihot/contracts/leaderboard";
+} from "@888news/contracts/leaderboard";
 import { sql } from "../db.ts";
 import { hasPublishedError } from "./method/consensus.ts";
 import { SCORE_VERSION } from "./method/score.ts";

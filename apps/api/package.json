@@ -1,5 +1,5 @@
 {
-  "name": "@aihot/api",
+  "name": "@888news/api",
   "private": true,
   "type": "module",
   "scripts": {
@@ -7,9 +7,9 @@
     "start": "node src/main.ts"
   },
   "dependencies": {
-    "@aihot/backend": "*",
-    "@aihot/contracts": "*",
-    "@aihot/industry": "*",
+    "@888news/backend": "*",
+    "@888news/contracts": "*",
+    "@888news/industry": "*",
     "@fastify/rate-limit": "11.2.2",
     "@modelcontextprotocol/server": "2.4.0",
     "@resvg/resvg-js": "2.6.2",

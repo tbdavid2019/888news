@@ -1,7 +1,7 @@
 // Domain relevance filter for external general-business podcast feeds (e.g., BigGo finance podcasts).
 // Keeps AI, software, semiconductor, cloud, frontier tech, and tech-company episodes while filtering out
 // unrelated lifestyle, hospitality, restaurant, or traditional non-tech interviews.
-import { ENTITIES } from "@aihot/industry/taxonomy";
+import { ENTITIES } from "@888news/industry/taxonomy";
 
 const TECH_AI_ASCII_RE = new RegExp(
   "\\b(" +

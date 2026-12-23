@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { test } from "node:test";
-import { indexOpenRouterRankings, loadOpenRouterRankings, loadSeedRankings, matchMarketStats, SEED_FILE } from "@aihot/backend/leaderboard/openrouter-rankings";
+import { indexOpenRouterRankings, loadOpenRouterRankings, loadSeedRankings, matchMarketStats, SEED_FILE } from "@888news/backend/leaderboard/openrouter-rankings";
 
 test("indexOpenRouterRankings correctly orders by token volume and matches dated or undated model slugs", () => {
   const items = [

@@ -4,16 +4,16 @@ import './setup.ts';
 import assert from 'node:assert/strict';
 import { after, beforeEach, test } from 'node:test';
 import { MockAgent, getGlobalDispatcher, setGlobalDispatcher } from 'undici';
-import { sql, closeDb } from '@aihot/backend/db';
-import { config } from '@aihot/backend/config';
-import { storeSnapshot } from '@aihot/backend/leaderboard/fetch/store';
-import { configurationOf } from '@aihot/backend/leaderboard/fetch/configuration';
-import { livebench } from '@aihot/backend/leaderboard/fetch/sources/livebench';
-import { eqbench } from '@aihot/backend/leaderboard/fetch/sources/eqbench';
-import type { FetchResult, ParsedRow } from '@aihot/backend/leaderboard/fetch/types';
-import { buildRunInputs, calibrationFor } from '@aihot/backend/leaderboard/method/inputs';
-import { runLeaderboardRound } from '@aihot/backend/leaderboard/method/run';
-import { ANCHORS, SCORING_SOURCES } from '@aihot/backend/leaderboard/method/consensus';
+import { sql, closeDb } from '@888news/backend/db';
+import { config } from '@888news/backend/config';
+import { storeSnapshot } from '@888news/backend/leaderboard/fetch/store';
+import { configurationOf } from '@888news/backend/leaderboard/fetch/configuration';
+import { livebench } from '@888news/backend/leaderboard/fetch/sources/livebench';
+import { eqbench } from '@888news/backend/leaderboard/fetch/sources/eqbench';
+import type { FetchResult, ParsedRow } from '@888news/backend/leaderboard/fetch/types';
+import { buildRunInputs, calibrationFor } from '@888news/backend/leaderboard/method/inputs';
+import { runLeaderboardRound } from '@888news/backend/leaderboard/method/run';
+import { ANCHORS, SCORING_SOURCES } from '@888news/backend/leaderboard/method/consensus';
 
 after(closeDb);
 beforeEach(async () => {

@@ -9,7 +9,7 @@ const database = new URL(process.env.DATABASE_URL ?? "postgres://unset/unset").p
 if (!/_(test|ci)$/.test(database)) {
   throw new Error(`Invariant tests write rows: point DATABASE_URL at a throwaway database named *_test or *_ci (got "${database}")`);
 }
-process.env.AIHOT_CREDENTIALS_DIR = "/nonexistent-test-credentials";
+process.env.NEWS888_CREDENTIALS_DIR = "/nonexistent-test-credentials";
 process.env.SESSION_SECRET ??= "test-session-secret-0123456789";
 process.env.IMG_PROXY_SIGN_SECRET ??= "test-img-secret-0123456789";
 process.env.FEISHU_CONTENT_PUSH_ENABLED = "false";
@@ -18,15 +18,15 @@ process.env.INDEXNOW_SUBMIT_ENABLED = "false";
 process.env.SCORE_CALLS ??= "2";
 process.env.NOISE_SCORE_CUTOFF ??= "0";
 process.env.LOG_LEVEL ??= "error";
-// The tests were written against the named model presets AIHOT assigns to each step (each provider is
+// The tests were written against the named model presets assigned to each step (each provider is
 // pointed at a local stub by the test that needs it). The open-source default is one model for every
 // step, which tests/default-model.test.ts covers.
-const AIHOT_MODELS: Record<string, string> = {
+const DEFAULT_TEST_MODELS: Record<string, string> = {
   PREFILTER_MODEL: "qwen3.7-flash", SCORE_MODEL: "glm-5.3-flash-selection", UNDERSTAND_MODEL: "glm-5.3-flash", SUMMARIZE_MODEL: "deepseek-flash",
   STRUCTURE_MODEL: "qwen3.8-flash", GROUP_MODEL: "deepseek-flash", GROUP_REVIEW_MODEL: "mimo-v2.6-flash", DIGEST_MODEL: "deepseek-flash",
   REPORT_MODEL: "deepseek-flash", TRANSLATE_MODEL: "deepseek-flash", MONITOR_MODEL: "deepseek-flash",
 };
-for (const [name, model] of Object.entries(AIHOT_MODELS)) process.env[name] ??= model;
+for (const [name, model] of Object.entries(DEFAULT_TEST_MODELS)) process.env[name] ??= model;
 
 /**
  * A local HTTP stub standing in for a paid provider; `answer` builds every response from the request
@@ -35,7 +35,7 @@ for (const [name, model] of Object.entries(AIHOT_MODELS)) process.env[name] ??= 
 export async function stub(answer: (hit: number, req: { url: string; body: string }) => unknown) {
   // Only tests with a local provider stub enable model calls in this process.
   // The environment valve stays off and credential files point at a nonexistent path.
-  const { config } = await import("@aihot/backend/config");
+  const { config } = await import("@888news/backend/config");
   config.modelCallsEnabled = true;
   let hits = 0;
   const server = http.createServer((req, res) => {

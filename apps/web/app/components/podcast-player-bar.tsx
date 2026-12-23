@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, type FC } from "react";
-import type { PodcastEpisodeItem } from "@aihot/backend/publication/podcast";
+import type { PodcastEpisodeItem } from "@888news/backend/publication/podcast";
 
 export interface PodcastPlayerBarProps {
   episode: PodcastEpisodeItem | null;

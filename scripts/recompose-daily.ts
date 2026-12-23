@@ -1,8 +1,8 @@
 // Re-composes a daily report for a given Beijing date (default: today's date).
 // Usage: node scripts/recompose-daily.ts [YYYY-MM-DD]
-import { closeDb, sql } from "@aihot/backend/db";
-import { stopBoss } from "@aihot/backend/jobs/queue";
-import { composeDaily } from "@aihot/backend/reports/compose";
+import { closeDb, sql } from "@888news/backend/db";
+import { stopBoss } from "@888news/backend/jobs/queue";
+import { composeDaily } from "@888news/backend/reports/compose";
 
 function beijingDate(d = new Date()): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);

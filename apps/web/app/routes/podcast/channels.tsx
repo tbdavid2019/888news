@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useLoaderData } from "react-router";
 import { apiGet } from "../../lib/api.server";
 import { pageMeta } from "../../lib/seo";
-import type { PodcastChannelItem } from "@aihot/backend/publication/podcast";
+import type { PodcastChannelItem } from "@888news/backend/publication/podcast";
 import { PodcastChannelCard } from "../../components/podcast-channel-card";
 import { useFollowedPodcasts } from "../../lib/local-state";
 

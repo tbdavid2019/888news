@@ -7,13 +7,13 @@ import { existsSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { after, test } from "node:test";
-import { config } from "@aihot/backend/config";
-import { closeDb, sql } from "@aihot/backend/db";
-import { forwardFeedbackToFeishu } from "@aihot/backend/notify/feishu";
-import { forwardPendingFeedback, submitFeedback } from "@aihot/backend/operations/feedback";
+import { config } from "@888news/backend/config";
+import { closeDb, sql } from "@888news/backend/db";
+import { forwardFeedbackToFeishu } from "@888news/backend/notify/feishu";
+import { forwardPendingFeedback, submitFeedback } from "@888news/backend/operations/feedback";
 
 const T = tag();
-config.dataDir = mkdtempSync(path.join(tmpdir(), "aihot-feedback-"));
+config.dataDir = mkdtempSync(path.join(tmpdir(), "888news-feedback-"));
 process.env.FEISHU_APP_ID = "test-app";
 process.env.FEISHU_APP_SECRET = "test-secret";
 process.env.FEISHU_INTERNAL_CHAT_ID = "oc_test";

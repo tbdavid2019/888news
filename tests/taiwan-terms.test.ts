@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { normalizeTaiwanTerms } from "@aihot/backend/editorial/taiwan-terms";
-import { promptText } from "@aihot/backend/editorial/prompts";
+import { normalizeTaiwanTerms } from "@888news/backend/editorial/taiwan-terms";
+import { promptText } from "@888news/backend/editorial/prompts";
 
 describe("Taiwan Terminology Guard (normalizeTaiwanTerms)", () => {
   it("normalizes aerospace terms from Mainland Chinese to Taiwan zh-TW", () => {

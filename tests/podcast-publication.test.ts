@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { loadPodcastChannels, loadPodcastRecommend, loadPodcastTickers } from "@aihot/backend/publication/podcast";
-import { bridgePodcastsToPublications } from "@aihot/backend/publication/podcast-bridge";
-import { associateEntitiesAndTickers, convertMarkdownToHtml, syncBigGoPodcastEpisodes, syncPodcastFeeds } from "@aihot/backend/sources/podcast-sync";
+import { loadPodcastChannels, loadPodcastRecommend, loadPodcastTickers } from "@888news/backend/publication/podcast";
+import { bridgePodcastsToPublications } from "@888news/backend/publication/podcast-bridge";
+import { associateEntitiesAndTickers, convertMarkdownToHtml, syncBigGoPodcastEpisodes, syncPodcastFeeds } from "@888news/backend/sources/podcast-sync";
 
 test("publication layer exports loadPodcastChannels, loadPodcastRecommend, and loadPodcastTickers functions", () => {
   assert.equal(typeof loadPodcastChannels, "function");

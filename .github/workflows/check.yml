@@ -25,12 +25,12 @@ jobs:
         image: postgres:17-alpine
         env:
           POSTGRES_PASSWORD: ci
-          POSTGRES_DB: aihot_ci
+          POSTGRES_DB: news888_ci
         ports: ["5432:5432"]
         options: >-
           --health-cmd "pg_isready -U postgres" --health-interval 2s --health-timeout 5s --health-retries 30
     env:
-      DATABASE_URL: postgres://postgres:ci@127.0.0.1:5432/aihot_ci
+      DATABASE_URL: postgres://postgres:ci@127.0.0.1:5432/news888_ci
       SITE_URL: http://127.0.0.1:3000
       API_BASE_URL: http://127.0.0.1:3001
       SESSION_SECRET: ci-session-secret-0123456789abcdef
@@ -47,7 +47,7 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
       - name: Build web
-        run: npm run build -w @aihot/web
+        run: npm run build -w @888news/web
       - name: Web tests
         run: node --test apps/web/tests/*.test.ts
 
@@ -97,7 +97,7 @@ jobs:
           for i in $(seq 1 90); do curl -fsS -o /dev/null http://127.0.0.1:3000/api/health 2>/dev/null && break; sleep 2; done
           docker compose ps
           docker compose run --rm --no-deps --entrypoint node setup scripts/smoke.ts --base http://web:3000
-          docker compose exec -T db psql -U aihot -d aihot -Atc "select count(*) from sources" | grep -qE '^[1-9][0-9]*$'
+          docker compose exec -T db psql -U 888news -d 888news -Atc "select count(*) from sources" | grep -qE '^[1-9][0-9]*$'
       - name: Logs
         if: failure()
         run: docker compose logs --tail 80

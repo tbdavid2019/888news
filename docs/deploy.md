@@ -98,7 +98,7 @@ API_BASE_URL=http://127.0.0.1:3001
 ```bash
 node --env-file=.env scripts/migrate.ts
 node --env-file=.env scripts/seed.ts
-npm run build -w @aihot/web
+npm run build -w @888news/web
 
 node --env-file=.env apps/api/src/main.ts          # 接口，3001 端口
 node --env-file=.env apps/worker/src/main.ts       # 后台任务

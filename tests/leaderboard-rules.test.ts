@@ -2,10 +2,10 @@
 // representative row, while its score stays stored for audit.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { configurationOf } from "@aihot/backend/leaderboard/fetch/configuration";
-import { cloakedModel } from "@aihot/backend/leaderboard/fetch/identity";
-import { selectRepresentatives } from "@aihot/backend/leaderboard/fetch/store";
-import { boardSubset, modelAccess } from "@aihot/backend/leaderboard/access";
+import { configurationOf } from "@888news/backend/leaderboard/fetch/configuration";
+import { cloakedModel } from "@888news/backend/leaderboard/fetch/identity";
+import { selectRepresentatives } from "@888news/backend/leaderboard/fetch/store";
+import { boardSubset, modelAccess } from "@888news/backend/leaderboard/access";
 
 test("cloaked test names are recognised in their usual spellings", () => {
   for (const name of ["ox-alpha", "Ox Alpha", "openrouter/horizon-beta", "stealth/anything", "quasar-alpha:free"]) assert.ok(cloakedModel(name), name);

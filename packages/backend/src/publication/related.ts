@@ -1,4 +1,4 @@
-import type { RelatedItemRef } from "@aihot/contracts/site";
+import type { RelatedItemRef } from "@888news/contracts/site";
 import { displayTags } from "./rules.ts";
 
 export interface RelatedCandidateRow {

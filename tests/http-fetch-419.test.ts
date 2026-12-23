@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import http from "node:http";
 import { after, test } from "node:test";
-import { config } from "@aihot/backend/config";
-import { BOT_UA, DEFAULT_UA, guardedFetch } from "@aihot/backend/lib/http-fetch";
+import { config } from "@888news/backend/config";
+import { BOT_UA, DEFAULT_UA, guardedFetch } from "@888news/backend/lib/http-fetch";
 
 const prevAllowPrivate = config.allowPrivateNetworkFetch;
 config.allowPrivateNetworkFetch = true;

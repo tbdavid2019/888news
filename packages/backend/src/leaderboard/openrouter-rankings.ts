@@ -3,7 +3,7 @@
 // Read-only on leaderboard views; never influences capability consensus scores.
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import type { LbMarketStats } from "@aihot/contracts/leaderboard";
+import type { LbMarketStats } from "@888news/contracts/leaderboard";
 import { REPO_ROOT } from "../config.ts";
 import { sql } from "../db.ts";
 import { guardedFetch } from "../lib/http-fetch.ts";

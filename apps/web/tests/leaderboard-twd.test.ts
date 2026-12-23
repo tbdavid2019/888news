@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { formatPrice, formatRequestsCount, formatTokensVolume, getPriceValue, listPrice, yuan } from "../app/features/leaderboard/format.ts";
-import type { LbPrice } from "@aihot/contracts/leaderboard";
+import type { LbPrice } from "@888news/contracts/leaderboard";
 
 test("formatPrice formats prices in TWD with NT$ prefix and USD with $ prefix", () => {
   // Free / zero price

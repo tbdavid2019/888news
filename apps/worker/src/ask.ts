@@ -3,10 +3,10 @@
 // Never written to the database or receipts table.
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { timingSafeEqual } from "node:crypto";
-import { config, credential } from "@aihot/backend/config";
-import { askWorkerHost } from "@aihot/backend/lib/ask-network";
-import { assertPublicUrl } from "@aihot/backend/lib/url";
-import { guardedStreamFetch } from "@aihot/backend/lib/http-fetch";
+import { config, credential } from "@888news/backend/config";
+import { askWorkerHost } from "@888news/backend/lib/ask-network";
+import { assertPublicUrl } from "@888news/backend/lib/url";
+import { guardedStreamFetch } from "@888news/backend/lib/http-fetch";
 
 const DEFAULT_CHAT_ENDPOINTS: Record<string, string> = {
   openai: "https://api.openai.com/v1/chat/completions",

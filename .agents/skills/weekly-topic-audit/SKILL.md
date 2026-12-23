@@ -76,7 +76,7 @@ console.log("Topics OK:", topics.length);
 
 # 2. Typecheck, web build, and unit tests
 npm run typecheck
-npm run build -w @aihot/web
+npm run build -w @888news/web
 node --experimental-strip-types --test apps/web/tests/*.test.ts tests/podcast-relevance.test.ts tests/related-items.test.ts
 ```
 

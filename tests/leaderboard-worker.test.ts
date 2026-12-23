@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { computeBoardsInWorker } from "@aihot/backend/leaderboard/method/compute";
-import type { BoardInput } from "@aihot/backend/leaderboard/method/consensus";
+import { computeBoardsInWorker } from "@888news/backend/leaderboard/method/compute";
+import type { BoardInput } from "@888news/backend/leaderboard/method/consensus";
 
 test("worker computation errors reject the round", async () => {
   await assert.rejects(computeBoardsInWorker([{} as BoardInput]));

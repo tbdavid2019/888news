@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { buildLeaderboardCatalog } from "@aihot/backend/leaderboard/prices";
-import { providerNameOf } from "@aihot/backend/leaderboard/providers";
+import { buildLeaderboardCatalog } from "@888news/backend/leaderboard/prices";
+import { providerNameOf } from "@888news/backend/leaderboard/providers";
 
 test("models.dev first-party prices win over OpenRouter third-party relay prices and normalize names", () => {
   const catalog = buildLeaderboardCatalog({

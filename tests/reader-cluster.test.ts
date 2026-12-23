@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import http from "node:http";
 import { after, beforeEach, describe, it } from "node:test";
-import { config } from "@aihot/backend/config";
+import { config } from "@888news/backend/config";
 import {
   DEFAULT_READER_NODES,
   getReaderEndpoints,
@@ -23,7 +23,7 @@ import {
   parseReaderText,
   readPageAsMarkdown,
   readPageAsHtml,
-} from "@aihot/backend/providers/reader";
+} from "@888news/backend/providers/reader";
 
 describe("Reader Cluster Node Configuration", () => {
   const origEnv = { ...process.env };
@@ -457,7 +457,7 @@ describe("RSS Body Extraction and Teaser Threshold Optimization", () => {
     await new Promise<void>((r) => rssServer.listen(0, "127.0.0.1", r));
     rssPort = (rssServer.address() as { port: number }).port;
 
-    const { fetchRss } = await import("@aihot/backend/sources/rss");
+    const { fetchRss } = await import("@888news/backend/sources/rss");
     const feedUrl = `http://127.0.0.1:${rssPort}/atom.xml`;
 
     // 1. Editorial source: short body (< 800 chars) -> pending, long body -> ok
@@ -494,12 +494,12 @@ describe("RSS Body Extraction and Teaser Threshold Optimization", () => {
     assert.equal(resAlwaysExtract.candidates[1]!.bodyStatus, "pending");
 
     // 4. Verify alwaysExtractBody is registered in config-keys.ts
-    const { unsupportedConfig } = await import("@aihot/backend/sources/config-keys");
+    const { unsupportedConfig } = await import("@888news/backend/sources/config-keys");
     const unsupported = unsupportedConfig("rss", { feedUrl, alwaysExtractBody: true });
     assert.deepEqual(unsupported, [], "alwaysExtractBody should be a recognized RSS config key");
 
     // 5. Verify Chinese truncation teaser marks trigger pending even past 1200 chars
-    const { isTeaser } = await import("@aihot/backend/sources/rss");
+    const { isTeaser } = await import("@888news/backend/sources/rss");
     const zhTruncated = "中文科技報導正文摘要內容。".repeat(80) + " ...〈標題〉這篇文章最早發佈於動區BlockTempo。";
     assert.equal(isTeaser(zhTruncated), true, "Detects WordPress/Chinese truncation footer");
     const zhContinue = "另一篇繁體中文科技評論。".repeat(70) + "（繼續閱讀）";
@@ -557,7 +557,7 @@ describe("Content Extraction with Reader Cluster Fallback", () => {
     resetReaderCluster();
     setReaderEndpoints([`http://127.0.0.1:${readerPort}`]);
 
-    const { extractFromUrl } = await import("@aihot/backend/content/extract");
+    const { extractFromUrl } = await import("@888news/backend/content/extract");
     const targetUrl = `http://127.0.0.1:${webPort}/article`;
 
     // 1. With allowJina: true -> local HTML is < 800 chars, so it uses Reader cluster

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { after, test } from "node:test";
-import { beijingDate, beijingTime } from "@aihot/contracts/time";
+import { beijingDate, beijingTime } from "@888news/contracts/time";
 
 const originalWindow = Object.getOwnPropertyDescriptor(globalThis, "window");
 after(() => {
@@ -9,8 +9,8 @@ after(() => {
 });
 
 let instance = 0;
-async function reader(stars: unknown[] = []) {
-  const values = new Map<string, string>([["aihot-starred-items", JSON.stringify(stars)]]);
+async function reader(stars: unknown[] = [], storageKey = "888news-starred-items") {
+  const values = new Map<string, string>([[storageKey, JSON.stringify(stars)]]);
   Object.defineProperty(globalThis, "window", {
     configurable: true,
     value: { localStorage: {
@@ -65,4 +65,14 @@ test("valid dates and existing bookmarks survive import unchanged", async () => 
   assert.equal(saved!.title, item.title);
   assert.equal(saved!.savedAt, item.savedAt);
   assert.equal(saved!.publishedAt, item.publishedAt);
+});
+
+test("legacy aihot-* localStorage keys migrate automatically to 888news-* without losing bookmarks", async () => {
+  const item = { id: "legacy-1", title: "Saved earlier", savedAt: "2026-10-01T08:00:00Z", publishedAt: null };
+  const { state, values } = await reader([item], "aihot-starred-items");
+  const [saved] = state.getStarred();
+  assert.equal(saved?.id, "legacy-1");
+  assert.equal(saved?.title, "Saved earlier");
+  assert.equal(values.has("888news-starred-items"), true);
+  assert.equal(values.has("aihot-starred-items"), false);
 });

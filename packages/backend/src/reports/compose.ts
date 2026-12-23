@@ -2,12 +2,12 @@
 // missed schedule points are caught up; regeneration creates a revision. The editors' prompts are in
 // the industry pack (industry/prompts/report-*.md), the sections follow its categories.
 import { z } from "zod";
-import { SITE } from "@aihot/industry/site";
-import { CATEGORIES } from "@aihot/industry/taxonomy";
+import { SITE } from "@888news/industry/site";
+import { CATEGORIES } from "@888news/industry/taxonomy";
 import { promptText, promptVersion } from "../editorial/prompts.ts";
 import { normalizeTaiwanTerms } from "../editorial/taiwan-terms.ts";
 import { modelFor } from "../editorial/models.ts";
-import { addDays, beijingDate, beijingMidnight, isoWeekLabel, isoWeekRange } from "@aihot/contracts/time";
+import { addDays, beijingDate, beijingMidnight, isoWeekLabel, isoWeekRange } from "@888news/contracts/time";
 import { sql } from "../db.ts";
 import { chatJson } from "../providers/llm.ts";
 import { completeReceipt } from "../providers/receipts.ts";

@@ -1,4 +1,4 @@
-import { SITE } from "@aihot/industry/site";
+import { SITE } from "@888news/industry/site";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLoaderData, useSearchParams } from "react-router";
 import type { Route } from "./+types/feedback";

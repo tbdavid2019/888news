@@ -2,24 +2,24 @@
 // every exit, reports stop quoting withdrawn items, the hot board drops a withdrawn item at once, item
 // pages follow the site's rule, an early release keeps the selected ledger in order, a withdrawal
 // waiting behind an unreleased item leaves new snapshots at once, and snapshots answer conditional requests.
-import { config } from "@aihot/backend/config";
-import { CATEGORY_LABELS } from "@aihot/contracts/taxonomy";
-import { beijingDate } from "@aihot/contracts/time";
+import { config } from "@888news/backend/config";
+import { CATEGORY_LABELS } from "@888news/contracts/taxonomy";
+import { beijingDate } from "@888news/contracts/time";
 import { ogEtag } from "../apps/api/src/og/render.ts";
 import { posterEtag } from "../apps/api/src/og/poster.ts";
 import { tag } from "./setup.ts";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { after, before, test } from "node:test";
-import { closeDb, sql } from "@aihot/backend/db";
-import { setVisibility } from "@aihot/backend/admin/content";
-import { updateSource } from "@aihot/backend/admin/sources";
-import { upsertMaterial } from "@aihot/backend/content/materials";
-import { stopBoss } from "@aihot/backend/jobs/queue";
-import { publishArticle, republishSource } from "@aihot/backend/publication/publish";
-import { computeHotRanking } from "@aihot/backend/events/hot";
-import { latestHotRanking } from "@aihot/backend/events/hot-read";
-import { effectiveWatermark } from "@aihot/backend/publication/v1";
+import { closeDb, sql } from "@888news/backend/db";
+import { setVisibility } from "@888news/backend/admin/content";
+import { updateSource } from "@888news/backend/admin/sources";
+import { upsertMaterial } from "@888news/backend/content/materials";
+import { stopBoss } from "@888news/backend/jobs/queue";
+import { publishArticle, republishSource } from "@888news/backend/publication/publish";
+import { computeHotRanking } from "@888news/backend/events/hot";
+import { latestHotRanking } from "@888news/backend/events/hot-read";
+import { effectiveWatermark } from "@888news/backend/publication/v1";
 import { buildApp } from "../apps/api/src/app.ts";
 
 const T = tag();
@@ -283,7 +283,7 @@ test("v1 story retains website content and fallback ordering without the website
   assert.equal(v1.latest, 'Latest development fallback');
   assert.deepEqual(v1.reports, site.timeline.slice(0, 50).map((r: any) => ({ id: r.id, title: r.title, summary: r.summary,
     source: { name: r.source.name, firstParty: r.source.firstParty }, publishedAt: r.publishedAt,
-    links: { aihot: `${config.siteUrl}/items/${r.id}`, original: r.originalUrl } })));
+    links: { site: `${config.siteUrl}/items/${r.id}`, original: r.originalUrl } })));
   await sql`UPDATE publications SET visible_after = now() + interval '1 day' WHERE article_id = ${second}`;
   const gated = JSON.parse((await get(`/api/v1/stories/${publicId}`)).body).story;
   assert.deepEqual(gated.reports.map((r: any) => r.id), [first]);
@@ -351,7 +351,7 @@ test("minimal sync projection preserves snapshot fields, pagination bindings and
   const full = JSON.parse((await get('/api/v1/selected/snapshot?fields=default&limit=1000')).body);
   const minimal = JSON.parse((await get('/api/v1/selected/snapshot?fields=minimal&limit=1000')).body);
   const project = (i: any) => ({ id: i.id, title: i.title, source: i.source, publishedAt: i.publishedAt,
-    discoveredAt: i.discoveredAt, category: i.category, score: i.score, selected: i.selected, links: { aihot: i.links.aihot } });
+    discoveredAt: i.discoveredAt, category: i.category, score: i.score, selected: i.selected, links: { site: i.links.site } });
   assert.deepEqual(minimal.items, full.items.map(project));
   assert.ok(minimal.items.some((i: any) => i.id === id));
   for (const fields of ['default', 'minimal']) {

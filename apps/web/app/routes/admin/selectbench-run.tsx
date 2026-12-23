@@ -1,7 +1,7 @@
-import { SITE } from "@aihot/industry/site";
+import { SITE } from "@888news/industry/site";
 import { Fragment, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
-import { CATEGORY_LABELS } from "@aihot/contracts/taxonomy";
+import { CATEGORY_LABELS } from "@888news/contracts/taxonomy";
 import type { Route } from "./+types/selectbench-run";
 import { adminGet } from "../../lib/admin.server";
 import { bj, num, pct } from "../../features/admin/format";

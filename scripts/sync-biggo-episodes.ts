@@ -1,7 +1,7 @@
 // Ingests real episodes from BigGo finance API into podcast_episodes table.
 // Re-runnable: node --env-file=.env scripts/sync-biggo-episodes.ts [--fixture]
-import { closeDb } from "@aihot/backend/db";
-import { syncBigGoPodcastEpisodes } from "@aihot/backend/sources/podcast-sync";
+import { closeDb } from "@888news/backend/db";
+import { syncBigGoPodcastEpisodes } from "@888news/backend/sources/podcast-sync";
 
 async function main() {
   const useFixture = process.argv.includes("--fixture");

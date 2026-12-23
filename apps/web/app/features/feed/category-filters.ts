@@ -1,4 +1,4 @@
-import { CATEGORY_KEYS, type CategoryKey, type ChannelKey } from "@aihot/contracts/taxonomy";
+import { CATEGORY_KEYS, type CategoryKey, type ChannelKey } from "@888news/contracts/taxonomy";
 
 /** Build the feed's category, channel and topic choices while preserving search and other tag contexts. */
 export function categoryFilters(

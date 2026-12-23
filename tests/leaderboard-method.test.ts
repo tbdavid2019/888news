@@ -5,8 +5,8 @@ import { test } from "node:test";
 import {
   ANCHORS, BUDGETS, SCORING_SOURCES, assignEvidenceWeights, buildCalibration, computeBoard, netMatrix, validCalibration,
   type BoardInput, type Calibration, type RegistryEntry, type ScoringSource, type SignalRow,
-} from "@aihot/backend/leaderboard/method/consensus";
-import { solveKemeny } from "@aihot/backend/leaderboard/method/kemeny";
+} from "@888news/backend/leaderboard/method/consensus";
+import { solveKemeny } from "@888news/backend/leaderboard/method/kemeny";
 
 const row = (modelSlug: string, score: number): SignalRow => ({ modelSlug, score, lowerBound: null, upperBound: null, configuration: "fixed" });
 const calibration = (factor = 1): Calibration => buildCalibration("edition-1", ANCHORS.slice(0, 4).map((slug, i) => row(slug, i * factor)))!;

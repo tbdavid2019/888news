@@ -1,5 +1,5 @@
 {
-  "name": "@aihot/web",
+  "name": "@888news/web",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,8 +9,8 @@
     "typecheck": "react-router typegen && tsc -p ."
   },
   "dependencies": {
-    "@aihot/contracts": "*",
-    "@aihot/industry": "*",
+    "@888news/contracts": "*",
+    "@888news/industry": "*",
     "@fontsource/genjyuu-gothic": "^5.3.0",
     "@react-router/node": "8.5.1",
     "isbot": "5.2.3",

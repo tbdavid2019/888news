@@ -6,12 +6,12 @@ import { stub, tag } from "./setup.ts";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { after, before, test } from "node:test";
-import { closeDb, sql } from "@aihot/backend/db";
-import { upsertMaterial } from "@aihot/backend/content/materials";
-import { groupArticle } from "@aihot/backend/events/group";
-import { queueProcessing, settleNonEditorial } from "@aihot/backend/jobs/content";
-import { stopBoss } from "@aihot/backend/jobs/queue";
-import { publishArticle } from "@aihot/backend/publication/publish";
+import { closeDb, sql } from "@888news/backend/db";
+import { upsertMaterial } from "@888news/backend/content/materials";
+import { groupArticle } from "@888news/backend/events/group";
+import { queueProcessing, settleNonEditorial } from "@888news/backend/jobs/content";
+import { stopBoss } from "@888news/backend/jobs/queue";
+import { publishArticle } from "@888news/backend/publication/publish";
 
 const T = tag();
 const EDITORIAL = `test-sig-ed-${T}`;

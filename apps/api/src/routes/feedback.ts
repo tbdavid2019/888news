@@ -1,6 +1,6 @@
 import type { FastifyInstance } from "fastify";
-import { FeedbackRejected, submitFeedback, type FeedbackInput } from "@aihot/backend/operations/feedback";
-import { verifyTurnstile } from "@aihot/backend/security/turnstile";
+import { FeedbackRejected, submitFeedback, type FeedbackInput } from "@888news/backend/operations/feedback";
+import { verifyTurnstile } from "@888news/backend/security/turnstile";
 import { sendProblem } from "../http/respond.ts";
 
 type FeedbackBody = Pick<FeedbackInput, "content" | "email" | "pageUrl" | "screenshot">;

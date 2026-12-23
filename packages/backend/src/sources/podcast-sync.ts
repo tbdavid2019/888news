@@ -8,7 +8,7 @@ import { REPO_ROOT } from "../config.ts";
 import { parsePodcastFeedXml } from "./podcast-rss.ts";
 import { guardedFetch } from "../lib/http-fetch.ts";
 import { bridgePodcastsToPublications } from "../publication/podcast-bridge.ts";
-import { ENTITIES } from "@aihot/industry/taxonomy";
+import { ENTITIES } from "@888news/industry/taxonomy";
 import { parseTableLines } from "../content/sanitize.ts";
 import { isTechAiRelevantPodcast } from "./podcast-relevance.ts";
 

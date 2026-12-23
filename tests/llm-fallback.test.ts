@@ -8,7 +8,7 @@ import {
   getCircuitState,
   withConcurrencyLimit,
   computeJitterDelay,
-} from "@aihot/backend/providers/circuit-breaker";
+} from "@888news/backend/providers/circuit-breaker";
 
 test("circuit breaker transitions: CLOSED -> OPEN -> HALF_OPEN -> CLOSED", () => {
   resetCircuit();
@@ -87,7 +87,7 @@ test("computeJitterDelay produces randomized delays within bounds", () => {
 });
 
 test("MODELS dictionary includes all 5 fallback tiers", async () => {
-  const { MODELS } = await import("@aihot/backend/providers/llm");
+  const { MODELS } = await import("@888news/backend/providers/llm");
   for (const tier of ["fallback_1", "fallback_2", "fallback_3", "fallback_4", "fallback_5"]) {
     assert.ok(MODELS[tier], `Missing tier ${tier} in MODELS`);
     assert.equal(MODELS[tier].key, tier);

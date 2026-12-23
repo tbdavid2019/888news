@@ -3,9 +3,9 @@ process.env.DEFAULT_ASK_KEY = "test-ask-key";
 import { test, after } from "node:test";
 import assert from "node:assert/strict";
 import { buildApp } from "../apps/api/src/app.ts";
-import { closeDb } from "@aihot/backend/db";
-import { consumeAskQuota } from "@aihot/backend/publication/ask-quota";
-import { config } from "@aihot/backend/config";
+import { closeDb } from "@888news/backend/db";
+import { consumeAskQuota } from "@888news/backend/publication/ask-quota";
+import { config } from "@888news/backend/config";
 
 
 const app = await buildApp();

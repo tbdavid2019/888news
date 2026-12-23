@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { parsePodcastFeedXml } from "@aihot/backend/sources/podcast-rss";
+import { parsePodcastFeedXml } from "@888news/backend/sources/podcast-rss";
 
 const MOCK_PODCAST_XML = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://podcastindex.org/namespace/1.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
@@ -97,7 +97,7 @@ test("parsePodcastFeedXml parses YouTube Atom channel and video entries accurate
 });
 
 test("matchAliasInText correctly handles CJK characters, ASCII boundaries, and symbols", async () => {
-  const { matchAliasInText } = await import("@aihot/backend/sources/podcast-sync");
+  const { matchAliasInText } = await import("@888news/backend/sources/podcast-sync");
 
   // CJK characters without word boundaries
   assert.equal(matchAliasInText("阿里", "談阿里最新財報與雲計算", "談阿里最新財報與雲計算"), true);

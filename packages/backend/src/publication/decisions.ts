@@ -1,5 +1,5 @@
 // Public publication read layer for the OpenRouter Decision Models reference board.
-import type { LbDecisionsBoardResponse } from "@aihot/contracts/leaderboard";
+import type { LbDecisionsBoardResponse } from "@888news/contracts/leaderboard";
 import { loadOpenRouterDecisions } from "../leaderboard/openrouter-decisions.ts";
 
 export async function readDecisionsBoard(): Promise<LbDecisionsBoardResponse> {

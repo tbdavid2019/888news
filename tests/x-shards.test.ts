@@ -4,11 +4,11 @@
 import { Reply, stub, tag } from "./setup.ts";
 import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
-import { config } from "@aihot/backend/config";
-import { closeDb, sql } from "@aihot/backend/db";
-import { stopBoss } from "@aihot/backend/jobs/queue";
-import { collectXShard, scheduleDueSources } from "@aihot/backend/sources/collect";
-import { planXShards, shardQuery } from "@aihot/backend/sources/x";
+import { config } from "@888news/backend/config";
+import { closeDb, sql } from "@888news/backend/db";
+import { stopBoss } from "@888news/backend/jobs/queue";
+import { collectXShard, scheduleDueSources } from "@888news/backend/sources/collect";
+import { planXShards, shardQuery } from "@888news/backend/sources/x";
 
 const T = tag();
 const HANDLES = [`sa${T}`, `sb${T}`, `sc${T}`];

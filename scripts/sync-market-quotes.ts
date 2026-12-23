@@ -1,6 +1,6 @@
 // Fetches and caches real live quotes from Yahoo Finance into market_quotes table
-import { closeDb, sql } from "@aihot/backend/db";
-import { fetchTickerQuote, upsertMarketQuote } from "@aihot/backend/providers/market";
+import { closeDb, sql } from "@888news/backend/db";
+import { fetchTickerQuote, upsertMarketQuote } from "@888news/backend/providers/market";
 
 async function main() {
   console.log("Gathering distinct stock tickers from podcast_episode_tickers...");

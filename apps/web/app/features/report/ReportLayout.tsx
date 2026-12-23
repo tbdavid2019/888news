@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { ReportNavigationEntry, ReportKind } from "@aihot/contracts/site";
+import type { ReportNavigationEntry, ReportKind } from "@888news/contracts/site";
 import { ReportArchive, ReportPhoneNav } from "./ReportNav";
 
 /**

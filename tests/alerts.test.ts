@@ -4,10 +4,10 @@
 import { tag } from "./setup.ts";
 import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
-import { closeDb, sql } from "@aihot/backend/db";
-import { getBoss, stopBoss } from "@aihot/backend/jobs/queue";
-import { upsertMaterial } from "@aihot/backend/content/materials";
-import { checkAlerts } from "@aihot/backend/operations/alerts";
+import { closeDb, sql } from "@888news/backend/db";
+import { getBoss, stopBoss } from "@888news/backend/jobs/queue";
+import { upsertMaterial } from "@888news/backend/content/materials";
+import { checkAlerts } from "@888news/backend/operations/alerts";
 
 const T = tag();
 const SOURCE = `test-alerts-${T}`;

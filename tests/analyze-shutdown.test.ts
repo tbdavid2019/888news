@@ -5,10 +5,10 @@ import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { setTimeout as delay } from "node:timers/promises";
 import { after, before, test } from "node:test";
-import { sql, closeDb } from "@aihot/backend/db";
-import { getBoss, stopBoss } from "@aihot/backend/jobs/queue";
-import { upsertMaterial } from "@aihot/backend/content/materials";
-import { PREFILTER_SYSTEM } from "@aihot/backend/editorial/writing";
+import { sql, closeDb } from "@888news/backend/db";
+import { getBoss, stopBoss } from "@888news/backend/jobs/queue";
+import { upsertMaterial } from "@888news/backend/content/materials";
+import { PREFILTER_SYSTEM } from "@888news/backend/editorial/writing";
 
 const T = tag();
 const SOURCE = `test-analyze-stop-${T}`;
@@ -46,9 +46,9 @@ const children = new Set<ReturnType<typeof spawn>>();
 
 function worker(queue: string) {
   const script = `
-    import { getBoss, stopBoss, shutdownSignal, QUEUES } from '@aihot/backend/jobs/queue';
-    import { registerContentJobs } from '@aihot/backend/jobs/content';
-    import { closeDb } from '@aihot/backend/db';
+    import { getBoss, stopBoss, shutdownSignal, QUEUES } from '@888news/backend/jobs/queue';
+    import { registerContentJobs } from '@888news/backend/jobs/content';
+    import { closeDb } from '@888news/backend/db';
     QUEUES.analyze = process.env.TEST_ANALYZE_QUEUE;
     let stopping = false;
     process.on('SIGTERM', async () => {
@@ -63,7 +63,7 @@ function worker(queue: string) {
     await registerContentJobs(await getBoss(), 1);
     process.send({ ready: true });
   `;
-  const env = { ...process.env, TEST_ANALYZE_QUEUE: queue, MODEL_CALLS_ENABLED: "true", AIHOT_CREDENTIALS_DIR: "/nonexistent-test-credentials",
+  const env = { ...process.env, TEST_ANALYZE_QUEUE: queue, MODEL_CALLS_ENABLED: "true", NEWS888_CREDENTIALS_DIR: "/nonexistent-test-credentials",
     PREFILTER_MODEL: "qwen3.7-flash", SCORE_MODEL: "glm-5.3-flash-selection", STRUCTURE_MODEL: "qwen3.8-flash", UNDERSTAND_MODEL: "glm-5.3-flash" };
   for (const name of ["DASHSCOPE_BASE_URL", "ZHIPU_BASE_URL", "DEEPSEEK_BASE_URL"]) (env as Record<string, string>)[name] = `${provider.url}/v1`;
   for (const name of ["DASHSCOPE_API_KEY", "ZHIPU_API_KEY", "DEEPSEEK_API_KEY"]) (env as Record<string, string>)[name] = "test-key";

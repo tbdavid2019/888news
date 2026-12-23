@@ -4,7 +4,7 @@ import { sql } from "../db.ts";
 import { chatJson } from "../providers/llm.ts";
 import { modelFor } from "./models.ts";
 import { promptText, promptVersion } from "./prompts.ts";
-import { ENTITIES } from "@aihot/industry/taxonomy";
+import { ENTITIES } from "@888news/industry/taxonomy";
 
 const PodcastEvalSchema = z.object({
   label: z.preprocess((v) => String(v ?? "BLOCK").trim().toUpperCase(), z.enum(["PASS", "BLOCK", "UNKNOWN"])).catch("BLOCK"),

@@ -1,5 +1,5 @@
-import type { LbPrice } from "@aihot/contracts/leaderboard";
-import { beijingDate, beijingTime } from "@aihot/contracts/time";
+import type { LbPrice } from "@888news/contracts/leaderboard";
+import { beijingDate, beijingTime } from "@888news/contracts/time";
 
 export type LbCurrency = "TWD" | "USD";
 

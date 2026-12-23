@@ -3,8 +3,8 @@
 //
 // Usage:
 //   node --env-file=.env scripts/backfill-topic-tags.ts [--dry-run]
-import { closeDb, sql } from "@aihot/backend/db";
-import { seedTopics, topicPageCounts, listTopics } from "@aihot/backend/publication/topics";
+import { closeDb, sql } from "@888news/backend/db";
+import { seedTopics, topicPageCounts, listTopics } from "@888news/backend/publication/topics";
 
 interface BackfillRule {
   tag: string;

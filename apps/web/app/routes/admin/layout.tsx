@@ -1,5 +1,5 @@
-import { FEATURES } from "@aihot/industry/features";
-import { SITE } from "@aihot/industry/site";
+import { FEATURES } from "@888news/industry/features";
+import { SITE } from "@888news/industry/site";
 import { motion, MotionConfig } from "motion/react";
 import { NavLink, Outlet, useLocation, useNavigation, type ShouldRevalidateFunction } from "react-router";
 import type { Route } from "./+types/layout";

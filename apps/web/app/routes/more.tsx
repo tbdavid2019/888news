@@ -1,5 +1,5 @@
-import { SITE } from "@aihot/industry/site";
-import { FEATURES } from "@aihot/industry/features";
+import { SITE } from "@888news/industry/site";
+import { FEATURES } from "@888news/industry/features";
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useRouteLoaderData } from "react-router";
 import type { loader as rootLoader } from "../root";

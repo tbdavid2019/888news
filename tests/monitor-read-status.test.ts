@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { LIKELY_COMPLETED_AFTER_MS, presentationStatus, selectPendingEvent } from "@aihot/backend/monitor/read";
+import { LIKELY_COMPLETED_AFTER_MS, presentationStatus, selectPendingEvent } from "@888news/backend/monitor/read";
 
 const basePresentation = {
   scopeKnown: true,

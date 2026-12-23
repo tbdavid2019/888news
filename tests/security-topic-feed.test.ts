@@ -1,11 +1,11 @@
 import { tag } from "./setup.ts";
 import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
-import { closeDb, sql } from "@aihot/backend/db";
-import { upsertMaterial } from "@aihot/backend/content/materials";
-import { stopBoss } from "@aihot/backend/jobs/queue";
-import { publishArticle } from "@aihot/backend/publication/publish";
-import { seedTopics } from "@aihot/backend/publication/topics";
+import { closeDb, sql } from "@888news/backend/db";
+import { upsertMaterial } from "@888news/backend/content/materials";
+import { stopBoss } from "@888news/backend/jobs/queue";
+import { publishArticle } from "@888news/backend/publication/publish";
+import { seedTopics } from "@888news/backend/publication/topics";
 import { buildApp } from "../apps/api/src/app.ts";
 
 const id = tag();

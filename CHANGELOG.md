@@ -2,6 +2,19 @@
 
 本專案遵循語意化版本（Semantic Versioning）與時序更新原則，記錄所有架構升級、功能迭代、UI/UX 優化與 Bug 修復。
 
+## [2026-12-23] — 全專案徹底去化 `@aihot` 殘留命名，統一品牌為 `@888news`
+
+- **Workspace 與套件命名統一 (`package.json`, `apps/*`, `packages/*`, `industry/`, `Dockerfile`, `.github/workflows/check.yml`)**：
+  - 將根套件改名為 `888news`，全數 6 個 workspace 套件由 `@aihot/*` 更名為 `@888news/*`（`@888news/web`、`@888news/api`、`@888news/worker`、`@888news/backend`、`@888news/contracts`、`@888news/industry`），同步更新 266 個檔案的模組引用與 `package-lock.json`。
+- **環境變數、設定、樣式與儲存鍵統一並保留無痛相容**：
+  - 環境變數主鍵改為 `NEWS888_DATA_DIR`、`NEWS888_CREDENTIALS_DIR`、`NEWS888_ENVIRONMENT`、`NEWS888_RELEASE`、`NEWS888_CHANGELOG_FILE`，同時保留舊 `AIHOT_*` fallback，確保既有正式機 `.env` 不中斷；`docker-compose.yml` 改採 `${POSTGRES_USER:-888news}` / `${POSTGRES_DB:-888news}` 可配置預設值。
+  - 前端 `localStorage` 鍵全面更名為 `888news-*`（含 `THEME_BOOT_SCRIPT` 與 `readRaw` 一次性自動搬移舊 `aihot-*` 資料，並新增單元測試驗證現有讀者收藏與設定不流失）；Session cache、SSR header（`x-888news-ssr`）、圖片代理驗證 header（`x-888news-img-proxy-auth` 相容舊 header）、後台 Cookie（`news888_admin`）、pg-boss `application_name`、備份檔名與 `app.css` 動畫名稱（`news888-*`）一併統一。
+  - 信源設定中繼鍵由 `_aihot` 改為 `_888news`（`industry/sources.json`、`config-keys.ts`、`collect.ts`、`ingest/items.ts` 均保留讀取舊 `_aihot` 相容）。
+- **公開 API 與 MCP 契約去化 (`packages/contracts/src/site.ts`, `packages/backend/src/publication/*`, `apps/api/src/routes/mcp.ts`, `reference/public-v1.openapi.json`)**：
+  - 將 `links.aihot` 統一更名為 `links.site`，同步更新 OpenAPI 規格、`llms.txt` 說明、MCP 輸出與測試。
+
+---
+
 ## [2026-12-23] — 文章頁右側「相關推薦」模組與 `AGENTS.md` 主題定期巡檢規範
 
 - **文章詳情頁新增「相關推薦」模組 (`packages/backend/src/publication/related.ts`, `packages/backend/src/publication/detail.ts`, `apps/web/app/routes/item.tsx`)**：

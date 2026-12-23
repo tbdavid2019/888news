@@ -1,6 +1,6 @@
 // Builds the versioned board inputs from stored source snapshots: one representative configuration
 // per model and unit, board weights from the fixed budgets, and eligibility.
-import { LEADERBOARD_PUBLIC_BOARDS } from "@aihot/contracts/taxonomy";
+import { LEADERBOARD_PUBLIC_BOARDS } from "@888news/contracts/taxonomy";
 import { CALIBRATION_METHOD_VERSION } from "./calibration.ts";
 import { sql } from "../../db.ts";
 import { admissionOf } from "../fetch/admission.ts";

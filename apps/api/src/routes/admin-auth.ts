@@ -1,7 +1,7 @@
 // Admin sign-in and the /api/admin guard. Public routes never read the session.
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import { z } from "zod";
-import { config } from "@aihot/backend/config";
+import { config } from "@888news/backend/config";
 import {
   completeLogin,
   cookie,
@@ -17,8 +17,8 @@ import {
   sessionPrincipal,
   STATE_COOKIE,
   type AdminPrincipal,
-} from "@aihot/backend/admin/auth";
-import { verifyTurnstile } from "@aihot/backend/security/turnstile";
+} from "@888news/backend/admin/auth";
+import { verifyTurnstile } from "@888news/backend/security/turnstile";
 import { sendProblem } from "../http/respond.ts";
 
 /** Cookies are Secure whenever the site is served over HTTPS. */

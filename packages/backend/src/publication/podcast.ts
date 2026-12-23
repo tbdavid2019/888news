@@ -3,7 +3,7 @@
 import { sql } from "../db.ts";
 import { cached } from "../lib/cache.ts";
 import { getCachedMarketQuotes } from "../providers/market.ts";
-import { ENTITIES } from "@aihot/industry/taxonomy";
+import { ENTITIES } from "@888news/industry/taxonomy";
 import { isTechAiRelevantPodcast } from "../sources/podcast-relevance.ts";
 
 export interface PodcastChannelItem {

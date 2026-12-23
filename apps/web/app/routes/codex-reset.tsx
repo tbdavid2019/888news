@@ -1,4 +1,4 @@
-import { SITE } from "@aihot/industry/site";
+import { SITE } from "@888news/industry/site";
 import { useEffect, useState } from "react";
 import { Link, useLoaderData, useRevalidator } from "react-router";
 import {
@@ -10,7 +10,7 @@ import {
   type CodexResetSitePage,
   type MonitorPlatformId,
   type MonitorPlatformMeta,
-} from "@aihot/contracts/monitor";
+} from "@888news/contracts/monitor";
 import { loadOr404 } from "../lib/api.server";
 import { pageMeta } from "../lib/seo";
 import { PostCard } from "../features/monitor/PostCard";

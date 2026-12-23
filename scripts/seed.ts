@@ -4,14 +4,14 @@
 // Re-runnable:  node --env-file=.env scripts/seed.ts   (--topics-only: just the topics, as the tests use)
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { FEATURES } from "@aihot/industry/features";
-import { REPO_ROOT } from "@aihot/backend/config";
-import { closeDb, sql } from "@aihot/backend/db";
-import { importModelDirectory } from "@aihot/backend/leaderboard/directory";
-import { seedTopics } from "@aihot/backend/publication/topics";
-import { assertSupportedConfig } from "@aihot/backend/sources/config-keys";
-import { syncOpenRouterRankings } from "@aihot/backend/leaderboard/openrouter-rankings";
-import { importOfficialPrices } from "@aihot/backend/leaderboard/prices";
+import { FEATURES } from "@888news/industry/features";
+import { REPO_ROOT } from "@888news/backend/config";
+import { closeDb, sql } from "@888news/backend/db";
+import { importModelDirectory } from "@888news/backend/leaderboard/directory";
+import { seedTopics } from "@888news/backend/publication/topics";
+import { assertSupportedConfig } from "@888news/backend/sources/config-keys";
+import { syncOpenRouterRankings } from "@888news/backend/leaderboard/openrouter-rankings";
+import { importOfficialPrices } from "@888news/backend/leaderboard/prices";
 
 interface SeedSource {
   id: string;

@@ -4,11 +4,11 @@
 import { Reply, stub, tag } from "./setup.ts";
 import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
-import { config } from "@aihot/backend/config";
-import { closeDb, sql } from "@aihot/backend/db";
-import { stopBoss } from "@aihot/backend/jobs/queue";
-import { collectSource } from "@aihot/backend/sources/collect";
-import { checkMpAccount } from "@aihot/backend/sources/mp";
+import { config } from "@888news/backend/config";
+import { closeDb, sql } from "@888news/backend/db";
+import { stopBoss } from "@888news/backend/jobs/queue";
+import { collectSource } from "@888news/backend/sources/collect";
+import { checkMpAccount } from "@888news/backend/sources/mp";
 
 const T = tag();
 const X_SOURCE = `test-x-${T}`;

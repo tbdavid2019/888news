@@ -1,8 +1,8 @@
-import { assertProductionSecrets, config } from "@aihot/backend/config";
-import { closeDb } from "@aihot/backend/db";
-import { seedTopics } from "@aihot/backend/publication/topics";
-import { startHeartbeat } from "@aihot/backend/operations/heartbeat";
-import { startWorkerWatchdog } from "@aihot/backend/operations/watch";
+import { assertProductionSecrets, config } from "@888news/backend/config";
+import { closeDb } from "@888news/backend/db";
+import { seedTopics } from "@888news/backend/publication/topics";
+import { startHeartbeat } from "@888news/backend/operations/heartbeat";
+import { startWorkerWatchdog } from "@888news/backend/operations/watch";
 import { buildApp } from "./app.ts";
 
 assertProductionSecrets([

@@ -606,7 +606,7 @@
       "name": "404 Media",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://www.404media.co/rss/"
@@ -629,7 +629,7 @@
       "name": "a16z News",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://www.a16z.news/feed"
@@ -651,7 +651,7 @@
       "name": "Air Street Press",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://press.airstreet.com/feed"
@@ -693,7 +693,7 @@
       "name": "Apple Newsroom",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://www.apple.com/newsroom/rss-feed.rss"
@@ -715,7 +715,7 @@
       "name": "Armin Ronacher (lucumr)",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://lucumr.pocoo.org/feed.atom"
@@ -737,7 +737,7 @@
       "name": "Ars Technica · AI",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://arstechnica.com/ai/feed/"
@@ -758,7 +758,7 @@
       "name": "AWS Machine Learning Blog",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://aws.amazon.com/blogs/machine-learning/feed/"
@@ -800,7 +800,7 @@
       "name": "Berkeley AI Research",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://bair.berkeley.edu/blog/feed.xml"
@@ -821,7 +821,7 @@
       "name": "Big Technology",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://www.bigtechnology.com/feed"
@@ -843,7 +843,7 @@
       "name": "ChinaTalk",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://www.chinatalk.media/feed"
@@ -905,7 +905,7 @@
       "name": "OpenAI Codex Releases",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://github.com/openai/codex/releases.atom"
@@ -928,7 +928,7 @@
       "name": "Databricks Blog",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://www.databricks.com/feed"
@@ -1050,7 +1050,7 @@
       "name": "Epoch AI Gradient Updates",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://epochai.substack.com/feed"
@@ -1072,7 +1072,7 @@
       "name": "Exponential View (Azeem Azhar)",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://www.exponentialview.co/feed"
@@ -1114,7 +1114,7 @@
       "name": "GitHub Blog · AI & ML",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://github.blog/ai-and-ml/feed/"
@@ -1155,7 +1155,7 @@
       "name": "Google DeepMind",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://deepmind.google/blog/rss.xml"
@@ -1176,7 +1176,7 @@
       "name": "Google Developers Blog",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://developers.googleblog.com/feeds/posts/default"
@@ -1199,7 +1199,7 @@
       "name": "Google Research",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://research.google/blog/rss/"
@@ -1221,7 +1221,7 @@
       "name": "Hugging Face Blog",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://huggingface.co/blog/feed.xml"
@@ -1243,7 +1243,7 @@
       "name": "Hugging Face Daily Papers",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://granary.io/url?input=html&output=atom&url=https://huggingface.co/papers"
@@ -1264,7 +1264,7 @@
       "name": "Import AI",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://importai.substack.com/feed"
@@ -1326,7 +1326,7 @@
       "name": "LangChain Blog",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://www.langchain.com/blog/rss.xml"
@@ -1349,7 +1349,7 @@
       "name": "Latent Space",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://www.latent.space/feed"
@@ -1450,7 +1450,7 @@
       "name": "Microsoft Research",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://www.microsoft.com/en-us/research/feed/"
@@ -1472,7 +1472,7 @@
       "name": "Mistral AI",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://mistral.ai/rss.xml"
@@ -1493,7 +1493,7 @@
       "name": "MIT News · AI",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://news.mit.edu/rss/topic/artificial-intelligence2"
@@ -1515,7 +1515,7 @@
       "name": "MIT Technology Review · AI",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://www.technologyreview.com/topic/artificial-intelligence/feed"
@@ -1556,7 +1556,7 @@
       "name": "n8n Blog",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://blog.n8n.io/rss/"
@@ -1579,7 +1579,7 @@
       "name": "NVIDIA Blog",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://blogs.nvidia.com/feed/"
@@ -1620,7 +1620,7 @@
       "name": "OpenAI Alignment Research Blog",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://alignment.openai.com/rss.xml"
@@ -1643,7 +1643,7 @@
       "name": "OpenAI News",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://openai.com/news/rss.xml"
@@ -1684,7 +1684,7 @@
       "name": "O'Reilly Radar",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://www.oreilly.com/radar/feed/"
@@ -1706,7 +1706,7 @@
       "name": "Platformer",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://www.platformer.news/rss/"
@@ -1728,7 +1728,7 @@
       "name": "The Pragmatic Engineer",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://newsletter.pragmaticengineer.com/feed"
@@ -1870,7 +1870,7 @@
       "name": "Simon Willison",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://simonwillison.net/atom/everything/"
@@ -1910,7 +1910,7 @@
       "name": "Steve Yegge",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://steve-yegge.medium.com/feed"
@@ -1972,7 +1972,7 @@
       "name": "TechCrunch · AI",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://techcrunch.com/category/artificial-intelligence/feed/"
@@ -1993,7 +1993,7 @@
       "name": "The Decoder",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://the-decoder.com/feed/"
@@ -2014,7 +2014,7 @@
       "name": "The Verge · AI",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
@@ -2095,7 +2095,7 @@
       "name": "Trail of Bits Blog",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://blog.trailofbits.com/feed/"
@@ -2117,7 +2117,7 @@
       "name": "Understanding AI (Timothy B. Lee)",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://www.understandingai.org/feed"
@@ -2159,7 +2159,7 @@
       "name": "Where’s Your Ed At (Ed Zitron)",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://www.wheresyoured.at/rss/"
@@ -2181,7 +2181,7 @@
       "name": "Wiz Blog & Research",
       "kind": "rss",
       "config": {
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         },
         "feedUrl": "https://www.wiz.io/feed/rss.xml"
@@ -2363,7 +2363,7 @@
         "allowUrlPrefixes": [
           "https://www.anthropic.com/news/"
         ],
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         }
       },
@@ -2389,7 +2389,7 @@
         "allowUrlPrefixes": [
           "https://www.anthropic.com/research/"
         ],
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         }
       },
@@ -2415,7 +2415,7 @@
         "allowUrlPrefixes": [
           "https://cognition.ai/blog/"
         ],
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         }
       },
@@ -2441,7 +2441,7 @@
         "allowUrlPrefixes": [
           "https://cursor.com/blog/"
         ],
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         }
       },
@@ -2468,7 +2468,7 @@
         "allowUrlPrefixes": [
           "https://www.lmsys.org/blog/"
         ],
-        "_aihot": {
+        "_888news": {
           "initialBackfillLimit": 8
         }
       },
@@ -6389,7 +6389,7 @@
         "publishedAtSelector": "time",
         "allowUrlPrefixes": ["https://cursor.com/zh-Hant/blog/"],
         "itemUrlPrefixRewrite": { "from": "https://cursor.com/zh-Hant/blog/", "to": "https://cursor.com/blog/" },
-        "_aihot": { "initialBackfillLimit": 8 }
+        "_888news": { "initialBackfillLimit": 8 }
       },
       "tier": "T1",
       "first_party": true,

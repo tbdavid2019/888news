@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { getLocalizedSiteMeta, pageMeta } from "../app/lib/seo.ts";
-import { SITE } from "@aihot/industry/site";
+import { SITE } from "@888news/industry/site";
 import { zhTW } from "../app/lib/i18n/locales/zh-TW.ts";
 import { en } from "../app/lib/i18n/locales/en.ts";
 import { zhCN } from "../app/lib/i18n/locales/zh-CN.ts";

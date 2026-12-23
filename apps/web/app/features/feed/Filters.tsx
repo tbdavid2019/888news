@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Form, Link, useNavigation, useSearchParams } from "react-router";
-import { type CategoryKey, type ChannelKey } from "@aihot/contracts/taxonomy";
-import { SITE } from "@aihot/industry/site";
+import { type CategoryKey, type ChannelKey } from "@888news/contracts/taxonomy";
+import { SITE } from "@888news/industry/site";
 import { IconClose, IconSearch } from "../../components/icons";
 import { PillTabs } from "../../components/ui/Tabs";
 import { useI18n, type TranslationKey } from "../../lib/i18n";

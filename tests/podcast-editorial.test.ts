@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { evalPodcastDecisionLogic } from "@aihot/backend/editorial/podcast";
+import { evalPodcastDecisionLogic } from "@888news/backend/editorial/podcast";
 
 test("evalPodcastDecisionLogic marks PASS high-score episodes as selected", () => {
   const result = evalPodcastDecisionLogic({

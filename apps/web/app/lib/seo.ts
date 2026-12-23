@@ -1,7 +1,7 @@
 // Page metadata from one place: title template, canonical address, OG images, robots. The site's name
 // and wording come from the industry pack (industry/site.ts); its address from SITE_URL.
 import type { MetaDescriptor } from "react-router";
-import { SITE } from "@aihot/industry/site";
+import { SITE } from "@888news/industry/site";
 import type { Locale } from "./i18n/types.ts";
 import { zhTW } from "./i18n/locales/zh-TW.ts";
 import { zhCN } from "./i18n/locales/zh-CN.ts";

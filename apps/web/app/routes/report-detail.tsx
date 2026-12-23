@@ -1,7 +1,7 @@
-import { SITE, withSubject } from "@aihot/industry/site";
+import { SITE, withSubject } from "@888news/industry/site";
 import { data, useLoaderData } from "react-router";
 import type { Route } from "./+types/report-detail";
-import type { ReportDetail, ReportNavigationEntry, ReportKind } from "@aihot/contracts/site";
+import type { ReportDetail, ReportNavigationEntry, ReportKind } from "@888news/contracts/site";
 import { apiGet, loadOr404 } from "../lib/api.server";
 import { pageMeta, titled } from "../lib/seo";
 import { beijingDate } from "../lib/format";

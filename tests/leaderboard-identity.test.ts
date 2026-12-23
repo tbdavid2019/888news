@@ -3,8 +3,8 @@
 import { tag } from './setup.ts';
 import assert from 'node:assert/strict';
 import { after, test } from 'node:test';
-import { sql, closeDb } from '@aihot/backend/db';
-import { IdentityResolver } from '@aihot/backend/leaderboard/fetch/identity';
+import { sql, closeDb } from '@888news/backend/db';
+import { IdentityResolver } from '@888news/backend/leaderboard/fetch/identity';
 
 after(closeDb);
 

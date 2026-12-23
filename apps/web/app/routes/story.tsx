@@ -1,9 +1,9 @@
-import { SITE, withSubject } from "@aihot/industry/site";
+import { SITE, withSubject } from "@888news/industry/site";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, redirect, useLoaderData, useRouteLoaderData } from "react-router";
 import type { Route } from "./+types/story";
 import type { loader as rootLoader } from "../root";
-import type { StoryDetail, StoryReportView } from "@aihot/contracts/site";
+import type { StoryDetail, StoryReportView } from "@888news/contracts/site";
 import { data as routeData } from "react-router";
 import { siteUrl } from "../lib/seo";
 import { breadcrumbLd, pageMeta, titled } from "../lib/seo";

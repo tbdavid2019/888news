@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { buildMcpServer } from "../apps/api/src/routes/mcp.ts";
-import { MCP_TOOL_NAMES, MCP_TOOLS } from "@aihot/contracts/mcp";
-import { LEADERBOARD_PUBLIC_BOARDS } from "@aihot/contracts/taxonomy";
+import { MCP_TOOL_NAMES, MCP_TOOLS } from "@888news/contracts/mcp";
+import { LEADERBOARD_PUBLIC_BOARDS } from "@888news/contracts/taxonomy";
 
 test("buildMcpServer registers exactly all 9 tools matching MCP_TOOL_NAMES", () => {
   const server = buildMcpServer();

@@ -3,7 +3,7 @@
 // disconnected evidence, and an unsuccessful solver must never produce publishable ratings.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { fitScores } from '@aihot/backend/leaderboard/method/score';
+import { fitScores } from '@888news/backend/leaderboard/method/score';
 
 function matrix(values: number[], edges?: Array<[number,number]>, weight = 1) {
   const n = values.length, models = values.map((_, i) => `m${i}`);

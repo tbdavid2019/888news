@@ -2,8 +2,8 @@
 // Re-runnable: node --env-file=.env scripts/seed-podcasts.ts
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { REPO_ROOT } from "@aihot/backend/config";
-import { closeDb, sql } from "@aihot/backend/db";
+import { REPO_ROOT } from "@888news/backend/config";
+import { closeDb, sql } from "@888news/backend/db";
 
 interface SeedPodcastChannel {
   id: string;

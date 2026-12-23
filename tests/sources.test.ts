@@ -7,13 +7,13 @@ import "./setup.ts";
 import assert from "node:assert/strict";
 import http from "node:http";
 import { after, test } from "node:test";
-import { config } from "@aihot/backend/config";
-import { sanitizeBody, trimTrailingChrome } from "@aihot/backend/content/sanitize";
-import { fetchDetail, fetchWebList, fromHtml, fromMarkdown } from "@aihot/backend/sources/web-list";
-import { fetchRss } from "@aihot/backend/sources/rss";
-import { fetchJsonList } from "@aihot/backend/sources/json-list";
-import { noiseFiltered } from "@aihot/backend/sources/collect";
-import { unsupportedConfig } from "@aihot/backend/sources/config-keys";
+import { config } from "@888news/backend/config";
+import { sanitizeBody, trimTrailingChrome } from "@888news/backend/content/sanitize";
+import { fetchDetail, fetchWebList, fromHtml, fromMarkdown } from "@888news/backend/sources/web-list";
+import { fetchRss } from "@888news/backend/sources/rss";
+import { fetchJsonList } from "@888news/backend/sources/json-list";
+import { noiseFiltered } from "@888news/backend/sources/collect";
+import { unsupportedConfig } from "@888news/backend/sources/config-keys";
 
 const source = (config: Record<string, unknown>) => ({ id: "test-list", config }) as never;
 

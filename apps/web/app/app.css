@@ -379,38 +379,38 @@
 }
 
 /* Enter/leave keyframes for components/ui/Presence.tsx; --anim-ms overrides a default length. */
-@keyframes aihot-collapse-in { from { grid-template-rows: 0fr; opacity: 0; } to { grid-template-rows: 1fr; opacity: 1; } }
-@keyframes aihot-collapse-out { from { grid-template-rows: 1fr; opacity: 1; } to { grid-template-rows: 0fr; opacity: 0; } }
-@keyframes aihot-fade-in { from { opacity: 0; } }
-@keyframes aihot-fade-out { to { opacity: 0; } }
-@keyframes aihot-drop-in { from { opacity: 0; transform: translateY(-4px) scale(0.98); } }
-@keyframes aihot-drop-out { to { opacity: 0; transform: translateY(-4px) scale(0.98); } }
-@keyframes aihot-notice-in { from { opacity: 0; transform: translateY(-6px); } }
-@keyframes aihot-zoom-in { from { transform: scale(0.96); } }
-@keyframes aihot-zoom-out { to { transform: scale(0.98); } }
-@keyframes aihot-sheet-in { from { transform: translateY(100%); } }
-@keyframes aihot-sheet-out { to { transform: translateY(100%); } }
-@keyframes aihot-slide-in-x { from { opacity: 0; transform: translateX(10px); } }
-@keyframes aihot-swap-in { from { opacity: 0; transform: scale(0.7); } }
-@keyframes aihot-bump { from { transform: scale(0.7); } 55% { transform: scale(1.08); } to { transform: scale(1); } }
-@keyframes aihot-pop-in { from { opacity: 0; transform: scale(0.6); } 60% { opacity: 1; transform: scale(1.05); } to { transform: scale(1); } }
-@keyframes aihot-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-.anim-collapse-in { animation: aihot-collapse-in var(--anim-ms, 240ms) var(--ease-out-quart) both; }
-.anim-collapse-out { animation: aihot-collapse-out var(--anim-ms, 240ms) var(--ease-out-quart) both; }
-.anim-fade-in { animation: aihot-fade-in var(--anim-ms, 160ms) ease-out both; }
-.anim-fade-out { animation: aihot-fade-out var(--anim-ms, 160ms) ease-in both; }
-.anim-drop-in { animation: aihot-drop-in 140ms var(--ease-out-quart) both; }
-.anim-drop-out { animation: aihot-drop-out 140ms ease-in both; }
-.anim-notice-in { animation: aihot-notice-in 200ms var(--ease-out-quart) both; }
-.anim-zoom-in { animation: aihot-zoom-in 180ms var(--ease-out-quart) both; }
-.anim-zoom-out, .anim-fade-out > .lightbox-img { animation: aihot-zoom-out 160ms ease-in both; }
-.anim-sheet-in { animation: aihot-sheet-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both; }
-.anim-sheet-out, .anim-fade-out > .poster-sheet { animation: aihot-sheet-out 220ms cubic-bezier(0.4, 0, 1, 1) both; }
-.anim-slide-in-x { animation: aihot-slide-in-x 160ms var(--ease-out-quart) both; }
-.anim-swap-in { animation: aihot-swap-in 120ms var(--ease-out-quart) both; }
-.anim-bump { animation: aihot-bump 320ms var(--ease-out-quart) both; }
-.anim-pop-in { animation: aihot-pop-in 460ms var(--ease-out-quart) both; }
-.anim-draw { stroke-dasharray: 1; animation: aihot-draw 900ms var(--ease-out-quart) both; }
+@keyframes news888-collapse-in { from { grid-template-rows: 0fr; opacity: 0; } to { grid-template-rows: 1fr; opacity: 1; } }
+@keyframes news888-collapse-out { from { grid-template-rows: 1fr; opacity: 1; } to { grid-template-rows: 0fr; opacity: 0; } }
+@keyframes news888-fade-in { from { opacity: 0; } }
+@keyframes news888-fade-out { to { opacity: 0; } }
+@keyframes news888-drop-in { from { opacity: 0; transform: translateY(-4px) scale(0.98); } }
+@keyframes news888-drop-out { to { opacity: 0; transform: translateY(-4px) scale(0.98); } }
+@keyframes news888-notice-in { from { opacity: 0; transform: translateY(-6px); } }
+@keyframes news888-zoom-in { from { transform: scale(0.96); } }
+@keyframes news888-zoom-out { to { transform: scale(0.98); } }
+@keyframes news888-sheet-in { from { transform: translateY(100%); } }
+@keyframes news888-sheet-out { to { transform: translateY(100%); } }
+@keyframes news888-slide-in-x { from { opacity: 0; transform: translateX(10px); } }
+@keyframes news888-swap-in { from { opacity: 0; transform: scale(0.7); } }
+@keyframes news888-bump { from { transform: scale(0.7); } 55% { transform: scale(1.08); } to { transform: scale(1); } }
+@keyframes news888-pop-in { from { opacity: 0; transform: scale(0.6); } 60% { opacity: 1; transform: scale(1.05); } to { transform: scale(1); } }
+@keyframes news888-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.anim-collapse-in { animation: news888-collapse-in var(--anim-ms, 240ms) var(--ease-out-quart) both; }
+.anim-collapse-out { animation: news888-collapse-out var(--anim-ms, 240ms) var(--ease-out-quart) both; }
+.anim-fade-in { animation: news888-fade-in var(--anim-ms, 160ms) ease-out both; }
+.anim-fade-out { animation: news888-fade-out var(--anim-ms, 160ms) ease-in both; }
+.anim-drop-in { animation: news888-drop-in 140ms var(--ease-out-quart) both; }
+.anim-drop-out { animation: news888-drop-out 140ms ease-in both; }
+.anim-notice-in { animation: news888-notice-in 200ms var(--ease-out-quart) both; }
+.anim-zoom-in { animation: news888-zoom-in 180ms var(--ease-out-quart) both; }
+.anim-zoom-out, .anim-fade-out > .lightbox-img { animation: news888-zoom-out 160ms ease-in both; }
+.anim-sheet-in { animation: news888-sheet-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-sheet-out, .anim-fade-out > .poster-sheet { animation: news888-sheet-out 220ms cubic-bezier(0.4, 0, 1, 1) both; }
+.anim-slide-in-x { animation: news888-slide-in-x 160ms var(--ease-out-quart) both; }
+.anim-swap-in { animation: news888-swap-in 120ms var(--ease-out-quart) both; }
+.anim-bump { animation: news888-bump 320ms var(--ease-out-quart) both; }
+.anim-pop-in { animation: news888-pop-in 460ms var(--ease-out-quart) both; }
+.anim-draw { stroke-dasharray: 1; animation: news888-draw 900ms var(--ease-out-quart) both; }
 
 /* Cross-fade between pages; the theme switch fades the whole document. */
 ::view-transition-old(root),
@@ -427,7 +427,7 @@
   .anim-zoom-in, .anim-zoom-out, .anim-slide-in-x, .anim-swap-in,
   .anim-bump, .anim-pop-in, .anim-collapse-in, .anim-collapse-out,
   .anim-notice-in, .anim-draw {
-    animation: aihot-fade-in 120ms ease-out both;
+    animation: news888-fade-in 120ms ease-out both;
   }
   ::view-transition-group(*),
   ::view-transition-old(*),

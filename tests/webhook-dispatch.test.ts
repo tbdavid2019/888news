@@ -1,24 +1,24 @@
 import "./setup.ts";
 import test, { after } from "node:test";
-import { closeDb } from "@aihot/backend/db";
+import { closeDb } from "@888news/backend/db";
 after(closeDb);
 import assert from "node:assert/strict";
 import {
   sendSlackAlert,
   sendSlackFeedback,
   isSlackConfigured,
-} from "@aihot/backend/notify/slack";
+} from "@888news/backend/notify/slack";
 import {
   sendDiscordAlert,
   sendDiscordFeedback,
   isDiscordConfigured,
-} from "@aihot/backend/notify/discord";
+} from "@888news/backend/notify/discord";
 import {
   sendTelegramAlert,
   sendTelegramFeedback,
   isTelegramConfigured,
-} from "@aihot/backend/notify/telegram";
-import { dispatchAlert, dispatchFeedback } from "@aihot/backend/notify/dispatch";
+} from "@888news/backend/notify/telegram";
+import { dispatchAlert, dispatchFeedback } from "@888news/backend/notify/dispatch";
 
 test("webhook configuration detection", () => {
   // Without env vars set, should report false

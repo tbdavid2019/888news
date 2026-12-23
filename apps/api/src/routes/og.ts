@@ -1,15 +1,15 @@
 // Share images (1200×630 PNG) for pages, items, reports, topics and events. Only public content
 // gets a card; anything else is a real 404.
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
-import { CATEGORY_LABELS } from "@aihot/contracts/taxonomy";
-import { beijingDate } from "@aihot/contracts/time";
-import { loadItemShare } from "@aihot/backend/publication/og";
-import { loadReport, type ReportKind } from "@aihot/backend/publication/reports";
-import { loadTopic } from "@aihot/backend/publication/topics";
-import { loadStoryDetail, resolveStory } from "@aihot/backend/publication/stories";
-import { SITE, withSubject } from "@aihot/industry/site";
-import { FEATURES } from "@aihot/industry/features";
-import { config } from "@aihot/backend/config";
+import { CATEGORY_LABELS } from "@888news/contracts/taxonomy";
+import { beijingDate } from "@888news/contracts/time";
+import { loadItemShare } from "@888news/backend/publication/og";
+import { loadReport, type ReportKind } from "@888news/backend/publication/reports";
+import { loadTopic } from "@888news/backend/publication/topics";
+import { loadStoryDetail, resolveStory } from "@888news/backend/publication/stories";
+import { SITE, withSubject } from "@888news/industry/site";
+import { FEATURES } from "@888news/industry/features";
+import { config } from "@888news/backend/config";
 import { ogEtag, renderOg, type OgCard } from "../og/render.ts";
 import { posterEtag, renderPoster, type Poster } from "../og/poster.ts";
 

@@ -1,7 +1,7 @@
 import { useLayoutEffect, useMemo, useRef, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router";
-import type { LbBoardEntry } from "@aihot/contracts/leaderboard";
-import { SITE } from "@aihot/industry/site";
+import type { LbBoardEntry } from "@888news/contracts/leaderboard";
+import { SITE } from "@888news/industry/site";
 import { BrandMark } from "./BrandMark";
 import { formatPrice, formatRequestsCount, formatTokensVolume, getPriceValue, modelHref, noOfficialApi, score, type LbCurrency } from "./format";
 import { monthDay } from "../../lib/format";

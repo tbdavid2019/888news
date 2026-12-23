@@ -1,6 +1,6 @@
 // Site navigation, one place for the desktop sidebar, the mobile tab bar and the mobile "更多" page.
-import { withSubject } from "@aihot/industry/site";
-import { FEATURES } from "@aihot/industry/features";
+import { withSubject } from "@888news/industry/site";
+import { FEATURES } from "@888news/industry/features";
 import type { ReactNode } from "react";
 import type { TranslationKey } from "../../lib/i18n";
 import {

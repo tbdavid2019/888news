@@ -1,8 +1,8 @@
 // First-party leaderboard endpoints (/api/site/leaderboard*). Read-only views of the latest published run.
 import type { FastifyInstance } from "fastify";
-import { LEADERBOARD_PUBLIC_BOARDS, type LeaderboardBoardKey } from "@aihot/contracts/taxonomy";
-import { loadBoard, loadModel, loadRulesData, loadSource, loadSources, NoLeaderboardRun } from "@aihot/backend/leaderboard/read";
-import { readDecisionsBoard } from "@aihot/backend/publication/decisions";
+import { LEADERBOARD_PUBLIC_BOARDS, type LeaderboardBoardKey } from "@888news/contracts/taxonomy";
+import { loadBoard, loadModel, loadRulesData, loadSource, loadSources, NoLeaderboardRun } from "@888news/backend/leaderboard/read";
+import { readDecisionsBoard } from "@888news/backend/publication/decisions";
 import { sendJsonWithEtag, sendProblem } from "../http/respond.ts";
 import { siteHandler } from "./site.ts";
 

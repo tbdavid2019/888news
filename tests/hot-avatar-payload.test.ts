@@ -2,9 +2,9 @@ import { tag } from './setup.ts';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { after, test } from 'node:test';
-import { closeDb, sql } from '@aihot/backend/db';
-import { loadHotStrip, rankingExtras, type HotEntry } from '@aihot/backend/events/hot-read';
-import { proxiedImage } from '@aihot/backend/media/imgproxy';
+import { closeDb, sql } from '@888news/backend/db';
+import { loadHotStrip, rankingExtras, type HotEntry } from '@888news/backend/events/hot-read';
+import { proxiedImage } from '@888news/backend/media/imgproxy';
 
 const t = `hotfaces-${tag()}`;
 // Listed in the ranking's stored order, which the faces must not follow.

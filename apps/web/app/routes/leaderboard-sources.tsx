@@ -1,6 +1,6 @@
 import { Link, useLoaderData } from "react-router";
-import type { LbSourcesResponse } from "@aihot/contracts/leaderboard";
-import { SITE } from "@aihot/industry/site";
+import type { LbSourcesResponse } from "@888news/contracts/leaderboard";
+import { SITE } from "@888news/industry/site";
 import { edgeTtl, loadOr404 } from "../lib/api.server";
 import { breadcrumbLd, pageMeta } from "../lib/seo";
 import { BrandMark } from "../features/leaderboard/BrandMark";

@@ -1,7 +1,7 @@
 // One leaderboard computation round: build inputs from the latest snapshots, compute every board
 // with the current method, and publish only when the evidence changed and every published board solved
 // to optimality. A failed round keeps the previous published run on the site.
-import { LEADERBOARD_PUBLIC_BOARDS } from "@aihot/contracts/taxonomy";
+import { LEADERBOARD_PUBLIC_BOARDS } from "@888news/contracts/taxonomy";
 import { newArticleId, sha256, stableJson } from "../../lib/ids.ts";
 import { sql } from "../../db.ts";
 import { buildRunInputs, type RunInputs } from "./inputs.ts";

@@ -1,11 +1,11 @@
 import { gate, tag } from './setup.ts';
 import assert from 'node:assert/strict';
 import { after, test } from 'node:test';
-import { sql, closeDb } from '@aihot/backend/db';
-import { FETCHERS } from '@aihot/backend/leaderboard/fetch/index';
-import { fetchSources } from '@aihot/backend/leaderboard/fetch/refresh';
-import { storeSnapshot } from '@aihot/backend/leaderboard/fetch/store';
-import type { FetchResult, Fetcher } from '@aihot/backend/leaderboard/fetch/types';
+import { sql, closeDb } from '@888news/backend/db';
+import { FETCHERS } from '@888news/backend/leaderboard/fetch/index';
+import { fetchSources } from '@888news/backend/leaderboard/fetch/refresh';
+import { storeSnapshot } from '@888news/backend/leaderboard/fetch/store';
+import type { FetchResult, Fetcher } from '@888news/backend/leaderboard/fetch/types';
 
 after(closeDb);
 

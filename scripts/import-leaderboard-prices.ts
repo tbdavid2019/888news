@@ -1,9 +1,9 @@
 // Rewrites the official API prices (lb_prices kind='official') from local seed files and syncs
 // remaining models against models.dev + OpenRouter public catalogs.
 //   node --env-file=.env scripts/import-leaderboard-prices.ts [prices.json] [--offline]
-import { closeDb } from "@aihot/backend/db";
-import { syncOpenRouterRankings } from "@aihot/backend/leaderboard/openrouter-rankings";
-import { importOfficialPrices, syncLeaderboardCatalog } from "@aihot/backend/leaderboard/prices";
+import { closeDb } from "@888news/backend/db";
+import { syncOpenRouterRankings } from "@888news/backend/leaderboard/openrouter-rankings";
+import { importOfficialPrices, syncLeaderboardCatalog } from "@888news/backend/leaderboard/prices";
 
 const args = process.argv.slice(2);
 const offline = args.includes("--offline");

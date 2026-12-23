@@ -1,7 +1,7 @@
 // Direct CLI to trigger full podcast sync (BigGo + Official RSS + YouTube Atom RSS fallback).
 // Usage: node --env-file=.env scripts/sync-podcast-feeds.ts [--skip-biggo] [--limit=N]
-import { closeDb } from "@aihot/backend/db";
-import { syncPodcastFeeds } from "@aihot/backend/sources/podcast-sync";
+import { closeDb } from "@888news/backend/db";
+import { syncPodcastFeeds } from "@888news/backend/sources/podcast-sync";
 
 const args = process.argv.slice(2);
 const skipBigGo = args.includes("--skip-biggo");

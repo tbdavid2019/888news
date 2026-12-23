@@ -1,8 +1,8 @@
 import { tag } from "./setup.ts";
 import assert from "node:assert/strict";
 import { after, test } from "node:test";
-import { sql, closeDb } from "@aihot/backend/db";
-import { importOfficialPrices, syncLeaderboardCatalog } from "@aihot/backend/leaderboard/prices";
+import { sql, closeDb } from "@888news/backend/db";
+import { importOfficialPrices, syncLeaderboardCatalog } from "@888news/backend/leaderboard/prices";
 
 after(closeDb);
 

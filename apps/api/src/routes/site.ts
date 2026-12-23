@@ -1,33 +1,33 @@
 // First-party site API (/api/site/*). Not public, not versioned, never called /api/v2.
 // Reads through the same public read layer as v1; no cookies are read or set.
-import { FEATURES } from "@aihot/industry/features";
+import { FEATURES } from "@888news/industry/features";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
-import { parseMonitorPlatform, type MonitorPlatformId } from "@aihot/contracts/monitor";
-import { isCategoryKey, isChannelKey, type CategoryKey, type ChannelKey } from "@aihot/contracts/taxonomy";
-import { InvalidCursorError } from "@aihot/backend/lib/cursor";
-import { exportMarkdown, loadItemDetail, siteItemDetail } from "@aihot/backend/publication/detail";
-import { loadPool, SearchBusyError } from "@aihot/backend/publication/pool";
-import { loadTimeline } from "@aihot/backend/publication/timeline";
-import { loadStoryFollowups } from "@aihot/backend/publication/followups";
-import { loadDevelopments, loadGroupReports } from "@aihot/backend/publication/groups";
-import { loadTopicTags } from "@aihot/backend/publication/topics";
-import { loadHotStrip } from "@aihot/backend/events/hot-read";
-import { loadChangelog, siteMeta } from "@aihot/backend/site/meta";
-import { loadContact, loadMakerAvatar } from "@aihot/backend/site/contact";
-import { loadSiteStats } from "@aihot/backend/site/stats";
-import { itemAvailability } from "@aihot/backend/publication/availability";
-import { listTopicSummaries, loadTopicPage } from "@aihot/backend/publication/topics";
+import { parseMonitorPlatform, type MonitorPlatformId } from "@888news/contracts/monitor";
+import { isCategoryKey, isChannelKey, type CategoryKey, type ChannelKey } from "@888news/contracts/taxonomy";
+import { InvalidCursorError } from "@888news/backend/lib/cursor";
+import { exportMarkdown, loadItemDetail, siteItemDetail } from "@888news/backend/publication/detail";
+import { loadPool, SearchBusyError } from "@888news/backend/publication/pool";
+import { loadTimeline } from "@888news/backend/publication/timeline";
+import { loadStoryFollowups } from "@888news/backend/publication/followups";
+import { loadDevelopments, loadGroupReports } from "@888news/backend/publication/groups";
+import { loadTopicTags } from "@888news/backend/publication/topics";
+import { loadHotStrip } from "@888news/backend/events/hot-read";
+import { loadChangelog, siteMeta } from "@888news/backend/site/meta";
+import { loadContact, loadMakerAvatar } from "@888news/backend/site/contact";
+import { loadSiteStats } from "@888news/backend/site/stats";
+import { itemAvailability } from "@888news/backend/publication/availability";
+import { listTopicSummaries, loadTopicPage } from "@888news/backend/publication/topics";
 import { registerFeedback } from "./feedback.ts";
-import { searchAskItems } from "@aihot/backend/publication/ask";
-import { searchAskWeb } from "@aihot/backend/providers/ask-search";
+import { searchAskItems } from "@888news/backend/publication/ask";
+import { searchAskWeb } from "@888news/backend/providers/ask-search";
 
-import { loadHot, loadStoryDetail, resolveStory } from "@aihot/backend/publication/stories";
-import { listReports, loadReport, reportNavigation, loadReportNavigation, loadReportMonth, type ReportKind } from "@aihot/backend/publication/reports";
-import { loadSiteCodexResetPage, loadSiteCodexResetDay } from "@aihot/backend/publication/monitor";
-import { codexResetVersion } from "@aihot/backend/monitor/read";
-import { cached } from "@aihot/backend/lib/cache";
-import { config } from "@aihot/backend/config";
-import { generateDwellToken } from "@aihot/backend/security/turnstile";
+import { loadHot, loadStoryDetail, resolveStory } from "@888news/backend/publication/stories";
+import { listReports, loadReport, reportNavigation, loadReportNavigation, loadReportMonth, type ReportKind } from "@888news/backend/publication/reports";
+import { loadSiteCodexResetPage, loadSiteCodexResetDay } from "@888news/backend/publication/monitor";
+import { codexResetVersion } from "@888news/backend/monitor/read";
+import { cached } from "@888news/backend/lib/cache";
+import { config } from "@888news/backend/config";
+import { generateDwellToken } from "@888news/backend/security/turnstile";
 import { looseQuery, sendJsonWithEtag, sendProblem } from "../http/respond.ts";
 
 type Handler = (req: FastifyRequest, reply: FastifyReply) => Promise<unknown>;

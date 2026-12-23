@@ -1,6 +1,6 @@
 // CLI script to bridge all existing podcast channels and episodes into sources, articles, and publications.
-import { closeDb } from "@aihot/backend/db";
-import { bridgePodcastsToPublications } from "@aihot/backend/publication/podcast-bridge";
+import { closeDb } from "@888news/backend/db";
+import { bridgePodcastsToPublications } from "@888news/backend/publication/podcast-bridge";
 
 async function main() {
   console.log("Bridging podcasts into sources, articles, and publications...");

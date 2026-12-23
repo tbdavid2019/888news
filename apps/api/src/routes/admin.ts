@@ -2,19 +2,19 @@
 // Every route goes through adminHandler (session + CSRF); manual changes are audited in the modules.
 import { readFile } from "node:fs/promises";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
-import { actorOf, audit } from "@aihot/backend/admin/auth";
+import { actorOf, audit } from "@888news/backend/admin/auth";
 
-import { importSelectBenchRun, listSelectBenchRuns, selectBenchRun } from "@aihot/backend/admin/selectbench";
-import { modelsOverview, switchModel } from "@aihot/backend/admin/models";
+import { importSelectBenchRun, listSelectBenchRuns, selectBenchRun } from "@888news/backend/admin/selectbench";
+import { modelsOverview, switchModel } from "@888news/backend/admin/models";
 
-import { contentChain, detachFromFact, mergeStories, overrideFields, rerun, searchContent, setSeoIndexed, setVisibility } from "@aihot/backend/admin/content";
-import { banSource, eraseFeedback, feedbackScreenshot, listFeedback, unbanSource, updateFeedback } from "@aihot/backend/admin/feedback";
-import { listMonitorEvents, listMonitorPosts, relinkPost, resolveMonitorPost, reviewReceipt, setWithdrawn, updateMonitorEvent } from "@aihot/backend/admin/monitor";
-import { releaseReceipt, requeueFailedArticles, resolveDelivery, runsOverview } from "@aihot/backend/admin/runs";
-import { getLlmSettings, getWebhookSettings, listBudgets, listTargets, replaceContactQr, requeueAllWaitingArticles, saveLlmSettings, saveWebhookSettings, setTargetEnabled, testModelConnection, testWebhookChannel, updateBudget } from "@aihot/backend/admin/settings";
-import { createSource, fetchNow, listSources, previewSource, sourceDetail, updateSource } from "@aihot/backend/admin/sources";
-import { sql } from "@aihot/backend/db";
-import { loadContact } from "@aihot/backend/site/contact";
+import { contentChain, detachFromFact, mergeStories, overrideFields, rerun, searchContent, setSeoIndexed, setVisibility } from "@888news/backend/admin/content";
+import { banSource, eraseFeedback, feedbackScreenshot, listFeedback, unbanSource, updateFeedback } from "@888news/backend/admin/feedback";
+import { listMonitorEvents, listMonitorPosts, relinkPost, resolveMonitorPost, reviewReceipt, setWithdrawn, updateMonitorEvent } from "@888news/backend/admin/monitor";
+import { releaseReceipt, requeueFailedArticles, resolveDelivery, runsOverview } from "@888news/backend/admin/runs";
+import { getLlmSettings, getWebhookSettings, listBudgets, listTargets, replaceContactQr, requeueAllWaitingArticles, saveLlmSettings, saveWebhookSettings, setTargetEnabled, testModelConnection, testWebhookChannel, updateBudget } from "@888news/backend/admin/settings";
+import { createSource, fetchNow, listSources, previewSource, sourceDetail, updateSource } from "@888news/backend/admin/sources";
+import { sql } from "@888news/backend/db";
+import { loadContact } from "@888news/backend/site/contact";
 import { sendProblem } from "../http/respond.ts";
 import { adminHandler } from "./admin-auth.ts";
 

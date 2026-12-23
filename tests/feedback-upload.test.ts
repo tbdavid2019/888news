@@ -4,12 +4,12 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { after, test } from "node:test";
-import { config } from "@aihot/backend/config";
-import { closeDb, sql } from "@aihot/backend/db";
+import { config } from "@888news/backend/config";
+import { closeDb, sql } from "@888news/backend/db";
 import { buildApp } from "../apps/api/src/app.ts";
 
 process.env.FEISHU_INTERNAL_ENABLED = "false";
-config.dataDir = await mkdtemp(path.join(tmpdir(), "aihot-upload-"));
+config.dataDir = await mkdtemp(path.join(tmpdir(), "888news-upload-"));
 const app = await buildApp();
 after(async () => { await app.close(); await closeDb(); await rm(config.dataDir, { recursive: true }); });
 
