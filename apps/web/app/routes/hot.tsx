@@ -5,6 +5,7 @@ import { loadOr404 } from "../lib/api.server";
 import { useI18n } from "../lib/i18n";
 import { pageMeta } from "../lib/seo";
 import { monthDayTime, shortSourceName } from "../lib/format";
+import { AnimatedNumber } from "../components/ui/AnimatedNumber";
 import { Badge } from "../components/ui/Badge";
 import { EmptyState } from "../components/ui/Page";
 import { IconChevronDown, IconInfo } from "../components/icons";
@@ -145,7 +146,9 @@ function Lead({ e }: { e: HotEntryView }) {
         <div className="flex w-full shrink-0 items-end justify-between gap-5 sm:ml-auto sm:w-auto sm:justify-end">
           {!panel && <Sparkline values={e.spark} area className="h-10 w-[140px] text-accent" />}
           <div className="text-right">
-            <div className="mono text-[34px] font-semibold leading-none tracking-[-0.03em] text-ink">{Math.round(e.heat)}</div>
+            <div className="mono text-[34px] font-semibold leading-none tracking-[-0.03em] text-ink">
+              <AnimatedNumber value={Math.round(e.heat)} entrance />
+            </div>
             <div className="mt-1 text-[11.5px] text-ink-4">熱度指數</div>
           </div>
         </div>
@@ -177,7 +180,9 @@ function Runner({ e }: { e: HotEntryView }) {
         </div>
         <div className="flex items-end gap-3">
           <Sparkline values={e.spark} className="h-7 w-[92px] text-accent" />
-          <span className="mono text-[24px] font-semibold leading-none tracking-[-0.02em] text-ink">{Math.round(e.heat)}</span>
+          <span className="mono text-[24px] font-semibold leading-none tracking-[-0.02em] text-ink">
+            <AnimatedNumber value={Math.round(e.heat)} entrance />
+          </span>
         </div>
       </div>
     </article>
@@ -207,7 +212,9 @@ function Row({ e }: { e: HotEntryView }) {
             <span className="num">{e.sourceCount}</span> 個來源
           </span>
           <span className="ml-auto flex items-center gap-2">
-            <span className="mono text-[17px] font-semibold leading-none text-ink">{Math.round(e.heat)}</span>
+            <span className="mono text-[17px] font-semibold leading-none text-ink">
+              <AnimatedNumber value={Math.round(e.heat)} entrance />
+            </span>
             <Delta trend={e.trend} pct={e.trendPct} />
           </span>
         </div>
@@ -217,7 +224,9 @@ function Row({ e }: { e: HotEntryView }) {
       </div>
       <Sparkline values={e.spark} className="hidden h-7 w-[104px] text-accent lg:block" />
       <div className="hidden flex-col items-end gap-1 lg:flex">
-        <span className="mono text-[20px] font-semibold leading-none tracking-[-0.02em] text-ink">{Math.round(e.heat)}</span>
+        <span className="mono text-[20px] font-semibold leading-none tracking-[-0.02em] text-ink">
+          <AnimatedNumber value={Math.round(e.heat)} entrance />
+        </span>
         <Delta trend={e.trend} pct={e.trendPct} />
       </div>
     </li>

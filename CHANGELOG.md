@@ -2,6 +2,16 @@
 
 本專案遵循語意化版本（Semantic Versioning）與時序更新原則，記錄所有架構升級、功能迭代、UI/UX 優化與 Bug 修復。
 
+## [2026-12-23] — 升級 `NumberFlow` 機械連續滾動、進場動畫與手機版模型榜價格列
+
+- **共用動畫元件 (`apps/web/app/components/ui/AnimatedNumber.tsx`, `apps/web/app/features/leaderboard/PriceFlow.tsx`)**：
+  - 封裝 `AnimatedNumber`，全面啟用 `continuous` plugin 並調校 700–750ms 緩動節奏，呈現更有感的機械計數器連續滾動過渡。
+  - 支援 SEO / Hydration 安全的進場滾動（SSR 與首次水合維持真實數值，客戶端掛載後平滑由 0 滾至目標值，並自動尊重 `prefers-reduced-motion`）。
+- **多頁接入進場滾動 (`hot.tsx`, `about.tsx`, `leaderboard-model.tsx`, `codex-reset.tsx`)**：
+  - `/hot` 熱點榜熱度指數、`/about` 四階段統計數字、模型詳情頁綜合評分與四項能力評分、以及 `/resets` 近 90 天統計條均加上首次進場滾動效果。
+- **補齊手機版模型榜價格顯示 (`apps/web/app/features/leaderboard/BoardTable.tsx`, `apps/web/app/routes/leaderboard.tsx`)**：
+  - 手機與平板版模型列新增精簡 `API 入 ... / 出 ...` 價格列，點擊 `NT$ 台幣 ↔ $ 美元` 時立即可見所有模型的價格數字滾動變化，無橫向溢出。
+
 ## [2026-12-23] — 模型榜與重設監控接入 `NumberFlow` 數字滾動過渡
 
 - **模型榜與模型詳情頁 (`apps/web/app/features/leaderboard/PriceFlow.tsx`, `format.ts`, `BoardTable.tsx`, `leaderboard.tsx`, `leaderboard-model.tsx`)**：

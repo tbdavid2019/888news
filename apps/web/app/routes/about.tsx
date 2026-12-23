@@ -5,6 +5,7 @@ import { apiGet } from "../lib/api.server";
 import { shortSourceName } from "../lib/format";
 import { ABOUT, SITE, withSubject } from "@888news/industry/site";
 import { organizationLd, pageMeta } from "../lib/seo";
+import { AnimatedNumber } from "../components/ui/AnimatedNumber";
 import { Kicker } from "../components/ui/Kicker";
 import { buttonClass } from "../components/ui/Controls";
 import { IconArrowRight } from "../components/icons";
@@ -37,15 +38,19 @@ export function meta({ matches }: { matches?: unknown }) {
 const NO_SOURCES: RiverSource[] = [];
 
 /** 3.6 萬 from ten thousand up, digits with separators below. */
-function figure(n: number): { value: string; unit: string } {
-  return n >= 10_000 ? { value: (n / 10_000).toFixed(1).replace(/\.0$/, ""), unit: "萬" } : { value: n.toLocaleString("en-US"), unit: "" };
+function figure(n: number): { value: number; unit: string; format: { maximumFractionDigits: number } } {
+  return n >= 10_000
+    ? { value: Number((n / 10_000).toFixed(1)), unit: "萬", format: { maximumFractionDigits: 1 } }
+    : { value: n, unit: "", format: { maximumFractionDigits: 0 } };
 }
 
 function Figure({ n, unit }: { n: number; unit: string }) {
   const f = figure(n);
   return (
     <div className="flex items-baseline gap-1.5">
-      <span className="num text-[30px] font-black leading-none tracking-[-0.03em] text-ink xl:text-[36px]">{f.value}</span>
+      <span className="num text-[30px] font-black leading-none tracking-[-0.03em] text-ink xl:text-[36px]">
+        <AnimatedNumber value={f.value} format={f.format} entrance />
+      </span>
       <span className="text-[13px] text-ink-3">
         {f.unit}
         {unit}

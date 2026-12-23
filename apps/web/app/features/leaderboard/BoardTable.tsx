@@ -233,6 +233,19 @@ export function BoardTable({ entries, board, sort, dir, onSort, onSortSheet, cur
                       </span>
                     )}
                   </small>
+                  {/* Phones & Tablets (< 1024px): compact API input/output prices so currency toggle is immediately visible */}
+                  {e.price && !noOfficialApi(e.price) && (getPriceValue(e.price, "input", currency) !== null || getPriceValue(e.price, "output", currency) !== null) && (
+                    <small className="mono mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[11px] leading-[17px] text-ink-3 lg:hidden">
+                      <span className="text-ink-4">API</span>
+                      <span>
+                        入 <PriceFlow value={getPriceValue(e.price, "input", currency)} currency={currency} />
+                      </span>
+                      <span className="text-line-strong">/</span>
+                      <span>
+                        出 <PriceFlow value={getPriceValue(e.price, "output", currency)} currency={currency} />
+                      </span>
+                    </small>
+                  )}
                 </span>
               </span>
             </td>

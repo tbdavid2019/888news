@@ -1,4 +1,4 @@
-import NumberFlow from "@number-flow/react";
+import { AnimatedNumber } from "../components/ui/AnimatedNumber";
 import { SITE } from "@888news/industry/site";
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useLoaderData, useRevalidator } from "react-router";
@@ -196,11 +196,11 @@ function Hero({ d, now, meta }: { d: LoaderData; now: number; meta: MonitorPlatf
 function StatsStrip({ d }: { d: LoaderData }) {
   const showCredits = d.platform === "codex" || d.stats.credits90 > 0;
   const items: Array<{ label: string; value: ReactNode }> = [
-    { label: "近 90 天額度重設", value: <NumberFlow locales="en-US" value={d.stats.resets90} suffix=" 次" /> },
-    ...(showCredits ? [{ label: "近 90 天發重設卡", value: <NumberFlow locales="en-US" value={d.stats.credits90} suffix=" 次" /> }] : []),
+    { label: "近 90 天額度重設", value: <AnimatedNumber locales="en-US" value={d.stats.resets90} suffix=" 次" entrance /> },
+    ...(showCredits ? [{ label: "近 90 天發重設卡", value: <AnimatedNumber locales="en-US" value={d.stats.credits90} suffix=" 次" entrance /> }] : []),
     {
       label: "通常間隔",
-      value: d.stats.medianIntervalDays !== null ? <NumberFlow locales="en-US" value={d.stats.medianIntervalDays} suffix=" 天" /> : "—",
+      value: d.stats.medianIntervalDays !== null ? <AnimatedNumber locales="en-US" value={d.stats.medianIntervalDays} suffix=" 天" entrance /> : "—",
     },
     { label: "上次額度重設", value: d.stats.lastResetDate ? monthDay(d.stats.lastResetDate) : "—" },
   ];

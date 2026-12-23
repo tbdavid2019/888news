@@ -1,6 +1,7 @@
 import { NumberFlowGroup } from "@number-flow/react";
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useLoaderData, useSearchParams } from "react-router";
+import { AnimatedNumber } from "../components/ui/AnimatedNumber";
 import { Collapse } from "../components/ui/Presence";
 import type { Route } from "./+types/leaderboard-model";
 import type { LbComparison, LbEvidenceItem, LbModelDetail } from "@888news/contracts/leaderboard";
@@ -92,7 +93,14 @@ function Capability({ d, from }: { d: LbModelDetail; from: string }) {
           >
             <span className="text-[14px] font-semibold text-ink transition-colors group-hover:text-accent">{c.name}</span>
             <span className="mt-3 text-[11px] text-ink-4">{SITE.name} 評分</span>
-            <span className="mono mt-1 text-[28px] font-medium leading-tight tracking-[-0.03em] text-ink">{score(c.score)}<span className="ml-1 text-[12px] text-ink-4">分</span></span>
+            <span className="mono mt-1 text-[28px] font-medium leading-tight tracking-[-0.03em] text-ink">
+              {c.score != null && Number.isFinite(c.score) ? (
+                <AnimatedNumber value={c.score} format={{ minimumFractionDigits: 1, maximumFractionDigits: 1 }} entrance />
+              ) : (
+                score(c.score)
+              )}
+              <span className="ml-1 text-[12px] text-ink-4">分</span>
+            </span>
             {c.rank !== null && <span className="mt-1 text-[12px] text-ink-3">參考第 {c.rank} 位</span>}
             {!c.onBoard && <span className="mt-1 text-[11px] text-ink-4">{c.rank === null ? "暫無足夠的可比成績" : "前 30 位之外"}</span>}
             <span className="mt-auto pt-4 text-[12px] text-ink-3">{c.sourceCount} 項評測 · 覆蓋 {Math.round(c.coverage * 100)}%</span>
@@ -303,7 +311,14 @@ export default function LeaderboardModelPage() {
         </div>
         <div className="sm:text-right">
           <span className="block text-[12px] text-ink-4">{SITE.name} 評分 · 綜合</span>
-          <strong className="mono block text-[38px] font-medium leading-[1.4] tracking-[-0.035em] text-accent lg:text-[44px]">{score(overall.score)}<span className="ml-1 text-[14px] font-normal text-ink-4">分</span></strong>
+          <strong className="mono block text-[38px] font-medium leading-[1.4] tracking-[-0.035em] text-accent lg:text-[44px]">
+            {overall.score != null && Number.isFinite(overall.score) ? (
+              <AnimatedNumber value={overall.score} format={{ minimumFractionDigits: 1, maximumFractionDigits: 1 }} entrance />
+            ) : (
+              score(overall.score)
+            )}
+            <span className="ml-1 text-[14px] font-normal text-ink-4">分</span>
+          </strong>
           {overall.rank !== null && <span className="block text-[13px] text-ink-2">綜合參考名次 · 第 {overall.rank} 位</span>}
           <span className="block text-[12px] text-ink-3">
             {overall.rank === null ? "暫無足夠的可比依據" : overall.score === null ? "該歷史輪次未提供此評分" : "0–100 分，非正確率"} · 依據覆蓋 {Math.round(overall.coverage * 100)}%

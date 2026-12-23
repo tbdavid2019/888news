@@ -1,4 +1,4 @@
-import NumberFlow from "@number-flow/react";
+import { AnimatedNumber } from "../../components/ui/AnimatedNumber";
 import { priceFlowSpec, type LbCurrency } from "./format";
 
 export function PriceFlow({
@@ -18,7 +18,7 @@ export function PriceFlow({
   }
   const spec = priceFlowSpec(value, currency);
   return (
-    <NumberFlow
+    <AnimatedNumber
       locales="en-US"
       value={spec.value}
       prefix={spec.prefix}
