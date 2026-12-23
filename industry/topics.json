@@ -152,7 +152,7 @@
         "xAI",
         "entity:xai"
       ],
-      "definition": "馬斯克 xAI 與 Grok 系列的全部動態：模型迭代、算力擴張與 X 平臺整合的持續追蹤。",
+      "definition": "馬斯克 xAI 與 Grok 系列的全部動態：模型迭代、算力擴張與 X 平台整合的持續追蹤。",
       "related": [
         "openai",
         "meta",
@@ -184,7 +184,7 @@
         "Microsoft",
         "entity:microsoft"
       ],
-      "definition": "微軟的 AI 佈局：Copilot 全家桶、Azure AI 基礎設施與 OpenAI 合作關係的持續追蹤。",
+      "definition": "微軟的 AI 佈局：Copilot 產品線、Azure AI 基礎設施與 OpenAI 合作關係的持續追蹤。",
       "related": [
         "openai",
         "coding",
@@ -199,11 +199,60 @@
       "tags": [
         "entity:nvidia"
       ],
-      "definition": "輝達的 AI 晶片與生態動態：GPU 新品、CUDA 生態、機器人平臺與 AI 算力市場的風向。",
+      "definition": "輝達的 AI 晶片與生態動態：GPU 新品、CUDA 生態、機器人平台與 AI 算力市場的風向。",
       "related": [
+        "tsmc",
+        "hardware",
         "engineering",
-        "industry",
         "embodied"
+      ]
+    },
+    {
+      "slug": "apple",
+      "name": "Apple / Apple Intelligence",
+      "group": "company",
+      "entityId": "apple",
+      "tags": [
+        "Apple",
+        "entity:apple"
+      ],
+      "definition": "蘋果的 AI 與裝置生態動態：Apple Intelligence、自研晶片、裝置端推理與系統級整合追蹤。",
+      "related": [
+        "on-device",
+        "hardware",
+        "openai"
+      ]
+    },
+    {
+      "slug": "amazon",
+      "name": "Amazon / AWS",
+      "group": "company",
+      "entityId": "amazon",
+      "tags": [
+        "Amazon",
+        "entity:amazon"
+      ],
+      "definition": "亞馬遜與 AWS 的雲端及 AI 佈局：Bedrock、自研晶片 Trainium/Inferentia、Nova 模型與企業基礎設施。",
+      "related": [
+        "anthropic",
+        "engineering",
+        "systems"
+      ]
+    },
+    {
+      "slug": "tsmc",
+      "name": "台積電 TSMC",
+      "group": "company",
+      "entityId": "tsmc",
+      "tags": [
+        "TSMC",
+        "entity:tsmc"
+      ],
+      "definition": "台積電與先進製程動態：2 奈米/CoWoS 先進封裝產能、全球晶圓廠佈局與 AI 晶片供應鏈風向。",
+      "related": [
+        "nvidia",
+        "hardware",
+        "apple"
       ]
     },
     {
@@ -230,7 +279,7 @@
       "tags": [
         "entity:cursor"
       ],
-      "definition": "Cursor 編輯器的產品迭代與生態動態——AI 編碼工具競爭中最受關注的玩家之一。",
+      "definition": "Cursor 編輯器的產品迭代與生態動態——AI 寫程式工具競爭中最受關注的玩家之一。",
       "related": [
         "coding",
         "agent",
@@ -245,7 +294,7 @@
       "tags": [
         "entity:openrouter"
       ],
-      "definition": "OpenRouter 模型路由平臺動態：新模型上架、用量排行與開發者選型的真實市場訊號。",
+      "definition": "OpenRouter 模型路由平台動態：新模型上架、用量排行與開發者選型的真實市場訊號。",
       "related": [
         "engineering",
         "model-releases",
@@ -273,7 +322,7 @@
       "tags": [
         "程式開發"
       ],
-      "definition": "AI 寫程式碼的一切：編碼助手、Vibe Coding、程式碼模型評測與開發工作流變革。",
+      "definition": "AI 寫程式的一切：寫程式助手、Vibe Coding、程式碼模型評測與開發工作流程變革。",
       "related": [
         "agent",
         "cursor",
@@ -301,7 +350,7 @@
       "tags": [
         "多模態"
       ],
-      "definition": "文本之外的能力：視覺理解、圖文混合、音影片輸入輸出的模型與產品進展。",
+      "definition": "文字之外的能力：視覺理解、圖文混合、語音與影片輸入輸出的模型與產品進展。",
       "related": [
         "image-gen",
         "video",
@@ -315,7 +364,7 @@
       "tags": [
         "圖像生成"
       ],
-      "definition": "AI 畫圖的最前線：文生圖模型迭代、影像編輯能力與創作工具生態的全部動態。",
+      "definition": "AI 繪圖的最前線：文字生成圖片模型迭代、影像編輯能力與創作工具生態的全部動態。",
       "related": [
         "video",
         "multimodal",
@@ -329,7 +378,7 @@
       "tags": [
         "視訊/影片"
       ],
-      "definition": "AI 影片生成與理解：文生影片模型、影片編輯工具與影視創作變革的追蹤。",
+      "definition": "AI 影片生成與理解：文字生成影片模型、影片編輯工具與影視創作變革的追蹤。",
       "related": [
         "image-gen",
         "multimodal",
@@ -371,8 +420,9 @@
       "tags": [
         "邊緣端/裝置端"
       ],
-      "definition": "跑在手機、電腦與邊緣裝置上的 AI：小模型、本地推理與端側晶片的進展。",
+      "definition": "跑在手機、電腦與邊緣裝置上的 AI：小型模型、本機推理與裝置端晶片的進展。",
       "related": [
+        "apple",
         "engineering",
         "open-source",
         "model-releases"
@@ -386,7 +436,7 @@
         "開源生態",
         "開源專案"
       ],
-      "definition": "開源模型、框架與倉庫動態：權重開放、社群專案爆火、開源與閉源的力量消長。",
+      "definition": "開源模型、框架與專案庫動態：權重開放、社群專案爆紅、開源與閉源的力量消長。",
       "related": [
         "model-releases",
         "hugging-face",
@@ -400,7 +450,7 @@
       "tags": [
         "部署/工程"
       ],
-      "definition": "把模型跑起來的工程實踐：推理最佳化、視訊記憶體與成本、Serving 架構與基礎設施選型。",
+      "definition": "把模型跑起來的工程實作：推理最佳化、視訊記憶體與成本、Serving 架構與基礎設施選型。",
       "related": [
         "open-source",
         "data-training",
@@ -414,7 +464,7 @@
       "tags": [
         "資料/訓練"
       ],
-      "definition": "訓練側的門道：資料集構建、合成數據、預訓練與後訓練方法、算力與訓練成本。",
+      "definition": "訓練端的門道：資料集建構、合成資料、預訓練與後訓練方法、算力與訓練成本。",
       "related": [
         "papers",
         "engineering",
@@ -428,7 +478,7 @@
       "tags": [
         "安全/對齊"
       ],
-      "definition": "模型能力與道德約束：LLM 價值觀對齊、防越獄機制、模型行為與有害內容過濾的學術研究（純模型層面，不含底層系統資安）。",
+      "definition": "模型能力與安全邊界：LLM 價值觀對齊、防越獄機制、模型行為與有害內容過濾的研究追蹤。",
       "related": [
         "papers",
         "policy",
@@ -442,7 +492,7 @@
       "tags": [
         "資訊安全"
       ],
-      "definition": "全網資訊安全動態：重大 CVE 與零日漏洞（0-day）、RCE、記憶體安全、系統應急修補、逆向工程、密碼學與數位隱私防護。",
+      "definition": "全網資訊安全動態：重大 CVE 與零日漏洞（0-day）、RCE、記憶體安全、系統緊急修補、逆向工程、密碼學與數位隱私防護。",
       "related": [
         "systems",
         "languages",
@@ -485,7 +535,7 @@
       "tags": [
         "開發工具"
       ],
-      "definition": "工程師生產力與終端生態：命令列工具（CLI/TUI）、終端環境、現代編輯器、套件管理、建置系統與 Unix 哲學工具。",
+      "definition": "工程師生產力與終端生態：命令列工具（CLI/TUI）、終端環境、現代編輯器、套件管理、建置系統與 Unix 工具。",
       "related": [
         "coding",
         "languages",
@@ -501,9 +551,10 @@
       ],
       "definition": "運算晶片與實體硬體工程：GPU、TPU、CPU、RISC-V、ARM 架構、半導體製造與先進製程、嵌入式系統與單板電腦。",
       "related": [
+        "nvidia",
+        "tsmc",
         "systems",
-        "on-device",
-        "embodied"
+        "on-device"
       ]
     },
     {
@@ -540,11 +591,39 @@
       "tags": [
         "MCP/工具調用"
       ],
-      "definition": "模型連線外部世界的協議與實踐：MCP 生態、function calling、工具鏈整合的動態。",
+      "definition": "模型連接外部世界的協定與實作：MCP 生態、function calling、工具鏈整合的動態。",
       "related": [
         "agent",
         "coding",
         "open-source"
+      ]
+    },
+    {
+      "slug": "rag",
+      "name": "RAG 檢索增強",
+      "group": "field",
+      "tags": [
+        "RAG"
+      ],
+      "definition": "檢索增強生成與知識庫工程：向量檢索、混合搜尋、長上下文與知識圖譜的架構實作。",
+      "related": [
+        "search",
+        "agent",
+        "data-training"
+      ]
+    },
+    {
+      "slug": "search",
+      "name": "AI 搜尋與深度研究",
+      "group": "field",
+      "tags": [
+        "搜尋"
+      ],
+      "definition": "AI 搜尋引擎與 Deep Research：資訊檢索、即時網頁查證、引用溯源與搜尋產品演進。",
+      "related": [
+        "rag",
+        "agent",
+        "openai"
       ]
     },
     {
@@ -554,7 +633,7 @@
       "tags": [
         "模型發布"
       ],
-      "definition": "新模型的釋出、開源與迭代：大模型廠商的旗艦更新、開源權重放出、效能與價格變化的第一時間記錄。",
+      "definition": "新模型的釋出、開源與迭代：大型模型廠商的旗艦更新、開源權重釋出、效能與價格變化的第一時間紀錄。",
       "related": [
         "product-updates",
         "papers",
@@ -568,7 +647,7 @@
       "tags": [
         "產品更新"
       ],
-      "definition": "AI 產品與應用的功能上新、改版與商業化動態——誰家的產品變強了、變貴了、能用了。",
+      "definition": "AI 產品與應用的功能上線、改版與商業化動態——誰家的產品變強了、變貴了、更實用了。",
       "related": [
         "model-releases",
         "industry",
@@ -582,7 +661,7 @@
       "tags": [
         "論文/研究"
       ],
-      "definition": "值得讀的 AI 論文與研究成果：架構創新、訓練方法、能力測量與理論進展的精選解讀。",
+      "definition": "值得讀的 AI 論文與研究成果：架構創新、訓練方法、能力評量與理論進展的精選解讀。",
       "related": [
         "reasoning",
         "safety",
@@ -596,7 +675,7 @@
       "tags": [
         "評測/基準"
       ],
-      "definition": "模型到底誰強：Benchmark 成績、評測方法論爭議與排行榜變化的持續記錄。",
+      "definition": "模型到底誰強：Benchmark 成績、評測方法論爭議與排行榜變化的持續紀錄。",
       "related": [
         "model-releases",
         "papers",
@@ -610,7 +689,7 @@
       "tags": [
         "教學/實務"
       ],
-      "definition": "拿來就能用的實操內容：提示詞技巧、工作流搭建、工具用法與踩坑經驗。",
+      "definition": "拿來就能用的實戰內容：提示詞技巧、工作流程搭建、工具用法與實務經驗。",
       "related": [
         "coding",
         "agent",
@@ -624,7 +703,7 @@
       "tags": [
         "專家觀點"
       ],
-      "definition": "行業關鍵人物在想什麼：創始人訪談、研究者論戰、投資人判斷的觀點集合。",
+      "definition": "產業關鍵人物在想什麼：創辦人訪談、研究者論戰、投資人判斷的觀點集合。",
       "related": [
         "trends",
         "industry"
@@ -637,7 +716,7 @@
       "tags": [
         "現象/趨勢"
       ],
-      "definition": "正在發生的行業級變化：使用習慣遷移、能力湧現、社會影響與市場格局的觀察。",
+      "definition": "正在發生的產業級變化：使用習慣遷移、能力湧現、社會影響與市場格局的觀察。",
       "related": [
         "opinions",
         "industry",
@@ -651,7 +730,7 @@
       "tags": [
         "產業動態"
       ],
-      "definition": "AI 行業的商業脈搏：融資併購、人事變動、合作與競爭、政策與市場訊號。",
+      "definition": "AI 產業的商業脈搏：融資併購、人事異動、合作與競爭、政策與市場訊號。",
       "related": [
         "trends",
         "opinions",

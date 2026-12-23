@@ -2,6 +2,18 @@
 
 本專案遵循語意化版本（Semantic Versioning）與時序更新原則，記錄所有架構升級、功能迭代、UI/UX 優化與 Bug 修復。
 
+## [2026-12-23] — 擴充主題分類並升級 `/topics` 熱度排序、快篩與多語系體驗
+
+- **新增 5 個高價值主題頁並潤飾台灣正體用語 (`industry/topics.json`)**：
+  - 公司與模型新增 `apple`（Apple / Apple Intelligence）、`amazon`（Amazon / AWS）、`tsmc`（台積電 TSMC）；技術領域新增 `rag`（RAG 檢索增強）與 `search`（AI 搜尋與深度研究），總主題擴充至 51 個並確保所有 `related` 連結有效。
+  - 潤飾主題介紹中的「寫程式」「裝置端」「合成資料」「平台」「實戰」等台灣正體科技用語。
+- **升級 `/topics` 與 `/topics/:slug` 介面 (`apps/web/app/routes/topics.tsx`, `apps/web/app/routes/topic.tsx`, `apps/web/app/lib/i18n/*`)**：
+  - 新增頂部分組快速跳轉膠囊、即時關鍵字篩選框，以及「近期最熱（30 天）／精選最多／預設排序」切換器（預設依近 30 天活躍度排序）。
+  - 主題卡片與詳情頁新增「近 30 天 +N」活躍度標記，並於主目錄頁自動隱藏不足 5 篇的冷門主題（搜尋或直連網址仍可存取）。
+  - 補齊 `/topics` 與 `/topics/:slug` 的完整三語系字典支援並將「教程」修正為「教學」。
+
+---
+
 ## [2026-12-23] — 徹底移除已停用之 `aiurl.tw` 網域並切換至 `llm.glsoft.ai/v1` / `2md.glsoft.ai`
 
 - **問答預設端點更新 (`packages/backend/src/config.ts`, `apps/web/app/components/ask/AskCompanion.tsx`, `.env.example`)**：將 `DEFAULT_ASK_BASE_URL` 預設值與前端自訂端點提示由 `https://llm.aiurl.tw/v1` 全面切換為 `https://llm.glsoft.ai/v1`。
