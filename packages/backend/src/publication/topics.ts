@@ -41,6 +41,10 @@ export async function seedTopics(): Promise<number> {
       ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name, grp = EXCLUDED.grp, entity_id = EXCLUDED.entity_id,
         tags = EXCLUDED.tags, definition = EXCLUDED.definition, related = EXCLUDED.related, position = EXCLUDED.position`;
   }
+  const slugs = data.topics.map((t) => t.slug);
+  if (slugs.length > 0) {
+    await sql`DELETE FROM topics WHERE NOT (slug = ANY(${slugs}::text[]))`;
+  }
   topicsCache.clear();
   countsCache.clear();
   return data.topics.length;
