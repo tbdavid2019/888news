@@ -1,7 +1,7 @@
 // The model directory (database/seeds/lb-models-YYYY-MM-DD.json, the newest one): display names,
 // providers and release dates, the name each evaluation source uses for a model, and the scale each
 // evaluation protocol was frozen with (lb_calibrations). A new site imports it before the first round,
-// so fetched rows resolve to the same models, names and brand marks as on AIHOT instead of one new model
+// so fetched rows resolve to the same models, names and brand marks consistently instead of one new model
 // per unfamiliar name, and scores are measured on the same scales instead of ones frozen from whatever
 // this site happens to see first. Rows already present are kept; a frozen scale never changes.
 import { readdirSync, readFileSync } from "node:fs";

@@ -128,7 +128,7 @@ export async function collectSource(sourceId: string, opts: { force?: boolean } 
     if (source.config.sortByPublishedAt) candidates.sort((a, b) => (b.publishedAt?.getTime() ?? 0) - (a.publishedAt?.getTime() ?? 0));
 
     // First import of a new source: bounded, and archived by source time (never "today", never pushed).
-    const metaCfg = source.config._888news ?? source.config._aihot;
+    const metaCfg = source.config._888news;
     const backfillLimit = Number(metaCfg?.initialBackfillLimit ?? 30);
     const backfillMonths = Number(metaCfg?.initialBackfillMonths ?? 12);
     if (firstImport) {

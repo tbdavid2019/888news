@@ -49,10 +49,10 @@ export const config = {
   indexNowKey: /^[0-9a-f]{32}$/.test(env.INDEXNOW_KEY ?? "") ? env.INDEXNOW_KEY! : null,
   imgProxyRequireSig: bool("IMG_PROXY_REQUIRE_SIG", true),
   /** Optional directory of per-group dotenv files (models.env, collectors.env, …); normally everything is in .env. */
-  credentialsDir: env.NEWS888_CREDENTIALS_DIR || env.AIHOT_CREDENTIALS_DIR || null,
-  dataDir: env.NEWS888_DATA_DIR || env.AIHOT_DATA_DIR || path.join(REPO_ROOT, ".data"),
+  credentialsDir: env.NEWS888_CREDENTIALS_DIR || null,
+  dataDir: env.NEWS888_DATA_DIR || path.join(REPO_ROOT, ".data"),
   // Name of this deployment in alerts ("production" sends them without a prefix).
-  environmentName: env.NEWS888_ENVIRONMENT || env.AIHOT_ENVIRONMENT || (isProduction ? "production" : "development"),
+  environmentName: env.NEWS888_ENVIRONMENT || (isProduction ? "production" : "development"),
   // Model calls are live unless explicitly disabled (tests, replays).
   modelCallsEnabled: bool("MODEL_CALLS_ENABLED", true),
   devAdmin: env.DEV_AUTH_ROLE === "admin" ? { displayName: env.DEV_AUTH_DISPLAY_NAME || "Dev Admin" } : null,

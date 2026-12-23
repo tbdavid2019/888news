@@ -2,6 +2,15 @@
 
 本專案遵循語意化版本（Semantic Versioning）與時序更新原則，記錄所有架構升級、功能迭代、UI/UX 優化與 Bug 修復。
 
+## [2026-12-23] — 移除後端 `AIHOT_*` / `_aihot` 殘留相容鍵並補上信源設定遷移
+
+- **徹底移除後端舊相容路徑與註解 (`packages/backend/`, `apps/api/`, `.env.example`, `docs/deploy.md`, `tests/analyze.test.ts`)**：
+  - 移除 `AIHOT_CREDENTIALS_DIR`、`AIHOT_DATA_DIR`、`AIHOT_ENVIRONMENT`、`AIHOT_RELEASE`、`AIHOT_CHANGELOG_FILE` 環境變數 fallback 與 `x-aihot-img-proxy-auth` 舊 header 支援。
+  - 移除信源設定與寫入路徑中的 `_aihot` 舊鍵讀取及白名單（`config-keys.ts`、`collect.ts`、`ingest/items.ts`），統一僅認 `_888news`。
+  - 清理程式碼註解、測試描述、`.env.example` 與 `docs/deploy.md` 內的舊專案名稱與備份指令範例（保留 `NOTICE`、`README.md` 上游開源致謝及瀏覽器端 `localStorage` `aihot-*` 一次性自動遷移以保障既有讀者書籤）。
+- **新增資料庫遷移 (`database/migrations/0050_rename_source_config_888news.sql`)**：
+  - 將既有 `sources.config` 內的 `_aihot` 中繼鍵冪等遷移為 `_888news`。
+
 ## [2026-12-23] — 全專案徹底去化 `@aihot` 殘留命名，統一品牌為 `@888news`
 
 - **Workspace 與套件命名統一 (`package.json`, `apps/*`, `packages/*`, `industry/`, `Dockerfile`, `.github/workflows/check.yml`)**：
