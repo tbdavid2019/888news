@@ -232,33 +232,35 @@ export default function CodexResetPage() {
   const m = d.monitor;
   return (
     <div className="pb-8">
-      <header className="flex flex-col gap-1 pb-4 pt-5 lg:flex-row lg:items-end lg:justify-between lg:pt-1">
-        <div>
-          <h1 className="text-[24px] font-semibold leading-[1.3] text-ink">重設監控</h1>
-          <p className="mt-1.5 text-[13px] text-ink-3">{meta.subtitle}</p>
+      <header className="flex flex-col gap-3 pb-4 pt-5 lg:flex-row lg:items-center lg:justify-between lg:pt-0">
+        <div className="min-w-0">
+          <h1 className="text-[22px] font-semibold leading-[1.3] text-ink lg:hidden">重設監控</h1>
+          <h1 className="sr-only">重設監控</h1>
+          <p className="mt-1 text-[13px] text-ink-3 lg:mt-0">
+            {meta.subtitle} <span className="text-ink-4">· 台北時間 GMT+8</span>
+          </p>
         </div>
-        <p className="text-[12px] text-ink-4">全部為台北時間 · GMT+8</p>
-      </header>
 
-      <nav className="mb-4 inline-flex flex-wrap gap-1 rounded-full border border-line-strong bg-bg-sunk p-1" aria-label="監控平台切換">
-        {MONITOR_PLATFORMS.map((p) => {
-          const active = p.id === d.platform;
-          const to = p.id === "codex" ? "/resets" : `/resets?platform=${p.id}`;
-          return (
-            <Link
-              key={p.id}
-              to={to}
-              prefetch="intent"
-              aria-current={active ? "page" : undefined}
-              className={`rounded-full px-3.5 py-1.5 text-[13px] transition-colors ${
-                active ? "bg-surface font-medium text-ink shadow-sm" : "text-ink-3 hover:text-ink"
-              }`}
-            >
-              {p.label}
-            </Link>
-          );
-        })}
-      </nav>
+        <nav className="inline-flex w-fit flex-wrap gap-1 rounded-full border border-line-strong bg-bg-sunk p-1 shrink-0" aria-label="監控平台切換">
+          {MONITOR_PLATFORMS.map((p) => {
+            const active = p.id === d.platform;
+            const to = p.id === "codex" ? "/resets" : `/resets?platform=${p.id}`;
+            return (
+              <Link
+                key={p.id}
+                to={to}
+                prefetch="intent"
+                aria-current={active ? "page" : undefined}
+                className={`rounded-full px-3.5 py-1.5 text-[13px] transition-colors ${
+                  active ? "bg-surface font-medium text-ink shadow-sm" : "text-ink-3 hover:text-ink"
+                }`}
+              >
+                {p.label}
+              </Link>
+            );
+          })}
+        </nav>
+      </header>
 
       <LiveMonitor d={d} meta={meta} />
 

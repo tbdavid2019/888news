@@ -70,7 +70,7 @@ export default function PodcastChannelDetailPage() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+    <div className="pb-10 pt-4 lg:pt-0">
       {/* Channel Header Banner */}
       <div className="flex flex-col gap-6 rounded-2xl border border-line-soft bg-surface p-6 shadow-xs sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-5">

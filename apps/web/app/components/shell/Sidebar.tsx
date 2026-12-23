@@ -49,7 +49,7 @@ export function Sidebar({ changelogVersion }: { changelogVersion: string | null 
 
   return (
     <aside className="sticky top-0 hidden h-dvh w-[192px] shrink-0 flex-col border-r border-line bg-sidebar px-2.5 pb-3 pt-4 lg:flex">
-      <Link to="/" className="mb-2 flex h-10 items-center gap-2.5 rounded-control px-2 text-ink transition-opacity hover:opacity-85" aria-label={SITE.name}>
+      <Link to="/" className="mb-2 flex h-10 items-center gap-2.5 rounded-control px-2 text-ink transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron/70" aria-label={SITE.name}>
         <Wordmark size={26} />
         <span className="truncate text-[16px] font-bold tracking-[-0.02em] text-ink">{SITE.name}</span>
       </Link>

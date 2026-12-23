@@ -1,5 +1,4 @@
 import { Link, Outlet } from "react-router";
-import { SITE } from "@888news/industry/site";
 import { BoardTabs } from "../features/leaderboard/BoardTabs";
 import { IconArrowUpRight, IconInfo } from "../components/icons";
 import { PhoneBar } from "../components/shell/PhoneBar";
@@ -26,12 +25,10 @@ export default function LeaderboardFrame() {
           </Link>
         }
       />
-      <header className="hidden flex-col gap-3 pb-4 pt-1 sm:flex-row sm:items-end sm:justify-between lg:flex">
-        <div>
-          <div className="mono text-[11px] font-semibold tracking-[0.16em] text-accent">{SITE.name.toUpperCase()} LEADERBOARD</div>
-          <h1 className="mt-1.5 text-[24px] font-semibold leading-[1.3] text-ink">模型評測排行榜</h1>
-        </div>
-        <div className="flex gap-2">
+      <h1 className="sr-only">模型評測排行榜</h1>
+      <div className="bleed flex flex-wrap items-center justify-between gap-3 lg:mx-0 lg:px-0">
+        <BoardTabs />
+        <div className="hidden items-center gap-2 lg:flex">
           <Link viewTransition to="/leaderboard/sources" className={chip}>
             評測來源 <IconArrowUpRight size={13} />
           </Link>
@@ -39,9 +36,6 @@ export default function LeaderboardFrame() {
             排序怎麼算 <IconArrowUpRight size={13} />
           </Link>
         </div>
-      </header>
-      <div className="bleed lg:mx-0 lg:px-0">
-        <BoardTabs />
       </div>
       <Outlet />
     </div>

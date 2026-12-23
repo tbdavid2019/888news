@@ -5,6 +5,8 @@ import { pageMeta } from "../../lib/seo";
 import type { PodcastChannelItem } from "@888news/backend/publication/podcast";
 import { PodcastChannelCard } from "../../components/podcast-channel-card";
 import { useFollowedPodcasts } from "../../lib/local-state";
+import { PillTabs } from "../../components/ui/Tabs";
+import { IconSearch } from "../../components/icons";
 
 interface LoaderData {
   total: number;
@@ -54,69 +56,55 @@ export default function PodcastChannelsPage() {
   });
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-      {/* Top Header & Navigation Tabs */}
-      <div className="border-b border-line-soft pb-5">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+    <div className="pb-10 pt-4 lg:pt-0">
+      {/* Compact Header & Controls */}
+      <div className="pb-4">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0">
+            <h1 className="text-[22px] font-bold tracking-tight text-ink lg:hidden">
               全部 Podcast 頻道
             </h1>
-            <p className="mt-1.5 text-[16px] leading-relaxed text-ink-3">
+            <h1 className="sr-only">全部 Podcast 頻道</h1>
+            <p className="mt-1 text-[13px] leading-relaxed text-ink-3 lg:mt-0">
               精選收錄 {total} 個指標性科技與財經節目，一鍵追蹤建立專屬內容串流
             </p>
           </div>
 
-          <div className="flex items-center gap-1.5 rounded-xl bg-bg-sunk p-1 border border-line-soft text-[15px] font-medium">
-            <Link
-              to="/podcast/recommend"
-              className="rounded-lg px-4 py-2 text-ink-3 hover:text-ink transition-colors"
-            >
-              推薦單集
-            </Link>
-            <Link
-              to="/podcast/channels"
-              className="rounded-lg bg-surface px-4 py-2 text-ink shadow-xs transition-colors"
-            >
-              全部頻道目錄
-            </Link>
-          </div>
+          <PillTabs
+            layoutId="podcast-mode"
+            label="Podcast 檢視"
+            active="channels"
+            size="sm"
+            className="shrink-0"
+            items={[
+              { key: "recommend", label: "推薦單集", to: "/podcast/recommend" },
+              { key: "channels", label: "全部頻道目錄", to: "/podcast/channels" },
+            ]}
+          />
         </div>
 
         {/* Filter Controls: Tabs & Search Input */}
-        <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setActiveTab("all")}
-              className={`rounded-lg px-3.5 py-2 text-[15px] font-medium transition-colors ${
-                activeTab === "all"
-                  ? "bg-accent text-accent-contrast shadow-xs"
-                  : "bg-bg-sunk text-ink-3 hover:text-ink border border-line-soft"
-              }`}
-            >
-              全部頻道 ({channels.length})
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab("followed")}
-              className={`rounded-lg px-3.5 py-2 text-[15px] font-medium transition-colors ${
-                activeTab === "followed"
-                  ? "bg-accent text-accent-contrast shadow-xs"
-                  : "bg-bg-sunk text-ink-3 hover:text-ink border border-line-soft"
-              }`}
-            >
-              已追蹤頻道 ({followedIds.length})
-            </button>
-          </div>
+        <div className="mt-3.5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <PillTabs
+            layoutId="podcast-channel-filter"
+            label="頻道篩選"
+            size="sm"
+            active={activeTab}
+            onSelect={(k) => setActiveTab(k as "all" | "followed")}
+            items={[
+              { key: "all", label: `全部頻道 (${channels.length})` },
+              { key: "followed", label: `已追蹤 (${followedIds.length})` },
+            ]}
+          />
 
-          <div className="relative w-full sm:w-72">
+          <div className="relative w-full sm:w-64">
+            <IconSearch size={15} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-4" />
             <input
-              type="text"
+              type="search"
               placeholder="搜尋頻道名稱或簡介..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full rounded-xl border border-line-soft bg-surface px-4 py-2 text-[15px] text-ink placeholder:text-ink-4 focus:border-accent focus:outline-hidden"
+              className="h-9 w-full rounded-full bg-bg-sunk pl-9 pr-4 text-[13.5px] text-ink outline-none ring-1 ring-inset ring-line-soft transition-[background-color,box-shadow] placeholder:text-ink-4 hover:ring-line-strong focus:bg-surface focus:ring-accent"
             />
           </div>
         </div>

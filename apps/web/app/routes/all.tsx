@@ -81,25 +81,49 @@ export default function AllPage() {
 
   return (
     <div className="pb-6">
-      {/* Desktop, as on 精選: the title, then one filter row with the search field aligned on the right. */}
+      {/* Desktop: compact filter + search bar on default view; show heading only when searching or viewing a #tag. */}
       <div className="hidden lg:block">
-        <div className="flex items-center justify-between">
-          <h1 className="text-[24px] font-semibold leading-[1.3] text-ink">{title ?? t("nav.all")}</h1>
-          <a
-            href="/feed/all.xml"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1 text-[12.5px] font-medium text-ink-3 transition-colors hover:border-line-strong hover:text-ink"
-            title="訂閱全部動態 RSS"
-          >
-            <span className="size-2 rounded-full bg-amber" />
-            RSS 訂閱
-          </a>
-        </div>
-        <div className="mb-5 mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2.5">
-          <CategoryTabs base="/all" category={f.category} channel={f.channel} layoutId="all-cat-desk" className="min-w-0" />
-          <SearchField variant="track" defaultValue={f.q ?? ""} keep={keep} />
-        </div>
+        {title ? (
+          <>
+            <div className="mb-3 flex items-center justify-between gap-3">
+              <h1 className="text-[20px] font-semibold leading-[1.3] text-ink">{title}</h1>
+              <a
+                href="/feed/all.xml"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-8 items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-[12.5px] font-medium text-ink-3 transition-colors hover:border-line-strong hover:text-ink"
+                title="訂閱全部動態 RSS"
+              >
+                <span className="size-2 rounded-full bg-amber" />
+                RSS 訂閱
+              </a>
+            </div>
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2.5">
+              <CategoryTabs base="/all" category={f.category} channel={f.channel} layoutId="all-cat-desk" className="min-w-0" />
+              <SearchField variant="track" defaultValue={f.q ?? ""} keep={keep} />
+            </div>
+          </>
+        ) : (
+          <>
+            <h1 className="sr-only">{t("nav.all")}</h1>
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2.5">
+              <CategoryTabs base="/all" category={f.category} channel={f.channel} layoutId="all-cat-desk" className="min-w-0" />
+              <div className="flex items-center gap-2">
+                <SearchField variant="track" defaultValue={f.q ?? ""} keep={keep} />
+                <a
+                  href="/feed/all.xml"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-[42px] shrink-0 items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 text-[12.5px] font-medium text-ink-3 transition-colors hover:border-line-strong hover:text-ink"
+                  title="訂閱全部動態 RSS"
+                >
+                  <span className="size-2 rounded-full bg-amber" />
+                  RSS
+                </a>
+              </div>
+            </div>
+          </>
+        )}
       </div>
 
       {/* Phones: title with today's count, the search bar, then the same filter row as 精選. */}

@@ -7,6 +7,7 @@ import type { PodcastEpisodeItem } from "@888news/backend/publication/podcast";
 import { PodcastEntityRibbon } from "../../components/podcast-entity-ribbon";
 import { PodcastEpisodeCard } from "../../components/podcast-episode-card";
 import { PodcastPlayerBar } from "../../components/podcast-player-bar";
+import { PillTabs } from "../../components/ui/Tabs";
 
 interface LoaderData {
   total: number;
@@ -74,37 +75,35 @@ export default function PodcastRecommendPage() {
   const ribbonEntities = tickers.map((t) => ({ id: t.entityId, name: t.name }));
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-      {/* Top Header & Navigation Tabs */}
-      <div className="border-b border-line-soft pb-5">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+    <div className="pb-10 pt-4 lg:pt-0">
+      {/* Compact Header & Mode Switch */}
+      <div className="pb-4">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0">
+            <h1 className="text-[22px] font-bold tracking-tight text-ink lg:hidden">
               Podcast 智庫推薦
             </h1>
-            <p className="mt-1.5 text-[16px] leading-relaxed text-ink-3">
+            <h1 className="sr-only">Podcast 智庫推薦</h1>
+            <p className="mt-1 text-[13px] leading-relaxed text-ink-3 lg:mt-0">
               收錄全球頂級科技、趨勢與商業頻道，深度精華摘要與上市公司即時行情聯動
             </p>
           </div>
 
-          <div className="flex items-center gap-1.5 rounded-xl bg-bg-sunk p-1 border border-line-soft text-[15px] font-medium">
-            <Link
-              to="/podcast/recommend"
-              className="rounded-lg bg-surface px-4 py-2 text-ink shadow-xs transition-colors"
-            >
-              推薦單集
-            </Link>
-            <Link
-              to="/podcast/channels"
-              className="rounded-lg px-4 py-2 text-ink-3 hover:text-ink transition-colors"
-            >
-              全部頻道目錄
-            </Link>
-          </div>
+          <PillTabs
+            layoutId="podcast-mode"
+            label="Podcast 檢視"
+            active="recommend"
+            size="sm"
+            className="shrink-0"
+            items={[
+              { key: "recommend", label: "推薦單集", to: "/podcast/recommend" },
+              { key: "channels", label: "全部頻道目錄", to: "/podcast/channels" },
+            ]}
+          />
         </div>
 
         {/* Horizontal Entity Filter Ribbon */}
-        <div className="mt-4 pt-2">
+        <div className="mt-3.5">
           <PodcastEntityRibbon
             entities={ribbonEntities}
             selectedEntity={currentEntity}

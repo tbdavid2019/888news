@@ -2,6 +2,16 @@
 
 本專案遵循語意化版本（Semantic Versioning）與時序更新原則，記錄所有架構升級、功能迭代、UI/UX 優化與 Bug 修復。
 
+## [2026-12-23] — 桌機版標頭空間緊湊化、Podcast 對齊全站版型與懸浮 AI 按鈕收斂
+
+- **精選與全部動態首屏抬升 (`apps/web/app/routes/home.tsx`, `apps/web/app/routes/all.tsx`)**：
+  - 桌機版左側邊欄已高亮目前頁名，移除原本單獨佔一整行空白的 `<h1>`（改以 `sr-only` 保留無障礙與 SEO 語意，僅在搜尋結果或 `#標籤` 頁顯示標題），首行直接呈現分類膠囊與搜尋框（`/all` 將 `RSS` 併入右側控制列），釋放首屏垂直空間。
+- **全站標頭減層與風格統一 (`leaderboard-boards.tsx`, `topics.tsx`, `codex-reset.tsx`, `hot.tsx`, `podcast/*`)**：
+  - 模型榜合併英文 eyebrow 與獨立標題列，將 `BoardTabs` 與 `評測來源` / `排序怎麼算` 置於同一行；主題頁、重設監控與熱點榜同步收斂為單行左右對齊控制列。
+  - Podcast 推薦、頻道目錄與頻道詳情頁移除重複水平外距與過大自訂標題，統一採用全站 `--page-max-wide` 欄寬與 `PillTabs` 切換元件。
+- **側欄焦點框與懸浮按鈕優化 (`Sidebar.tsx`, `AskCompanion.tsx`)**：
+  - 側欄品牌連結改用柔和暖金 `:focus-visible` ring 避免生硬黑框；右下角「AI 伴隨問答」懸浮按鈕改為精簡圓形圖示鈕，與「回到頂部」對齊並不再遮擋列表卡片正文。
+
 ## [2026-12-23] — 移除後端 `AIHOT_*` / `_aihot` 殘留相容鍵並補上信源設定遷移
 
 - **徹底移除後端舊相容路徑與註解 (`packages/backend/`, `apps/api/`, `.env.example`, `docs/deploy.md`, `tests/analyze.test.ts`)**：

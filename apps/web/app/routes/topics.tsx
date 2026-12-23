@@ -87,14 +87,17 @@ export default function TopicsPage() {
 
   return (
     <div className="pb-10">
-      <header className="pb-2 pt-5 lg:pt-1">
-        <h1 className="text-[24px] font-semibold leading-[1.3] text-ink">{t("topics.heading")}</h1>
-        <p className="mt-1.5 text-[13px] leading-relaxed text-ink-3">
-          {t("topics.subtitle", { count: visibleTopics.length })}
-        </p>
+      <header className="pb-2 pt-5 lg:pt-0">
+        <div className="lg:hidden">
+          <h1 className="text-[22px] font-bold leading-[1.3] text-ink">{t("topics.heading")}</h1>
+          <p className="mt-1 text-[13px] leading-relaxed text-ink-3">
+            {t("topics.subtitle", { count: visibleTopics.length })}
+          </p>
+        </div>
+        <h1 className="sr-only lg:not-sr-only lg:sr-only">{t("topics.heading")}</h1>
 
-        {/* Controls: group jump links, sort mode, and quick filter */}
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+        {/* Controls: group jump links + total count on left, sort mode + quick filter on right */}
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 lg:mt-0">
           <div className="flex flex-wrap items-center gap-2">
             {grouped.map((g) => (
               <a
@@ -106,6 +109,9 @@ export default function TopicsPage() {
                 <span className="num text-[11px] text-ink-4">{g.items.length}</span>
               </a>
             ))}
+            <span className="hidden pl-1 text-[12.5px] text-ink-4 lg:inline">
+              {t("topics.subtitle", { count: visibleTopics.length })}
+            </span>
           </div>
 
           <div className="flex w-full flex-wrap items-center gap-2.5 sm:w-auto">

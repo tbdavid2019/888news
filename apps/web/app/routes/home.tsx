@@ -76,11 +76,20 @@ export default function Home() {
         <TodayLabel />
       </div>
       <div className="hidden lg:block">
-        <h1 className="text-[24px] font-semibold leading-[1.3] text-ink">{title}</h1>
-        <div className="mb-5 mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2.5">
-          <CategoryTabs base="/" category={filters.category} channel={filters.channel} layoutId="home-cat-desk" className="min-w-0" />
-          <SearchField variant="track" keep={{ channel: filters.channel === "all" ? null : filters.channel, category: filters.category, tag: filters.tag, topic: filters.topic }} />
-        </div>
+        {filters.tag ? (
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2.5">
+            <h1 className="text-[20px] font-semibold leading-[1.3] text-ink">{title}</h1>
+            <SearchField variant="track" keep={{ channel: filters.channel === "all" ? null : filters.channel, category: filters.category, tag: filters.tag, topic: filters.topic }} />
+          </div>
+        ) : (
+          <>
+            <h1 className="sr-only">{title}</h1>
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2.5">
+              <CategoryTabs base="/" category={filters.category} channel={filters.channel} layoutId="home-cat-desk" className="min-w-0" />
+              <SearchField variant="track" keep={{ channel: filters.channel === "all" ? null : filters.channel, category: filters.category, tag: filters.tag, topic: filters.topic }} />
+            </div>
+          </>
+        )}
       </div>
 
       {data.hot && <HotTopics entries={data.hot} />}
