@@ -70,6 +70,13 @@ export const config = {
   },
   defaultAskModel: str("DEFAULT_ASK_MODEL", "gpt-6-luna"),
   defaultAskDailyLimit: int("DEFAULT_ASK_DAILY_LIMIT", 6),
+  get askCompanionEnabled(): boolean {
+    const explicit = env.ASK_COMPANION_ENABLED;
+    if (explicit !== undefined && explicit !== "") {
+      return explicit === "1" || explicit.toLowerCase() === "true";
+    }
+    return Boolean(this.defaultAskKey) && this.modelCallsEnabled;
+  },
 };
 
 export type CredentialGroup = "models" | "collectors" | "integrations" | "auth";

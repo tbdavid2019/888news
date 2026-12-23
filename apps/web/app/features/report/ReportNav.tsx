@@ -58,7 +58,7 @@ function ArchiveGroup({ g, kind, current, initiallyOpen }: {
       <summary className="flex h-11 items-center gap-1.5 pl-1 pr-1.5 text-[13px] text-ink transition-colors hover:text-accent">
         <IconChevronRight size={14} className="text-ink-4 transition-transform duration-200 group-open/month:rotate-90" />
         <span className="flex-1 font-semibold">{g.label}</span>
-        <span className="num text-[11.5px] text-ink-4">{g.entries.length}</span>
+        <span className="num shrink-0 whitespace-nowrap text-[11.5px] text-ink-4">{g.entries.length} 期</span>
       </summary>
       {(kind !== "daily" || open) && <ul className="space-y-0.5 pb-3">
         {entries.map((e) => {

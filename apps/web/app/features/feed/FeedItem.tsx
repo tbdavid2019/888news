@@ -54,7 +54,7 @@ export const FeedItem = memo(function FeedItem({ item, group, filters, read = fa
           <span className="lg:hidden">
             <ScoreLabel score={item.score} compact />
           </span>
-          <span className="-my-1 hidden lg:inline-flex">
+          <span className="-my-1 inline-flex">
             <StarButton item={item} />
           </span>
         </span>

@@ -1,7 +1,8 @@
 import { SITE, withSubject } from "@aihot/industry/site";
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
-import { Link, useLoaderData, useNavigate } from "react-router";
+import { Link, useLoaderData, useNavigate, useRouteLoaderData } from "react-router";
 import type { Route } from "./+types/item";
+import type { loader as rootLoader } from "../root";
 import type { SiteItemDetail } from "@aihot/contracts/site";
 import { loadOr404 } from "../lib/api.server";
 import { breadcrumbLd, pageMeta, siteUrl, titled } from "../lib/seo";
@@ -106,6 +107,8 @@ async function shareOrCopy(item: Pick<SiteItemDetail, "id" | "title">): Promise<
 
 export default function ItemPage() {
   const { item } = useLoaderData<typeof loader>();
+  const rootData = useRouteLoaderData<typeof rootLoader>("root");
+  const askCompanionEnabled = rootData?.askCompanionEnabled ?? false;
   const navigate = useNavigate();
   const { locale, t } = useI18n();
   const hasTranslation = item.hasTranslation;
@@ -176,20 +179,22 @@ export default function ItemPage() {
               {t("item.export_markdown")}
             </MenuItem>
           )}
-          <MenuItem
-            icon={<Bot size={15} className="text-accent" />}
-            onSelect={() => {
-              close();
-              openCompanion({
-                title: item.title,
-                summary: item.summary || "",
-                url: item.links.original,
-                question: `請幫我深度分析《${item.title}》的核心要點與實際影響。`,
-              });
-            }}
-          >
-            伴隨 AI 提問
-          </MenuItem>
+          {askCompanionEnabled && (
+            <MenuItem
+              icon={<Bot size={15} className="text-accent" />}
+              onSelect={() => {
+                close();
+                openCompanion({
+                  title: item.title,
+                  summary: item.summary || "",
+                  url: item.links.original,
+                  question: `請幫我深度分析《${item.title}》的核心要點與實際影響。`,
+                });
+              }}
+            >
+              伴隨 AI 提問
+            </MenuItem>
+          )}
         </>
       )}
     </Menu>
@@ -369,6 +374,7 @@ export default function ItemPage() {
           )}
 
           {/* AI Companion In-Page Action Card */}
+          {askCompanionEnabled && (
           <div className="mt-6 rounded-2xl border border-accent/25 bg-accent/[0.03] p-4 sm:p-5 shadow-xs">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
@@ -427,6 +433,7 @@ export default function ItemPage() {
               </button>
             </div>
           </div>
+          )}
 
           {item.tags.includes("Podcast") && (
             <div className="mt-6 rounded-2xl border border-line-soft bg-surface p-5 shadow-xs">
@@ -529,25 +536,27 @@ export default function ItemPage() {
             </section>
           )}
 
-          {/* Prominent Footer Source Attribution */}
-          <div className="mt-10 pt-5 border-t border-line flex flex-wrap items-center justify-between gap-4">
-            <div className="text-[14px] text-ink-3">
-              {t("item.source_attribution")}{" "}
-              <a href={item.links.original} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink hover:text-accent underline underline-offset-4 decoration-line">
-                {isX ? item.x!.authorName : item.source.name}
+          {/* Prominent Footer Source Attribution (shown after full body or X post; summary-only articles already have the source card above) */}
+          {(item.body || isX) && (
+            <div className="mt-10 pt-5 border-t border-line flex flex-wrap items-center justify-between gap-4">
+              <div className="text-[14px] text-ink-3">
+                {t("item.source_attribution")}{" "}
+                <a href={item.links.original} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink hover:text-accent underline underline-offset-4 decoration-line">
+                  {isX ? item.x!.authorName : item.source.name}
+                </a>
+                <span className="text-ink-4"> ({hostOf(item.links.original)})</span>
+              </div>
+              <a
+                href={item.links.original}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-2 text-[13.5px] font-medium text-ink-2 hover:border-accent hover:text-accent shadow-2xs transition-colors"
+              >
+                <span>{originalLabel}</span>
+                <IconExternal size={14} />
               </a>
-              <span className="text-ink-4"> ({hostOf(item.links.original)})</span>
             </div>
-            <a
-              href={item.links.original}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-2 text-[13.5px] font-medium text-ink-2 hover:border-accent hover:text-accent shadow-2xs transition-colors"
-            >
-              <span>{originalLabel}</span>
-              <IconExternal size={14} />
-            </a>
-          </div>
+          )}
 
           {item.tags.length > 0 && (
             <div className="mt-4 flex flex-wrap gap-1.5 lg:hidden">

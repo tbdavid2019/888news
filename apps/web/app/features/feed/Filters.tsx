@@ -89,7 +89,7 @@ export function SearchField({ action = "/all", defaultValue = "", keep = {}, var
   }
 
   return (
-    <Form method="get" action={action} role="search" className="group relative w-full shrink-0 lg:w-60">
+    <Form method="get" action={action} role="search" className="group relative w-full shrink-0 lg:w-48 xl:w-56 2xl:w-60">
       {hidden}
       <label htmlFor="site-search" className="sr-only">
         {t("feed.search_label")}

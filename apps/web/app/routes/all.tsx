@@ -96,7 +96,7 @@ export default function AllPage() {
             RSS 訂閱
           </a>
         </div>
-        <div className="mb-5 mt-4 flex items-center justify-between gap-4">
+        <div className="mb-5 mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2.5">
           <CategoryTabs base="/all" category={f.category} channel={f.channel} layoutId="all-cat-desk" className="min-w-0" />
           <SearchField variant="track" defaultValue={f.q ?? ""} keep={keep} />
         </div>

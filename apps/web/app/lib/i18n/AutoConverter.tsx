@@ -11,7 +11,7 @@ const HAS_ZH = /[\u4e00-\u9fa5]/;
  */
 export function AutoTraditionalConverter({ locale }: { locale: string }) {
   useEffect(() => {
-    if (locale !== "zh-TW") return;
+    if (locale === "zh-CN") return;
     let cancelled = false;
     let observer: MutationObserver | null = null;
     let headObserver: MutationObserver | null = null;

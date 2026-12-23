@@ -4,6 +4,7 @@ import { sql } from "../db.ts";
 import { cached } from "../lib/cache.ts";
 import { getCachedMarketQuotes } from "../providers/market.ts";
 import { ENTITIES } from "@aihot/industry/taxonomy";
+import { isTechAiRelevantPodcast } from "../sources/podcast-relevance.ts";
 
 export interface PodcastChannelItem {
   id: string;
@@ -209,14 +210,28 @@ export async function loadPodcastRecommend(params: {
       )
     GROUP BY e.id, p.id
     ORDER BY e.published_at DESC
-    LIMIT ${limit} OFFSET ${offset}
+    LIMIT ${channelId ? limit : Math.min(180, limit * 3)} OFFSET ${offset}
   `;
 
+  const filteredRows = channelId
+    ? rows
+    : rows
+        .filter((r) =>
+          isTechAiRelevantPodcast({
+            title: r.title,
+            titleZh: r.title_zh,
+            summaryZh: r.summary_zh,
+            keyPoints: r.key_points,
+            podcastTitle: r.podcast_title,
+          })
+        )
+        .slice(0, limit);
+
   // Collect all tickers for batch quote resolution
-  const allTickers = Array.from(new Set(rows.flatMap((r) => r.tickers ?? [])));
+  const allTickers = Array.from(new Set(filteredRows.flatMap((r) => r.tickers ?? [])));
   const quotes = await getCachedMarketQuotes(allTickers);
 
-  const episodes: PodcastEpisodeItem[] = rows.map((r) => {
+  const episodes: PodcastEpisodeItem[] = filteredRows.map((r) => {
     const epTickers = (r.tickers ?? []).map((t) => {
       const q = quotes[t];
       return {

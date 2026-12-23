@@ -40,7 +40,7 @@ export async function apiGet<T>(
   res.headers.forEach((value, name) => init?.responseHeaders?.set(name, value));
   const raw = (await res.json()) as T;
   const loc = init?.locale ?? (init?.request ? detectLocale(init.request) : (typeof window !== "undefined" ? detectLocale() : ((SITE.locale as Locale) || "zh-TW")));
-  if (loc === "zh-TW") {
+  if (loc !== "zh-CN") {
     return localizeData(raw, "zh-TW");
   }
   return raw;

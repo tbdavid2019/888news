@@ -1,7 +1,8 @@
 import { SITE, withSubject } from "@aihot/industry/site";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { Link, redirect, useLoaderData } from "react-router";
+import { Link, redirect, useLoaderData, useRouteLoaderData } from "react-router";
 import type { Route } from "./+types/story";
+import type { loader as rootLoader } from "../root";
 import type { StoryDetail, StoryReportView } from "@aihot/contracts/site";
 import { data as routeData } from "react-router";
 import { siteUrl } from "../lib/seo";
@@ -32,7 +33,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   if (!res.ok) throw routeData({ message: "unavailable" }, { status: 503 });
   const rawStory = (await res.json()) as StoryDetail;
   const locale = detectLocale(request);
-  const story = locale === "zh-TW" ? localizeData(rawStory, "zh-TW") : rawStory;
+  const story = locale !== "zh-CN" ? localizeData(rawStory, "zh-TW") : rawStory;
   return { story };
 }
 
@@ -169,6 +170,8 @@ type Filter = "all" | "official" | "selected";
 
 export default function StoryPage() {
   const { story } = useLoaderData<typeof loader>();
+  const rootData = useRouteLoaderData<typeof rootLoader>("root");
+  const askCompanionEnabled = rootData?.askCompanionEnabled ?? false;
   const { locale } = useI18n();
   const [filter, setFilter] = useState<Filter>("all");
   const [order, setOrder] = useState<"desc" | "asc">("desc");
@@ -239,17 +242,19 @@ export default function StoryPage() {
             </span>
           )}
         </div>
-        <button
-          type="button"
-          onClick={() => openCompanion({
-            title: story.title,
-            summary: story.digest || story.summary || story.excerpt?.text || "",
-            question: `請整理「${story.title}」的背景、最新進展與各方觀點。`,
-          })}
-          className="mt-5 inline-flex items-center gap-2 rounded-card border border-line bg-surface px-4 py-2.5 text-[16px] font-semibold text-accent transition-colors hover:border-accent cursor-pointer"
-        >
-          <Bot size={17} /> <span>針對這個事件伴隨提問</span> <IconChevronRight size={16} />
-        </button>
+        {askCompanionEnabled && (
+          <button
+            type="button"
+            onClick={() => openCompanion({
+              title: story.title,
+              summary: story.digest || story.summary || story.excerpt?.text || "",
+              question: `請整理「${story.title}」的背景、最新進展與各方觀點。`,
+            })}
+            className="mt-5 inline-flex items-center gap-2 rounded-card border border-line bg-surface px-4 py-2.5 text-[16px] font-semibold text-accent transition-colors hover:border-accent cursor-pointer"
+          >
+            <Bot size={17} /> <span>針對這個事件伴隨提問</span> <IconChevronRight size={16} />
+          </button>
+        )}
       </header>
 
       <div className="sticky top-0 z-20 -mx-4 mt-5 bg-bg/90 px-4 py-2 backdrop-blur-md lg:mx-0 lg:px-0">
@@ -402,7 +407,7 @@ export default function StoryPage() {
           </Panel>
         </div>
 
-        <aside className="order-2 flex min-w-0 flex-col gap-4 lg:order-none lg:gap-5">
+        <aside className="order-2 flex min-w-0 flex-col gap-4 lg:order-none lg:gap-5 lg:pb-20">
           {observed && (
             <RailCard title="為什麼熱門">
               <p className="text-[12.5px] leading-[1.75] text-ink-3">

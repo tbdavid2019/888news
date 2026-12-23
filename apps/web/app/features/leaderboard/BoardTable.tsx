@@ -133,10 +133,10 @@ export function BoardTable({ entries, board, sort, dir, onSort, onSortSheet, cur
             </button>
           </th>
           <th scope="col" className="px-2 py-2.5 text-left font-medium lg:px-3">模型</th>
-          <SortHeader k="released" sort={sort} dir={dir} onSort={sortBy} className="hidden lg:table-cell lg:w-[9%]">上線日期</SortHeader>
+          <SortHeader k="released" sort={sort} dir={dir} onSort={sortBy} className="hidden whitespace-nowrap lg:table-cell lg:w-[10%]">上線日期</SortHeader>
           <SortHeader k="coverage" sort={sort} dir={dir} onSort={sortBy} className="hidden lg:table-cell lg:w-[9%]">評測依據</SortHeader>
-          <SortHeader k="cached" sort={sort} dir={dir} onSort={sortBy} className="hidden lg:table-cell lg:w-[13%]">快取價格{unit}</SortHeader>
-          <SortHeader k="input" sort={sort} dir={dir} onSort={sortBy} className="hidden lg:table-cell lg:w-[13%]">輸入價格{unit}</SortHeader>
+          <SortHeader k="cached" sort={sort} dir={dir} onSort={sortBy} className="hidden lg:table-cell lg:w-[12.5%]">快取價格{unit}</SortHeader>
+          <SortHeader k="input" sort={sort} dir={dir} onSort={sortBy} className="hidden lg:table-cell lg:w-[12.5%]">輸入價格{unit}</SortHeader>
           <SortHeader k="output" sort={sort} dir={dir} onSort={sortBy} className="hidden lg:table-cell lg:w-[13%]">輸出價格{unit}</SortHeader>
           <th scope="col" className="w-[104px] py-1 pl-0 pr-2 text-right font-medium lg:w-[11%] lg:py-2.5 lg:pl-3 lg:pr-[22px]">
             {/* Phones: the order in use; tapping it opens the sort sheet. */}
@@ -235,16 +235,16 @@ export function BoardTable({ entries, board, sort, dir, onSort, onSortSheet, cur
                 </span>
               </span>
             </td>
-            <td className="mono hidden px-3 py-3 text-[12px] text-ink-3 lg:table-cell">
+            <td className="mono hidden whitespace-nowrap px-3 py-3 text-[12px] text-ink-3 lg:table-cell">
               <time dateTime={e.model.releasedAt ?? undefined}>{e.model.releasedAt ?? "—"}</time>
             </td>
             <td className="hidden px-3 py-3 lg:table-cell">
-              <span className="num block text-[13px] text-ink-2">{e.sourceCount} 項評測</span>
-              <span className="block text-[11px] leading-[17px] text-ink-4">覆蓋 {Math.round(e.coverage * 100)}%</span>
+              <span className="num block whitespace-nowrap text-[13px] text-ink-2">{e.sourceCount} 項評測</span>
+              <span className="block whitespace-nowrap text-[11px] leading-[17px] text-ink-4">覆蓋 {Math.round(e.coverage * 100)}%</span>
             </td>
-            <td className="mono hidden px-3 py-3 text-[14.5px] font-medium text-ink lg:table-cell">{price(e, "cached")}</td>
-            <td className="mono hidden px-3 py-3 text-[14.5px] font-medium text-ink lg:table-cell">{price(e, "input")}</td>
-            <td className="mono hidden px-3 py-3 text-[14.5px] font-medium text-ink lg:table-cell">{price(e, "output")}</td>
+            <td className="mono hidden whitespace-nowrap px-3 py-3 text-[14.5px] font-medium text-ink lg:table-cell">{price(e, "cached")}</td>
+            <td className="mono hidden whitespace-nowrap px-3 py-3 text-[14.5px] font-medium text-ink lg:table-cell">{price(e, "input")}</td>
+            <td className="mono hidden whitespace-nowrap px-3 py-3 text-[14.5px] font-medium text-ink lg:table-cell">{price(e, "output")}</td>
             <td className="py-2.5 pl-2 pr-4 text-right align-middle lg:py-3 lg:pl-3 lg:pr-[22px]">
               <span className={sort === "rank" ? "block" : "hidden lg:block"}>
                 <strong className="mono block text-[24px] font-semibold leading-7 tracking-[-0.025em] text-accent lg:text-[22px]" aria-label={`${e.model.name} ${SITE.name} 評分 ${score(e.score)}`}>

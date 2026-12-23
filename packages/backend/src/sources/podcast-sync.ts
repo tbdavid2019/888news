@@ -10,6 +10,7 @@ import { guardedFetch } from "../lib/http-fetch.ts";
 import { bridgePodcastsToPublications } from "../publication/podcast-bridge.ts";
 import { ENTITIES } from "@aihot/industry/taxonomy";
 import { parseTableLines } from "../content/sanitize.ts";
+import { isTechAiRelevantPodcast } from "./podcast-relevance.ts";
 
 export interface SyncBigGoOptions {
   limit?: number;
@@ -215,8 +216,16 @@ export async function syncBigGoPodcastEpisodes(
         updated_at = now()
     `;
 
-    // Upsert episode (score is 65 for curated BigGo summaries with Chinese title, 58 otherwise; not auto-selected for main home feed)
-    const defaultScore = ep.title_zh && summaryZh.length >= 40 ? 65 : 58;
+    // Upsert episode: only select AI/tech-relevant episodes from the general BigGo finance feed
+    const isRelevant = isTechAiRelevantPodcast({
+      title: ep.title,
+      titleZh: ep.title_zh,
+      summaryZh,
+      keyPoints: combinedKeyPoints,
+      podcastTitle: ep.source_name,
+      searchText,
+    });
+    const defaultScore = !isRelevant ? 30 : ep.title_zh && summaryZh.length >= 40 ? 65 : 58;
     const ins = await sql`
       INSERT INTO podcast_episodes (
         id, podcast_id, guid, url, title, title_zh, published_at, audio_url,
@@ -227,7 +236,7 @@ export async function syncBigGoPodcastEpisodes(
         ${publishedAt}, ${audioUrl}, ${durationSec}, ${durationStr},
         ${speakers}, ${[]}, ${ep.language || "zh-TW"},
         ${summaryZh}, ${fullBodyText}, ${fullBodyHtml}, ${combinedKeyPoints},
-        ${ep.source_image_url || null}, ${searchText}, true, ${defaultScore}, now()
+        ${ep.source_image_url || null}, ${searchText}, ${isRelevant}, ${defaultScore}, now()
       )
       ON CONFLICT (podcast_id, guid) DO UPDATE SET
         url = EXCLUDED.url,
@@ -240,7 +249,7 @@ export async function syncBigGoPodcastEpisodes(
         body_html = COALESCE(EXCLUDED.body_html, podcast_episodes.body_html),
         key_points = EXCLUDED.key_points,
         search_text = EXCLUDED.search_text,
-        selected = true,
+        selected = EXCLUDED.selected,
         score = CASE WHEN podcast_episodes.score = 85 THEN EXCLUDED.score ELSE COALESCE(podcast_episodes.score, EXCLUDED.score) END,
         updated_at = now()
       RETURNING id;

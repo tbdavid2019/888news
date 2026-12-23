@@ -53,6 +53,7 @@ if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || wi
 
 interface SiteMeta {
   changelogVersion: string | null;
+  askCompanionEnabled: boolean;
   locale: Locale;
   gaId: string | null;
   insightFlareUrl: string | null;
@@ -63,10 +64,16 @@ export async function loader({ request }: Route.LoaderArgs) {
   const gaId = process.env.GA_MEASUREMENT_ID || "G-FYPFFMVB2F";
   const insightFlareUrl = process.env.INSIGHTFLARE_SCRIPT_URL || "https://888ga.joinit.tw/script.js?siteId=a88aea65-eea9-4ea1-aae2-01883c0a07b5";
   try {
-    const meta = await apiGet<Omit<SiteMeta, "locale" | "gaId" | "insightFlareUrl">>("/api/site/meta", { signal: request.signal });
-    return { ...meta, locale, gaId, insightFlareUrl } satisfies SiteMeta;
+    const meta = await apiGet<Partial<Omit<SiteMeta, "locale" | "gaId" | "insightFlareUrl">>>("/api/site/meta", { signal: request.signal });
+    return {
+      changelogVersion: meta.changelogVersion ?? null,
+      askCompanionEnabled: Boolean(meta.askCompanionEnabled),
+      locale,
+      gaId,
+      insightFlareUrl,
+    } satisfies SiteMeta;
   } catch {
-    return { changelogVersion: null, locale, gaId, insightFlareUrl } satisfies SiteMeta;
+    return { changelogVersion: null, askCompanionEnabled: false, locale, gaId, insightFlareUrl } satisfies SiteMeta;
   }
 }
 
@@ -151,7 +158,7 @@ function SiteShell({ changelogVersion, children }: { changelogVersion: string | 
       <Sidebar changelogVersion={changelogVersion} />
       {/* Mobile shell (≤ 960px): one centred column, the tab bar below. Desktop: the page fills the main area
           up to the list width (--page-max-wide), centred beyond it. Unfolded foldables (iPhone Duo) adapt with md:max-w-[860px]. */}
-      <main id="main" className="min-w-0 flex-1 pb-[calc(72px+env(safe-area-inset-bottom))] lg:px-7 lg:pb-[72px] lg:pt-6">
+      <main id="main" className="min-w-0 flex-1 pb-[calc(72px+env(safe-area-inset-bottom))] lg:px-7 lg:pb-24 lg:pt-6">
         <div className="mx-auto w-full max-w-[640px] pl-[var(--gutter-l)] pr-[var(--gutter-r)] md:max-w-[860px] lg:max-w-[var(--page-max-wide)] lg:px-0">{children}</div>
       </main>
       <MobileTabBar changelogVersion={changelogVersion} />
@@ -177,7 +184,7 @@ export default function App() {
       <SiteShell changelogVersion={meta.changelogVersion}>
         <Outlet />
       </SiteShell>
-      <AskCompanion />
+      {meta.askCompanionEnabled && <AskCompanion />}
       <PwaAutoPrompt />
     </LocaleProvider>
   );

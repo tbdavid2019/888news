@@ -50,22 +50,23 @@ export function parseAcceptLanguage(header?: string | null): Locale {
 
 export function detectLocale(request?: Request): Locale {
   if (typeof window === "undefined") {
-    // Server-side
+    // Server-side: honor explicit user preference cookie; otherwise default to zh-TW to match site content.
     const cookie = request?.headers.get("cookie");
     const cookieLocale = parseCookieLocale(cookie);
     if (cookieLocale) return cookieLocale;
-
-    const acceptLang = request?.headers.get("accept-language");
-    return parseAcceptLanguage(acceptLang);
+    return "zh-TW";
   } else {
-    // Client-side
+    // Client-side: honor explicit user preference; otherwise default to zh-TW.
     const cookieLocale = parseCookieLocale(document.cookie);
     if (cookieLocale) return cookieLocale;
 
-    const stored = localStorage.getItem("site_locale") as Locale | null;
-    if (stored === "zh-TW" || stored === "zh-CN" || stored === "en") return stored;
+    try {
+      const stored = localStorage.getItem("site_locale") as Locale | null;
+      if (stored === "zh-TW" || stored === "zh-CN" || stored === "en") return stored;
+    } catch {
+      // ignore storage failure
+    }
 
-    const navLang = navigator.language || (navigator as { userLanguage?: string }).userLanguage || "";
-    return parseAcceptLanguage(navLang);
+    return "zh-TW";
   }
 }

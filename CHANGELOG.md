@@ -2,6 +2,28 @@
 
 本專案遵循語意化版本（Semantic Versioning）與時序更新原則，記錄所有架構升級、功能迭代、UI/UX 優化與 Bug 修復。
 
+## [2026-12-23] — 修復 AI 伴隨助手門檻、預設繁中與簡繁混用、桌機版排版及內容過濾細節
+
+- **AI 伴隨問答依環境設定自動顯隱與避讓 (`packages/backend/src/config.ts`, `apps/api/src/routes/site.ts`, `apps/web/app/root.tsx`, `apps/web/app/routes/item.tsx`, `apps/web/app/routes/story.tsx`, `apps/web/app/components/ask/AskCompanion.tsx`)**：
+  - 後端新增 `config.askCompanionEnabled`（可由 `ASK_COMPANION_ENABLED` 明確開關；未設定時依 `DEFAULT_ASK_KEY && MODEL_CALLS_ENABLED` 自動判斷）並透過 `/api/site/meta` 提供前端。
+  - 服務未設定時自動隱藏右下角懸浮按鈕、文章頁快捷問答卡、更多選單項目與事件頁提問按鈕，避免展示「服務未設定」狀態。
+  - 啟用時微調懸浮按鈕尺寸與偏移，並為 `<main>` 與 `/story/...` 右側欄加上底部留白（`lg:pb-24` / `lg:pb-20`），避免遮擋「官方一手」等右側卡片。
+- **預設語系改為繁體中文並消除繁簡混用 (`apps/web/app/lib/i18n/detect.ts`, `apps/web/app/lib/api.server.ts`, `apps/web/app/lib/i18n/AutoConverter.tsx`, `apps/web/app/routes/story.tsx`, `industry/topics.json`)**：
+  - `detectLocale()` 僅在使用者明確設定 `site_locale` cookie / `localStorage` 時切換語系，預設一律回傳 `zh-TW`（不再因英文瀏覽器 `Accept-Language` 落入 `en` 造成中英混排）。
+  - `industry/topics.json` 全部 46 個主題名稱與定義統一轉為台灣繁體中文；SSR `apiGet`、`story.tsx` 與前端 `AutoTraditionalConverter` 於非 `zh-CN` 語系下皆統一將簡體內容轉繁。
+- **桌機與手機版排版修復 (`apps/web/app/routes/home.tsx`, `apps/web/app/routes/all.tsx`, `apps/web/app/features/feed/Filters.tsx`, `apps/web/app/components/ui/Tabs.tsx`, `apps/web/app/features/leaderboard/BoardTable.tsx`, `apps/web/app/features/report/ReportNav.tsx`, `apps/web/app/features/feed/FeedItem.tsx`)**：
+  - 首頁與 `/all` 篩選列改為 `flex-wrap` 並微調 `lg`/`xl` 搜尋框與分頁膠囊寬度，修復 1280px 寬度下末項分頁被裁切的問題。
+  - `/leaderboard` 的「上線日期」與價格欄加上 `whitespace-nowrap` 並微調欄寬，避免日期從中間斷行。
+  - `/daily` 側邊欄月份彙總筆數加上單位（`{count} 期`），避免 `2026 年 12 月` 緊鄰數字看起來像缺「日」。
+  - 手機版動態卡片補上「收藏」按鈕（移除 `StarButton` 的 `hidden lg:inline-flex`）。
+- **內容過濾與細節打磨 (`packages/backend/src/sources/podcast-relevance.ts`, `packages/backend/src/sources/podcast-sync.ts`, `packages/backend/src/publication/podcast.ts`, `apps/web/app/routes/item.tsx`, `apps/web/app/components/comments/Comments.tsx`, `apps/web/app/features/feed/parts.tsx`, `apps/web/app/components/ui/SourceAvatar.tsx`)**：
+  - 新增 `isTechAiRelevantPodcast()` AI／科技相關性過濾器，同步於 BigGo Podcast 寫入與 `/podcast/recommend` 讀取層攔截非科技／AI 節目（如餐飲訪談）。
+  - 文章頁在僅顯示摘要（無全文且非 X 貼文）時不重複渲染底部「閱讀原文」列，消除近距離重複按鈕。
+  - `Comments.tsx` 補上腳本載入錯誤與 10 秒逾時偵測，逾時或無法連線時顯示提示與「重新載入討論」按鈕，不再永久卡在 `Loading comments`。
+  - `MediaThumbs` 與 `SourceAvatar` 過濾無效或 `"null"` 圖片網址，避免渲染 `0×0` 的空 `<img>`。
+
+---
+
 ## [2026-12-20] — 修復繁體切換卡死 bug 與緊湊重設側邊欄
 
 - **修復無法切換繁體中文 (`apps/web/server.ts`, `apps/web/app/lib/i18n/context.tsx`, `apps/web/app/components/shell/LanguageSwitch.tsx`)**：

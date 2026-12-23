@@ -114,7 +114,12 @@ export function registerSite(app: FastifyInstance) {
   }));
 
   app.get("/api/site/meta", siteHandler(async (req, reply) => {
-    return sendJsonWithEtag(req, reply, { ...siteMeta(), turnstileSiteKey: config.turnstileSiteKey }, { etagPrefix: "meta", cacheControl: "public, max-age=60, s-maxage=60" });
+    return sendJsonWithEtag(
+      req,
+      reply,
+      { ...siteMeta(), turnstileSiteKey: config.turnstileSiteKey, askCompanionEnabled: config.askCompanionEnabled },
+      { etagPrefix: "meta", cacheControl: "public, max-age=60, s-maxage=60" }
+    );
   }));
 
   if (FEATURES.codexResetMonitor) registerCodexReset(app);

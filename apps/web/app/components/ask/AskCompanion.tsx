@@ -771,10 +771,10 @@ export function AskCompanion() {
           type="button"
           onClick={toggleCompanion}
           aria-label="打開 AI 伴隨問答"
-          className="fixed bottom-[calc(76px+var(--player-h,0px)+env(safe-area-inset-bottom))] right-4 z-40 flex items-center gap-2 rounded-full border border-accent/40 bg-accent px-4 py-2.5 text-accent-contrast shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-[transform,box-shadow] duration-200 lg:bottom-[calc(24px+var(--player-h,0px))] lg:right-6"
+          className="fixed bottom-[calc(76px+var(--player-h,0px)+env(safe-area-inset-bottom))] right-4 z-40 flex items-center gap-2 rounded-full border border-accent/40 bg-accent px-3.5 py-2 text-accent-contrast shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-[transform,box-shadow] duration-200 lg:bottom-[calc(20px+var(--player-h,0px))] lg:right-5"
         >
-          <Bot size={18} className="text-accent-contrast shrink-0" />
-          <span className="text-[13.5px] font-semibold tracking-wide hidden sm:inline">AI 伴隨問答</span>
+          <Bot size={17} className="text-accent-contrast shrink-0" />
+          <span className="text-[13px] font-semibold tracking-wide hidden sm:inline">AI 伴隨問答</span>
         </button>
       )}
 
