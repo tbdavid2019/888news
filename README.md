@@ -74,7 +74,7 @@
 
 ### 🤖 3. 智慧情報管線、高可用多節點 Reader 叢集與白話寫作
 - **六種信源相容**：支援 RSS / Atom、網頁列表 (Web List)、JSON API、X (Twitter)、微信公眾號及外部腳本推播。
-- **高可用三節點 Universal Reader 叢集**：整合 `https://2md.aiurl.tw`、`https://create360.ai` 與 `https://2md.glsoft.ai`，支援 Round-Robin 負載分流、**100–400ms 防驚群隨機抖動（Jitter）**、**45 秒寬裕渲染逾時**、毒藥網址隔離熔斷器與自動故障轉移；當 RSS 偵測到中／英文截斷標記或本地 Readability 抓取不足 1,500 字時，自動切換由叢集補抓完整內文再送交評分與寫作，同時支援免金鑰抓取 X 推文。
+- **高可用多節點 Universal Reader 叢集**：整合 `https://2md.glsoft.ai` 與 `https://create360.ai`，支援 Round-Robin 負載分流、**100–400ms 防驚群隨機抖動（Jitter）**、**45 秒寬裕渲染逾時**、毒藥網址隔離熔斷器與自動故障轉移；當 RSS 偵測到中／英文截斷標記或本地 Readability 抓取不足 1,500 字時，自動切換由叢集補抓完整內文再送交評分與寫作，同時支援免金鑰抓取 X 推文。
 - **「講給 10 歲小孩也聽得懂」白話寫作**：透過生活化白話提示詞重構，摒棄機器翻譯腔與論文流水帳，用「痛點 → 做法 → 關鍵例子與好處」寫出人人都讀得懂的導讀與推薦理由。
 
 ### 🔥 4. 事件歸組與真實熱點演算法
@@ -183,7 +183,7 @@ docker compose up -d --build
 | **`LLM_MODEL`** | 主要大模型名稱 | `gpt-4o-mini` / `deepseek-flash` 等 |
 | **`LLM_FALLBACK_1_*`** | 第一級容災大模型配置（BaseURL, Key, Model） | 選填，故障時自動切換 |
 | **`LLM_FALLBACK_2_*`** | 第二級容災大模型配置（BaseURL, Key, Model） | 選填，次級故障時切換 |
-| **`READER_BASE_URLS`** | 多節點 Universal Reader 叢集（逗號分隔） | `https://2md.aiurl.tw,https://create360.ai,https://2md.glsoft.ai` |
+| **`READER_BASE_URLS`** | 多節點 Universal Reader 叢集（逗號分隔） | `https://2md.glsoft.ai,https://create360.ai` |
 | **`READER_TIMEOUT_MS`** | Reader 單節點請求逾時毫秒（防無頭渲染中斷） | `45000`（45 秒） |
 | **`READER_COOLDOWN_MS`** | Reader 故障節點熔斷冷卻毫秒（另支援 HTTP 429 `Retry-After`） | `60000`（60 秒） |
 | **`TURNSTILE_ENABLED`** | 啟用 Cloudflare Turnstile 人機驗證與防偽防護 | `true` |

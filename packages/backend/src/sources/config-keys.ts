@@ -17,7 +17,7 @@ const KEYS: Record<SourceRow["kind"], string[]> = {
     "titlePaths", "summaryPaths", "summaryIsBody", "authorPaths", "publishedAtPath", "publishedAtUnit", "externalIdPath",
     "urlTemplate", "urlTemplateFallback", "rawDropKeys", "requireBoolean", "minNumeric",
   ],
-  // X accounts are mostly read in shards or via 2md.aiurl.tw.
+  // X accounts are mostly read in shards or via 2md.glsoft.ai.
   x_search: ["_aihot", "ingestNoiseFilter", "itemUrlPrefixRewrite", "query", "searchType", "handle"],
   mp_account: ["wxid", "ghid", "nickname"],
   external: [],

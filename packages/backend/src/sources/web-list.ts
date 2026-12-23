@@ -8,7 +8,7 @@ import { readPageAsMarkdown } from "../providers/reader.ts";
 import { FetchError, type Candidate, type SourceRow } from "./types.ts";
 
 const JINA_PREFIX = "https://r.jina.ai/";
-const TWOMD_PREFIX = "https://2md.aiurl.tw/";
+const TWOMD_PREFIX = "https://2md.glsoft.ai/";
 
 /** A time followed by its zone: "10:00Z", "10:00:00+08:00", "10:00:00 +0000", "10:00:00 GMT". */
 const EXPLICIT_ZONE = /\d{1,2}:\d{2}(?::\d{2}(?:\.\d+)?)?\s*(?:Z|[+-]\d{2}:?\d{2}|GMT|UTC)\b/i;

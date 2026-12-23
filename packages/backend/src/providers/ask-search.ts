@@ -26,7 +26,7 @@ export async function searchAskWeb(query: string): Promise<AskWebResult[]> {
   if (running >= 4) throw new Error("Search capacity exhausted");
   running++;
   try {
-    const rawBase = process.env.ASK_SEARCH_URL || process.env.URL2MD_BASE_URL || "https://2md.aiurl.tw";
+    const rawBase = process.env.ASK_SEARCH_URL || process.env.URL2MD_BASE_URL || "https://2md.glsoft.ai";
     const endpoint = rawBase.endsWith("/search") ? rawBase : `${rawBase.replace(/\/+$/, "")}/search`;
     const url = new URL(endpoint);
     url.searchParams.set("q", query);

@@ -4,9 +4,8 @@ import { credential } from "../config.ts";
 import { guardedFetch } from "../lib/http-fetch.ts";
 
 export const DEFAULT_READER_NODES: readonly string[] = [
-  "https://2md.aiurl.tw",
-  "https://create360.ai",
   "https://2md.glsoft.ai",
+  "https://create360.ai",
 ];
 
 const DEFAULT_TIMEOUT_MS = 45_000;

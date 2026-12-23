@@ -378,7 +378,7 @@ export function parseXSsrTimeline(html: string, handle: string, sourceName?: str
   return { timelineFound, candidates };
 }
 
-/** Crawls recent tweets from an X profile using 2md.aiurl.tw without requiring paid API keys. */
+/** Crawls recent tweets from an X profile using 2md.glsoft.ai without requiring paid API keys. */
 export async function fetchXVia2md(source: SourceRow): Promise<XFetch> {
   const handle = extractHandle(source);
   if (!handle) throw new FetchError(`無法從信源 ${source.id} 判斷 X / Twitter 帳號 handle`);
@@ -511,7 +511,7 @@ export async function fetchXVia2md(source: SourceRow): Promise<XFetch> {
   };
 }
 
-/** One account's own search (supports 2md.aiurl.tw zero-cost reader and SocialData API). */
+/** One account's own search (supports 2md.glsoft.ai zero-cost reader and SocialData API). */
 export async function fetchXSearch(source: SourceRow): Promise<XFetch> {
   const hasSocialDataKey = Boolean(credential("collectors", "SOCIALDATA_API_KEY"));
   if (!hasSocialDataKey) {
@@ -528,7 +528,7 @@ export async function fetchXSearch(source: SourceRow): Promise<XFetch> {
     });
     return { candidates: tweets.map(tweetToCandidate), ...read };
   } catch (err) {
-    console.warn(`[X Collector] SocialData unavailable or error, falling back to 2md.aiurl.tw:`, err);
+    console.warn(`[X Collector] SocialData unavailable or error, falling back to 2md.glsoft.ai:`, err);
     return fetchXVia2md(source);
   }
 }

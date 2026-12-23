@@ -43,17 +43,15 @@ describe("Reader Cluster Node Configuration", () => {
     resetReaderCluster();
   });
 
-  it("defaults to three specified cluster nodes", () => {
+  it("defaults to two specified cluster nodes", () => {
     assert.deepEqual(DEFAULT_READER_NODES, [
-      "https://2md.aiurl.tw",
-      "https://create360.ai",
       "https://2md.glsoft.ai",
+      "https://create360.ai",
     ]);
     const endpoints = getReaderEndpoints();
     assert.deepEqual(endpoints, [
-      "https://2md.aiurl.tw",
-      "https://create360.ai",
       "https://2md.glsoft.ai",
+      "https://create360.ai",
     ]);
   });
 
@@ -80,9 +78,8 @@ describe("Reader Cluster Node Configuration", () => {
     assert.deepEqual(getReaderEndpoints(), ["https://custom1.com", "https://custom2.com"]);
     setReaderEndpoints(null);
     assert.deepEqual(getReaderEndpoints(), [
-      "https://2md.aiurl.tw",
-      "https://create360.ai",
       "https://2md.glsoft.ai",
+      "https://create360.ai",
     ]);
   });
 

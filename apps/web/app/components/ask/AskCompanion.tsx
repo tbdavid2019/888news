@@ -941,7 +941,7 @@ export function AskCompanion() {
                   <span className="text-[12px] text-ink-3">API Base URL</span>
                   <input
                     className={inputClass}
-                    placeholder="https://llm.aiurl.tw/v1"
+                    placeholder="https://llm.glsoft.ai/v1"
                     value={baseUrl}
                     onChange={(e) => setBaseUrl(e.target.value)}
                   />

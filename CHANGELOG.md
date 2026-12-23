@@ -2,6 +2,13 @@
 
 本專案遵循語意化版本（Semantic Versioning）與時序更新原則，記錄所有架構升級、功能迭代、UI/UX 優化與 Bug 修復。
 
+## [2026-12-23] — 徹底移除已停用之 `aiurl.tw` 網域並切換至 `llm.glsoft.ai/v1` / `2md.glsoft.ai`
+
+- **問答預設端點更新 (`packages/backend/src/config.ts`, `apps/web/app/components/ask/AskCompanion.tsx`, `.env.example`)**：將 `DEFAULT_ASK_BASE_URL` 預設值與前端自訂端點提示由 `https://llm.aiurl.tw/v1` 全面切換為 `https://llm.glsoft.ai/v1`。
+- **Universal Reader 與搜尋預設節點清理 (`packages/backend/src/providers/reader.ts`, `packages/backend/src/providers/ask-search.ts`, `packages/backend/src/sources/web-list.ts`, `packages/backend/src/sources/x.ts`, `packages/backend/src/sources/config-keys.ts`, `.env.example`, `README.md`, `openspec/specs/dynamic-scraper-reader/spec.md`, `tests/reader-cluster.test.ts`)**：自預設節點清單與檔案註解徹底移除 `2md.aiurl.tw`，統一改以 `https://2md.glsoft.ai` 與 `https://create360.ai` 為主。
+
+---
+
 ## [2026-12-23] — 修復 AI 伴隨助手門檻、預設繁中與簡繁混用、桌機版排版及內容過濾細節
 
 - **AI 伴隨問答依環境設定自動顯隱與避讓 (`packages/backend/src/config.ts`, `apps/api/src/routes/site.ts`, `apps/web/app/root.tsx`, `apps/web/app/routes/item.tsx`, `apps/web/app/routes/story.tsx`, `apps/web/app/components/ask/AskCompanion.tsx`)**：
