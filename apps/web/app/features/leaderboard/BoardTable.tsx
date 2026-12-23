@@ -3,7 +3,8 @@ import { Link, useNavigate } from "react-router";
 import type { LbBoardEntry } from "@888news/contracts/leaderboard";
 import { SITE } from "@888news/industry/site";
 import { BrandMark } from "./BrandMark";
-import { formatPrice, formatRequestsCount, formatTokensVolume, getPriceValue, modelHref, noOfficialApi, score, type LbCurrency } from "./format";
+import { PriceFlow } from "./PriceFlow";
+import { formatRequestsCount, formatTokensVolume, getPriceValue, modelHref, noOfficialApi, score, type LbCurrency } from "./format";
 import { monthDay } from "../../lib/format";
 import { IconChevronDown } from "../../components/icons";
 
@@ -115,7 +116,7 @@ export function BoardTable({ entries, board, sort, dir, onSort, onSortSheet, cur
     if (!e.price) return <span className="text-[12px] text-ink-4">待核驗</span>;
     if (noOfficialApi(e.price)) return <span className="text-[12px] text-ink-4" title={e.price.note ?? undefined}>無官方價</span>;
     const v = getPriceValue(e.price, field, currency);
-    return v == null ? <span className="text-ink-4">—</span> : formatPrice(v, currency);
+    return <PriceFlow value={v} currency={currency} />;
   };
 
   // Fixed column widths: filtering swaps the rows, and content-sized columns would jump (on phones the

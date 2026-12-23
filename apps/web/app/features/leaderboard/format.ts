@@ -3,6 +3,35 @@ import { beijingDate, beijingTime } from "@888news/contracts/time";
 
 export type LbCurrency = "TWD" | "USD";
 
+export interface PriceFlowSpec {
+  value: number;
+  prefix: string;
+  format: {
+    minimumFractionDigits?: number;
+    maximumFractionDigits?: number;
+  };
+}
+
+/** Numeric value + Intl format options that match `formatPrice` for `<NumberFlow>`. */
+export function priceFlowSpec(v: number, currency: LbCurrency = "TWD"): PriceFlowSpec {
+  if (currency === "USD") {
+    if (v >= 0.01) {
+      return { value: v, prefix: "$", format: { minimumFractionDigits: 2, maximumFractionDigits: 2 } };
+    }
+    return { value: Number(v.toPrecision(3)), prefix: "$", format: { maximumFractionDigits: 6 } };
+  }
+  if (v >= 100) {
+    return { value: Math.round(v), prefix: "NT$", format: { maximumFractionDigits: 0 } };
+  }
+  if (v >= 10) {
+    return { value: v, prefix: "NT$", format: { minimumFractionDigits: 1, maximumFractionDigits: 1 } };
+  }
+  if (v >= 0.1) {
+    return { value: v, prefix: "NT$", format: { minimumFractionDigits: 2, maximumFractionDigits: 2 } };
+  }
+  return { value: Number(v.toPrecision(3)), prefix: "NT$", format: { maximumFractionDigits: 6 } };
+}
+
 export function formatPrice(v: number | null | undefined, currency: LbCurrency = "TWD"): string {
   if (v == null || !Number.isFinite(v) || v < 0) return "—";
   if (v === 0) return "免費";

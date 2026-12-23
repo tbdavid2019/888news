@@ -1,3 +1,4 @@
+import { NumberFlowGroup } from "@number-flow/react";
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useLoaderData, useSearchParams } from "react-router";
 import { Collapse } from "../components/ui/Presence";
@@ -10,7 +11,8 @@ import { edgeTtl, loadOr404 } from "../lib/api.server";
 import { monthDay } from "../lib/format";
 import { breadcrumbLd, pageMeta, siteUrl, titled } from "../lib/seo";
 import { BrandMark } from "../features/leaderboard/BrandMark";
-import { boardHref, formatPrice, formatRequestsCount, formatTokensVolume, getPriceValue, listPrice, noOfficialApi, pctFixed, score, shortStamp, tokensWan, type LbCurrency } from "../features/leaderboard/format";
+import { PriceFlow } from "../features/leaderboard/PriceFlow";
+import { boardHref, formatRequestsCount, formatTokensVolume, getPriceValue, listPrice, noOfficialApi, pctFixed, score, shortStamp, tokensWan, type LbCurrency } from "../features/leaderboard/format";
 import { IconArrowLeft, IconArrowRight, IconArrowUpRight, IconChevronDown, IconExternal } from "../components/icons";
 import { PhoneBar } from "../components/shell/PhoneBar";
 import type { Screen } from "../components/shell/screens";
@@ -329,7 +331,9 @@ export default function LeaderboardModelPage() {
               <span className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
                 {noOfficialApi(price) && <span>{price.note ?? "廠商未提供付費 API"}</span>}
                 {getPriceValue(price, "cached", currency) !== null && (
-                  <span className="num">快取 {formatPrice(getPriceValue(price, "cached", currency), currency)}</span>
+                  <span className="num">
+                    快取 <PriceFlow value={getPriceValue(price, "cached", currency)} currency={currency} />
+                  </span>
                 )}
                 {price.currency === "USD" && !noOfficialApi(price) && currency === "TWD" && (
                   <span className="num text-ink-4">
@@ -360,7 +364,13 @@ export default function LeaderboardModelPage() {
           }
         >
           {price && !noOfficialApi(price) ? (
-            `${formatPrice(getPriceValue(price, "input", currency), currency)} / ${formatPrice(getPriceValue(price, "output", currency), currency)}`
+            <NumberFlowGroup>
+              <span className="inline-flex flex-wrap items-baseline gap-x-1.5">
+                <PriceFlow value={getPriceValue(price, "input", currency)} currency={currency} />
+                <span className="text-ink-4">/</span>
+                <PriceFlow value={getPriceValue(price, "output", currency)} currency={currency} />
+              </span>
+            </NumberFlowGroup>
           ) : (
             <span className="font-sans text-[15px] font-normal text-ink-4">{price ? "無官方價" : "待核實"}</span>
           )}

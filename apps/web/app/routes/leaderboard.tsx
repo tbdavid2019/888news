@@ -1,3 +1,4 @@
+import NumberFlow from "@number-flow/react";
 import { Link, data, useLoaderData } from "react-router";
 import { useEffect, useState } from "react";
 import type { Route } from "./+types/leaderboard";
@@ -98,7 +99,9 @@ export default function LeaderboardPage() {
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3 lg:px-[22px]">
           <h2 id="lb-board-title" className="text-[16px] font-bold text-ink">
             {board.key === "overall" ? "綜合榜" : `${board.name}榜`}
-            <span className="mono ml-2 text-[11px] font-normal tracking-wide text-ink-4">{`${shown.length} 個模型`}</span>
+            <span className="mono ml-2 text-[11px] font-normal tracking-wide text-ink-4">
+              <NumberFlow value={shown.length} suffix=" 個模型" />
+            </span>
           </h2>
           <div role="group" aria-label="篩選模型與幣別" className="hidden items-center gap-2 lg:flex">
             {filtered && (
@@ -153,7 +156,7 @@ export default function LeaderboardPage() {
             >
               <IconFilter size={16} />
               篩選
-              {filtered && <span className="num">{Number(domestic) + Number(openWeights)}</span>}
+              {filtered && <NumberFlow value={Number(domestic) + Number(openWeights)} className="num" />}
             </button>
           </div>
         </div>

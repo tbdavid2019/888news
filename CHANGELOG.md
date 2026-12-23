@@ -2,6 +2,14 @@
 
 本專案遵循語意化版本（Semantic Versioning）與時序更新原則，記錄所有架構升級、功能迭代、UI/UX 優化與 Bug 修復。
 
+## [2026-12-23] — 模型榜與重設監控接入 `NumberFlow` 數字滾動過渡
+
+- **模型榜與模型詳情頁 (`apps/web/app/features/leaderboard/PriceFlow.tsx`, `format.ts`, `BoardTable.tsx`, `leaderboard.tsx`, `leaderboard-model.tsx`)**：
+  - 引入 `@number-flow/react` 並實作 `priceFlowSpec` 與共用 `<PriceFlow>` 元件（保留原本 `TWD`/`USD` 小數位與「免費」「—」「無官方價」邏輯，並補齊單元測試驗證格式一致）。
+  - 切換「新台幣 (TWD) ↔ 美元 (USD)」時，榜單三欄價格（快取／輸入／輸出）與模型詳情頁 API 價格（透過 `NumberFlowGroup` 同步對齊）以平滑數字滾動過渡；切換中國模型／開源模型篩選時，模型數與手機版篩選計數同步滾動更新。
+- **重設監控頁 (`apps/web/app/routes/codex-reset.tsx`)**：
+  - `StatsStrip` 的「近 90 天額度重設」「近 90 天發重設卡」「通常間隔」接入 `<NumberFlow>`，在切換 Codex / Antigravity / Claude / Grok 平台或 60 秒輪詢資料更新時原地平滑滾動。
+
 ## [2026-12-23] — 桌機版標頭空間緊湊化、Podcast 對齊全站版型與懸浮 AI 按鈕收斂
 
 - **精選與全部動態首屏抬升 (`apps/web/app/routes/home.tsx`, `apps/web/app/routes/all.tsx`)**：

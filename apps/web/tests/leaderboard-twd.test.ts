@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { formatPrice, formatRequestsCount, formatTokensVolume, getPriceValue, listPrice, yuan } from "../app/features/leaderboard/format.ts";
+import { formatPrice, formatRequestsCount, formatTokensVolume, getPriceValue, listPrice, priceFlowSpec, yuan } from "../app/features/leaderboard/format.ts";
 import type { LbPrice } from "@888news/contracts/leaderboard";
 
 test("formatPrice formats prices in TWD with NT$ prefix and USD with $ prefix", () => {
@@ -28,6 +28,25 @@ test("formatPrice formats prices in TWD with NT$ prefix and USD with $ prefix", 
   assert.equal(yuan(0), "免費");
   assert.ok(!yuan(100).includes("¥"));
   assert.ok(!yuan(100).includes("元"));
+});
+
+test("priceFlowSpec produces the same formatted strings as formatPrice", () => {
+  const cases: Array<[number, "TWD" | "USD"]> = [
+    [0.0015, "USD"],
+    [0.15, "USD"],
+    [1, "USD"],
+    [15.5, "USD"],
+    [0.015, "TWD"],
+    [0.5, "TWD"],
+    [31.5, "TWD"],
+    [100, "TWD"],
+    [1234.6, "TWD"],
+  ];
+  for (const [v, currency] of cases) {
+    const spec = priceFlowSpec(v, currency);
+    const rendered = `${spec.prefix}${new Intl.NumberFormat("en-US", spec.format).format(spec.value)}`;
+    assert.equal(rendered, formatPrice(v, currency));
+  }
 });
 
 test("getPriceValue calculates values correctly across TWD and USD", () => {
