@@ -27,7 +27,7 @@
         "OpenAI",
         "entity:openai"
       ],
-      "definition": "OpenAI 的全部動態：GPT 系列模型、ChatGPT、Codex 與 Sora 產品、公司戰略與人事的持續追蹤。",
+      "definition": "OpenAI 的全部動態：GPT-6 等系列模型、ChatGPT、Codex 與 Sora 產品、公司戰略與人事的持續追蹤。",
       "related": [
         "anthropic",
         "google",
@@ -43,7 +43,7 @@
         "Anthropic",
         "entity:anthropic"
       ],
-      "definition": "Anthropic 的全部動態：Claude 系列模型、Claude Code、安全研究路線與公司進展的持續追蹤。",
+      "definition": "Anthropic 的全部動態：Claude 系列模型、Claude Code、Claude 3D Builds、安全研究路線與公司進展的持續追蹤。",
       "related": [
         "openai",
         "google",
@@ -236,7 +236,7 @@
         "Intel",
         "entity:intel"
       ],
-      "definition": "英特爾的先進製程與運算版圖：18A 晶圓代工、Xeon 伺服器、Gaudi AI 加速卡與晶片製造競爭動態。",
+      "definition": "英特爾的先進製程與運算版圖：18A 晶圓代工、Xeon 伺服器、Gaudi 與 Crescent Island AI 加速卡與晶片製造競爭動態。",
       "related": [
         "amd",
         "tsmc",
@@ -409,6 +409,23 @@
       ]
     },
     {
+      "slug": "github",
+      "name": "GitHub",
+      "group": "company",
+      "entityId": "github",
+      "tags": [
+        "GitHub",
+        "entity:github"
+      ],
+      "definition": "GitHub 開發者平台與 AI 工程生態：GitHub Copilot、GitHub Actions、GitHub Models／Spark 與開源協作動態。",
+      "related": [
+        "microsoft",
+        "coding",
+        "open-source",
+        "dev-tools"
+      ]
+    },
+    {
       "slug": "cursor",
       "name": "Cursor",
       "group": "company",
@@ -517,7 +534,7 @@
       "tags": [
         "視訊/影片"
       ],
-      "definition": "AI 影片生成與世界模擬：Veo、Sora、Kling、Muse Video 2 等影音生成模型、導演控制與影視創作變革。",
+      "definition": "AI 影片生成與世界模擬：Veo、Sora、Seedance、Kling、Muse Video 2 等影音生成模型、導演控制與影視創作變革。",
       "related": [
         "image-gen",
         "multimodal",
@@ -560,7 +577,7 @@
       "tags": [
         "邊緣端/裝置端"
       ],
-      "definition": "跑在手機、電腦與邊緣裝置上的 AI：小型模型、本機推理與裝置端晶片的進展。",
+      "definition": "跑在手機、電腦與邊緣裝置上的 AI：小型模型、Ollama 本機推理與裝置端晶片的進展。",
       "related": [
         "apple",
         "engineering",
@@ -580,6 +597,7 @@
       "related": [
         "model-releases",
         "hugging-face",
+        "github",
         "coding"
       ]
     },
@@ -590,7 +608,7 @@
       "tags": [
         "部署/工程"
       ],
-      "definition": "把模型跑起來的工程實作：推理最佳化、視訊記憶體與成本、Serving 架構與基礎設施選型。",
+      "definition": "把模型跑起來的工程實作：vLLM、SGLang 等推理最佳化、視訊記憶體與成本、Serving 架構與基礎設施選型。",
       "related": [
         "open-source",
         "data-training",

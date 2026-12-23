@@ -110,6 +110,7 @@ export const TAG_SYNONYMS: Readonly<Record<string, string>> = {
   // 數位權益與開放網路
   "数字权益": "數位權益", "數位權利": "數位權益", "数字权利": "數位權益", "隐私": "數位權益", "隱私": "數位權益", "privacy": "數位權益", "反垄断": "數位權益", "反壟斷": "數位權益", "开放网络": "數位權益", "開放網路": "數位權益", "开源许可": "數位權益", "開源授權": "數位權益", "自由软件": "數位權益", "自由軟體": "數位權益", "版权": "數位權益", "版權": "數位權益",
   // 通用工具與媒體
+  "vllm": "部署/工程", "sglang": "部署/工程", "ollama": "邊緣端/裝置端",
   "非ai": "非AI/通用工具", "non-ai": "非AI/通用工具", "通用工具": "非AI/通用工具", "工程工具": "非AI/通用工具",
   "devops": "非AI/通用工具",
   "媒体": "媒體", "个人": "個人", "周刊": "週刊",
@@ -187,7 +188,7 @@ export const ENTITIES: Record<string, EntityDefinition> = {
   intel: {
     name: "Intel",
     displayTag: "Intel",
-    aliases: ["Intel", "英特爾", "英特尔", "Xeon", "Gaudi", "Intel Foundry", "18A"],
+    aliases: ["Intel", "英特爾", "英特尔", "Xeon", "Gaudi", "Crescent Island", "Intel Foundry", "18A"],
     ticker: { symbol: "INTC", exchange: "NASDAQ", shortName: "Intel" },
   },
   apple: {
@@ -240,6 +241,7 @@ export const ENTITIES: Record<string, EntityDefinition> = {
     ticker: { symbol: "PDD", exchange: "NASDAQ", shortName: "拼多多" },
   },
   "hugging-face": { name: "Hugging Face", displayTag: "Hugging Face", aliases: ["Hugging Face"] },
+  github: { name: "GitHub", displayTag: "GitHub", aliases: ["GitHub", "GitHub Copilot", "GitHub Actions", "GitHub Models", "GitHub Spark"] },
   cursor: { name: "Cursor", displayTag: null, aliases: ["Cursor", "Anysphere"] },
   openrouter: { name: "OpenRouter", displayTag: null, aliases: ["OpenRouter"] },
 };
@@ -249,28 +251,29 @@ export const ENTITIES: Record<string, EntityDefinition> = {
  * 行业没有这个问题时可以留空数组。
  */
 export const IDENTITY_LEXICON: ReadonlyArray<{ id: string; name: string; patterns: RegExp[] }> = [
-  { id: "openai", name: "OpenAI", patterns: [/openai|chatgpt|\bgpt-?[o\d]|\bsora\b|\bcodex\b/i] },
+  { id: "openai", name: "OpenAI", patterns: [/openai|chatgpt|\bgpt-?(?:[o\d]|ada)\b|\bsora\b|\bcodex\b/i] },
   { id: "anthropic", name: "Anthropic", patterns: [/anthropic|\bclaude\b/i, /\b(?:opus|sonnet|haiku)\s*\d+(?:[.\-]\d+)*\b/i, /\bfable\s*\d+(?:[.\-]\d+)*\b|\bmythos\b/i] },
   { id: "google", name: "Google / Gemini", patterns: [/google|deepmind|\bgemini\b|\bgemma\b|notebooklm|\bveo\s?\d|\bAlphaFold\b|\bAMIE\b/i] },
   { id: "deepseek", name: "DeepSeek", patterns: [/deepseek|深度求索/i] },
   { id: "xai", name: "xAI / Grok", patterns: [/\bxai\b|\bgrok\b/i] },
   { id: "meta", name: "Meta / Muse", patterns: [/\bMeta\b/, /\bmeta\s?ai\b|\bmuse\s?(?:spark|wonder|glimmer|ember|code|image|video|realtime|charm|ai)\b|\bmuse\.ai\b|\bllama\b/i] },
   { id: "microsoft", name: "Microsoft / Copilot", patterns: [/microsoft|copilot|微軟|微软/i] },
-  { id: "nvidia", name: "NVIDIA", patterns: [/nvidia|輝達|英偉達|英伟达|\bnemotron\b|\bnemo\b|\bblackwell\b|\brubin(?:\s+ultra)?\b|\bcuda\b/i] },
+  { id: "nvidia", name: "NVIDIA", patterns: [/nvidia|輝達|英偉達|英伟达|\bnemotron\b|\bnemo\b|\bblackwell\b|\brubin(?:\s+ultra)?\b|\bcuda\b|\bopenshell\b/i] },
   { id: "amd", name: "AMD", patterns: [/\bamd\b|\bryzen\b|\bepyc\b|\binstinct\b|\brocm\b|超微/i] },
-  { id: "intel", name: "Intel", patterns: [/\bintel\b|英特爾|英特尔|\bxeon\b|\bgaudi\b/i] },
+  { id: "intel", name: "Intel", patterns: [/\bintel\b|英特爾|英特尔|\bxeon\b|\bgaudi\b|\bcrescent\s+island\b/i] },
   { id: "cloudflare", name: "Cloudflare", patterns: [/cloudflare/i] },
   { id: "vercel", name: "Vercel", patterns: [/\bvercel\b/i] },
   { id: "spacex", name: "SpaceX", patterns: [/spacex|starlink|星鏈|星链|星艦|星舰|\bstarship\b/i] },
   { id: "qwen", name: "千問 Qwen", patterns: [/\bqwen|通義|通义|千問|千问/i] },
   { id: "hugging-face", name: "Hugging Face", patterns: [/hugging\s?face/i] },
+  { id: "github", name: "GitHub", patterns: [/github/i] },
   { id: "cursor", name: "Cursor", patterns: [/\bCursor\b/] },
   { id: "kimi", name: "Kimi / 月之暗面", patterns: [/\bkimi\b|月之暗面|\bmoonshot\s?ai\b/i] },
   { id: "openrouter", name: "OpenRouter", patterns: [/openrouter/i] },
   { id: "minimax", name: "MiniMax", patterns: [/minimax/i] },
   { id: "zhipu", name: "智譜 GLM", patterns: [/智譜|智谱|\bglm-?[4-9]|\bz\.ai\b/i] },
   { id: "hunyuan", name: "騰訊混元", patterns: [/混元|hunyuan|騰訊|腾讯/i] },
-  { id: "doubao", name: "字節豆包", patterns: [/豆包|doubao|字節跳動|字节跳动|bytedance/i] },
+  { id: "doubao", name: "字節豆包", patterns: [/豆包|doubao|字節跳動|字节跳动|bytedance|seedance|seedream|seededit|即夢|即梦/i] },
   { id: "mistral", name: "Mistral", patterns: [/mistral|mixtral|magistral|devstral|codestral/i] },
   { id: "perplexity", name: "Perplexity", patterns: [/\bPerplexity\b/] },
   { id: "runway", name: "Runway", patterns: [/\brunway\b/i] },
@@ -307,6 +310,7 @@ export const PUBLISHER_DOMAINS: ReadonlyArray<{ entityId: string; domains: reado
   { entityId: "perplexity", domains: ["perplexity.ai"] },
   { entityId: "elevenlabs", domains: ["elevenlabs.io"] },
   { entityId: "qwen", domains: ["qwen.ai"] },
+  { entityId: "github", domains: ["github.blog"] },
   { entityId: "cursor", domains: ["cursor.com"] },
   { entityId: "openrouter", domains: ["openrouter.ai"] },
 ];

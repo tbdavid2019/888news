@@ -122,6 +122,12 @@ const BACKFILL_RULES: BackfillRule[] = [
     regex: "\\beleven\\s?labs\\b",
     description: "ElevenLabs AI 語音與音訊動態",
   },
+  {
+    tag: "entity:github",
+    slug: "github",
+    regex: "\\b(github\\s+(copilot|actions|models|spark|enterprise|advanced\\s+security|cli|desktop|sponsors|pages)|github\\.blog)\\b",
+    description: "GitHub Copilot、Actions 與平台生態動態",
+  },
 ];
 
 async function main() {

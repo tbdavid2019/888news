@@ -2,6 +2,16 @@
 
 本專案遵循語意化版本（Semantic Versioning）與時序更新原則，記錄所有架構升級、功能迭代、UI/UX 優化與 Bug 修復。
 
+## [2026-12-23] — 每週主題與熱詞巡檢：補齊 GitHub 主題並更新 2026 年底模型／產品詞典
+
+- **新增高聲量主題 `GitHub` (`industry/topics.json`, `industry/taxonomy.ts`, `scripts/backfill-topic-tags.ts`)**：
+  - 盤點 `/api/site/topics` 與 `/api/site/pool` 發現站內已累積 745 篇 `GitHub` 標籤文章（含 132 篇 `GitHub Actions` 與 69 篇 `GitHub Copilot`），補齊 `github` 主題頁（`entity:github`）、`ENTITIES.github`、`IDENTITY_LEXICON`、`PUBLISHER_DOMAINS`（`github.blog`）與歷史回填規則（總主題數達 62 個）。
+- **對齊 2026 年底最新旗艦模型與產品熱詞 (`industry/topics.json`, `industry/taxonomy.ts`)**：
+  - 更新 `OpenAI`（GPT-6、GPT-Ada）、`Anthropic`（Claude 5.6、Claude 3D Builds）、`Intel`（Crescent Island AI GPU）、`NVIDIA`（OpenShell）、`字節跳動`（Seedance / Seedream / 即夢）的身份詞典與主題介紹。
+  - 於 `video` 主題補充 `Seedance`，於 `engineering` 補充 `vLLM` / `SGLang`，於 `on-device` 補充 `Ollama` 並補齊對應同義詞正規化。
+- **主題健康度檢討**：
+  - 既有 9 個今日新上線主題（`amd`、`intel`、`cloudflare`、`vercel`、`mistral`、`perplexity`、`elevenlabs`、`memory`、`datacenter`）尚待正式機執行 `backfill-topic-tags.ts`，`indie-dev` 近 30 天仍有活動（`recent=1`），均予以保留不誤刪。
+
 ## [2026-12-23] — 升級 `NumberFlow` 機械連續滾動、進場動畫與手機版模型榜價格列
 
 - **共用動畫元件 (`apps/web/app/components/ui/AnimatedNumber.tsx`, `apps/web/app/features/leaderboard/PriceFlow.tsx`)**：
