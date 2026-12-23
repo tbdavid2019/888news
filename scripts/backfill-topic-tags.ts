@@ -80,6 +80,48 @@ const BACKFILL_RULES: BackfillRule[] = [
     regex: "\\b(mistral|mixtral|magistral|devstral|codestral)\\b",
     description: "Mistral AI 模型與動態",
   },
+  {
+    tag: "資料中心/電力",
+    slug: "datacenter",
+    regex: "\\b(data\\s?center|neocloud|co-?packaged optics|cpo|liquid cooling|smr|nuclear power)\\b|資料中心|數據中心|算力中心|核電|核能|電網|液冷|矽光子|共封裝光學",
+    description: "AI 資料中心、電力、液冷與矽光子",
+  },
+  {
+    tag: "entity:intel",
+    slug: "intel",
+    regex: "\\b(intel|xeon|gaudi|18a)\\b|英特爾",
+    description: "Intel 晶圓代工與處理器動態",
+  },
+  {
+    tag: "entity:cloudflare",
+    slug: "cloudflare",
+    regex: "\\bcloudflare\\b",
+    description: "Cloudflare 邊緣網路、Workers 與資安",
+  },
+  {
+    tag: "entity:vercel",
+    slug: "vercel",
+    regex: "\\b(vercel|next\\.js)\\b",
+    description: "Vercel 與 Next.js / AI SDK",
+  },
+  {
+    tag: "entity:spacex",
+    slug: "spacex",
+    regex: "\\b(spacex|starship|starlink)\\b|星艦|星鏈",
+    description: "SpaceX 與 Starlink 航太動態",
+  },
+  {
+    tag: "entity:perplexity",
+    slug: "perplexity",
+    regex: "\\bperplexity\\b",
+    description: "Perplexity AI 搜尋動態",
+  },
+  {
+    tag: "entity:elevenlabs",
+    slug: "elevenlabs",
+    regex: "\\beleven\\s?labs\\b",
+    description: "ElevenLabs AI 語音與音訊動態",
+  },
 ];
 
 async function main() {

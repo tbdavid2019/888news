@@ -221,9 +221,27 @@
       "definition": "AMD 的 AI 晶片與運算生態：Instinct 加速卡、EPYC 伺服器處理器、Ryzen AI 與 ROCm 軟體堆疊動態。",
       "related": [
         "nvidia",
+        "intel",
         "tsmc",
         "hardware",
         "memory"
+      ]
+    },
+    {
+      "slug": "intel",
+      "name": "Intel 英特爾",
+      "group": "company",
+      "entityId": "intel",
+      "tags": [
+        "Intel",
+        "entity:intel"
+      ],
+      "definition": "英特爾的先進製程與運算版圖：18A 晶圓代工、Xeon 伺服器、Gaudi AI 加速卡與晶片製造競爭動態。",
+      "related": [
+        "amd",
+        "tsmc",
+        "hardware",
+        "datacenter"
       ]
     },
     {
@@ -254,6 +272,7 @@
       "definition": "亞馬遜與 AWS 的雲端及 AI 佈局：Bedrock、自研晶片 Trainium/Inferentia、Nova 模型與企業基礎設施。",
       "related": [
         "anthropic",
+        "datacenter",
         "engineering",
         "systems"
       ]
@@ -271,8 +290,58 @@
       "related": [
         "nvidia",
         "amd",
+        "intel",
         "hardware",
         "memory"
+      ]
+    },
+    {
+      "slug": "cloudflare",
+      "name": "Cloudflare",
+      "group": "company",
+      "entityId": "cloudflare",
+      "tags": [
+        "Cloudflare",
+        "entity:cloudflare"
+      ],
+      "definition": "Cloudflare 邊緣網路與 AI 平台：Workers、AI Gateway、網站防護、網路資安與開放網路基礎設施動態。",
+      "related": [
+        "infosec",
+        "systems",
+        "engineering",
+        "vercel"
+      ]
+    },
+    {
+      "slug": "vercel",
+      "name": "Vercel / Next.js",
+      "group": "company",
+      "entityId": "vercel",
+      "tags": [
+        "Vercel",
+        "entity:vercel"
+      ],
+      "definition": "Vercel 開發者雲與 AI 工具鏈：Next.js、AI SDK、v0 與全端 AI 應用部署生態動態。",
+      "related": [
+        "coding",
+        "dev-tools",
+        "cloudflare"
+      ]
+    },
+    {
+      "slug": "spacex",
+      "name": "SpaceX / Starlink",
+      "group": "company",
+      "entityId": "spacex",
+      "tags": [
+        "SpaceX",
+        "entity:spacex"
+      ],
+      "definition": "SpaceX 與星鏈的航太硬科技：星艦 Starship 試飛回收、Starlink 衛星網路與商業太空發射進展。",
+      "related": [
+        "science",
+        "xai",
+        "hardware"
       ]
     },
     {
@@ -289,6 +358,38 @@
         "open-source",
         "coding",
         "model-releases"
+      ]
+    },
+    {
+      "slug": "perplexity",
+      "name": "Perplexity",
+      "group": "company",
+      "entityId": "perplexity",
+      "tags": [
+        "Perplexity",
+        "entity:perplexity"
+      ],
+      "definition": "AI 搜尋引擎代表 Perplexity 動態：Sonar 搜尋模型、Deep Research、AI 瀏覽器與商業化進展。",
+      "related": [
+        "search",
+        "rag",
+        "product-updates"
+      ]
+    },
+    {
+      "slug": "elevenlabs",
+      "name": "ElevenLabs",
+      "group": "company",
+      "entityId": "elevenlabs",
+      "tags": [
+        "ElevenLabs",
+        "entity:elevenlabs"
+      ],
+      "definition": "AI 語音與音訊領頭羊 ElevenLabs 動態：即時對話語音代理、多語系配音、音樂與音訊生成技術。",
+      "related": [
+        "voice",
+        "multimodal",
+        "product-updates"
       ]
     },
     {
@@ -344,35 +445,37 @@
       "tags": [
         "Agent"
       ],
-      "definition": "讓模型自主規劃、呼叫工具、完成多步任務的技術方向——從 Claude Code、Manus 到各家 Agent 框架與評測基準的全部動態。",
+      "definition": "Agentic AI 與上下文工程：從 Claude Code、Codex、Meta Muse、OpenClaw 到平行多代理（Parallel Agents）、Agent Memory 與 Harness Engineering 實戰。",
       "related": [
         "mcp",
         "coding",
-        "reasoning"
+        "reasoning",
+        "meta"
       ]
     },
     {
       "slug": "coding",
-      "name": "AI 程式開發",
+      "name": "AI 程式開發與 Vibe Coding",
       "group": "field",
       "tags": [
         "程式開發"
       ],
-      "definition": "AI 寫程式的一切：寫程式助手、Vibe Coding、程式碼模型評測與開發工作流程變革。",
+      "definition": "AI 寫程式與自主軟體工程：Claude Code、Codex、Cursor、Windsurf、Muse Code、Vibe Coding 與開發工作流程變革。",
       "related": [
         "agent",
         "cursor",
+        "vercel",
         "tutorials"
       ]
     },
     {
       "slug": "reasoning",
-      "name": "推理能力",
+      "name": "推理與測試期運算",
       "group": "field",
       "tags": [
         "推理"
       ],
-      "definition": "模型推理能力的進展：思維鏈、推理模型、數學與邏輯基準的突破與爭議。",
+      "definition": "模型深度推理與 Test-Time Compute：思維鏈、Reasoning Effort 分級、多代理平行思考與數學邏輯基準突破。",
       "related": [
         "papers",
         "model-releases",
@@ -386,7 +489,7 @@
       "tags": [
         "多模態"
       ],
-      "definition": "文字之外的能力：視覺理解、圖文混合、語音與影片輸入輸出的模型與產品進展。",
+      "definition": "文字之外的能力：原生多模態視覺理解、圖文混合、語音與影片輸入輸出的模型與產品進展。",
       "related": [
         "image-gen",
         "video",
@@ -400,7 +503,7 @@
       "tags": [
         "圖像生成"
       ],
-      "definition": "AI 繪圖的最前線：文字生成圖片模型迭代、影像編輯能力與創作工具生態的全部動態。",
+      "definition": "AI 繪圖與視覺創作前線：Nano Banana、Muse Image 2、Midjourney 等文字生圖與精準影像編輯生態動態。",
       "related": [
         "video",
         "multimodal",
@@ -414,11 +517,11 @@
       "tags": [
         "視訊/影片"
       ],
-      "definition": "AI 影片生成與理解：文字生成影片模型、影片編輯工具與影視創作變革的追蹤。",
+      "definition": "AI 影片生成與世界模擬：Veo、Sora、Kling、Muse Video 2 等影音生成模型、導演控制與影視創作變革。",
       "related": [
         "image-gen",
         "multimodal",
-        "voice"
+        "embodied"
       ]
     },
     {
@@ -428,23 +531,24 @@
       "tags": [
         "語音"
       ],
-      "definition": "AI 語音與音訊的進展：語音合成、即時對話、音樂生成與音訊理解的模型與產品。",
+      "definition": "AI 語音與音訊進展：ElevenLabs、Suno、即時低延遲語音代理、音樂生成與多語系音訊理解。",
       "related": [
+        "elevenlabs",
         "multimodal",
-        "video",
         "product-updates"
       ]
     },
     {
       "slug": "embodied",
-      "name": "具身智慧與機器人",
+      "name": "實體 AI、機器人與自駕",
       "group": "field",
       "tags": [
         "具身智能/機器人"
       ],
-      "definition": "AI 走進物理世界：人形機器人、具身基礎模型與真實環境操作能力的進展追蹤。",
+      "definition": "Physical AI 與世界模型（World Models）：人形機器人、具身基礎模型、Waymo / Tesla 自動駕駛與真實物理世界操作進展。",
       "related": [
         "nvidia",
+        "video",
         "multimodal",
         "papers"
       ]
@@ -523,15 +627,16 @@
     },
     {
       "slug": "infosec",
-      "name": "資訊安全與隱私",
+      "name": "資訊安全與 AI 攻防",
       "group": "field",
       "tags": [
         "資訊安全"
       ],
-      "definition": "全網資訊安全動態：重大 CVE 與零日漏洞（0-day）、RCE、記憶體安全、系統緊急修補、逆向工程、密碼學與數位隱私防護。",
+      "definition": "全網資安與 AI 攻防前線：零日漏洞（0-day）、AI 自動化漏洞挖掘、Prompt Injection、惡意 Agent Skills、供應鏈攻擊與隱私防護。",
       "related": [
+        "cloudflare",
         "systems",
-        "languages",
+        "mcp",
         "digital-rights"
       ]
     },
@@ -585,13 +690,14 @@
       "tags": [
         "硬體/半導體"
       ],
-      "definition": "運算晶片與實體硬體工程：GPU、TPU、CPU、RISC-V、ARM 架構、半導體製造與先進製程、嵌入式系統與單板電腦。",
+      "definition": "運算晶片與實體硬體工程：GPU、TPU、客製化 AI ASIC、CPU、RISC-V、ARM 架構、先進製程與 CoWoS 封裝動態。",
       "related": [
         "nvidia",
         "amd",
+        "intel",
         "tsmc",
         "memory",
-        "systems"
+        "datacenter"
       ]
     },
     {
@@ -604,9 +710,26 @@
       "definition": "AI 算力瓶頸與記憶體產業：HBM3E/HBM4 高頻寬記憶體、DRAM/DDR5、CXL 記憶體擴展，以及 SK hynix、Micron、三星供應鏈動態。",
       "related": [
         "hardware",
+        "datacenter",
         "nvidia",
         "amd",
         "tsmc"
+      ]
+    },
+    {
+      "slug": "datacenter",
+      "name": "AI 資料中心與電力",
+      "group": "field",
+      "tags": [
+        "資料中心/電力"
+      ],
+      "definition": "AI 工廠與算力基礎設施：超大規模資料中心、Neocloud、核能與電網供電、液冷散熱、矽光子（CPO）與光互連進展。",
+      "related": [
+        "hardware",
+        "memory",
+        "nvidia",
+        "amazon",
+        "engineering"
       ]
     },
     {
@@ -630,23 +753,25 @@
       "tags": [
         "前沿科學"
       ],
-      "definition": "基礎科學與深度技術突破：生物醫學、量子計算、能源與資料中心電網、航太工程與應用數學。",
+      "definition": "基礎科學與深度技術突破：AI for Science、生物醫學、量子計算、核融合能源、航太工程與應用數學。",
       "related": [
+        "spacex",
         "papers",
         "hardware"
       ]
     },
     {
       "slug": "mcp",
-      "name": "MCP 與工具呼叫",
+      "name": "MCP、A2A 與 Agent Skills",
       "group": "field",
       "tags": [
         "MCP/工具調用"
       ],
-      "definition": "模型連接外部世界的協定與實作：MCP 生態、function calling、工具鏈整合的動態。",
+      "definition": "AI 代理連接外部世界的協定與技能生態：MCP、WebMCP、A2A 代理協作、Agent Skills 與工具呼叫安全實作。",
       "related": [
         "agent",
         "coding",
+        "infosec",
         "open-source"
       ]
     },
@@ -768,7 +893,7 @@
       "tags": [
         "現象/趨勢"
       ],
-      "definition": "正在發生的產業級變化：使用習慣遷移、能力湧現、社會影響與市場格局的觀察。",
+      "definition": "正在發生的產業級變化：AI 資本支出（Capex）、SaaS 重塑、Workslop／AI Slop、使用習慣遷移與市場格局觀察。",
       "related": [
         "opinions",
         "industry",
@@ -782,7 +907,7 @@
       "tags": [
         "產業動態"
       ],
-      "definition": "AI 產業的商業脈搏：融資併購、人事異動、合作與競爭、政策與市場訊號。",
+      "definition": "AI 產業的商業脈搏：融資併購、IPO、算力軍備競賽、人事異動、合作與市場訊號。",
       "related": [
         "trends",
         "opinions",
@@ -796,7 +921,7 @@
       "tags": [
         "政策/法規"
       ],
-      "definition": "科技與 AI 相關政策法規、政府監管與全球治理框架的追蹤。",
+      "definition": "科技與 AI 監管前線：晶片出口管制、主權 AI（Sovereign AI）、各國政府法規與全球治理框架追蹤。",
       "related": [
         "industry",
         "digital-rights",

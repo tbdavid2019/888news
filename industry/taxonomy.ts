@@ -43,7 +43,7 @@ export const CATEGORY_TAG_BY_KEY: Readonly<Record<(typeof CATEGORIES)[number]["k
 /** 可選的主題標籤（台灣正體科技術語）。 */
 export const TOPIC_TAGS = [
   "Agent", "程式開發", "推理", "多模態", "語音", "視訊/影片", "圖像生成", "RAG", "邊緣端/裝置端", "資料/訓練", "搜尋", "部署/工程", "開源生態", "具身智能/機器人", "MCP/工具調用",
-  "資訊安全", "系統架構", "程式語言", "開發工具", "硬體/半導體", "記憶體/HBM", "獨立開發", "前沿科學", "數位權益",
+  "資訊安全", "系統架構", "程式語言", "開發工具", "硬體/半導體", "記憶體/HBM", "資料中心/電力", "獨立開發", "前沿科學", "數位權益",
 ] as const;
 
 /** 可選的實體標籤（公司、機構、平台）。 */
@@ -56,7 +56,7 @@ export const TAG_SYNONYMS: Readonly<Record<string, string>> = {
   // 產業動態
   "合作/生态": "產業動態", "融资/收购": "產業動態", "公司动态": "產業動態", "行业动态": "產業動態", "行業動態": "產業動態", "行业": "產業動態", "行業": "產業動態", "产业": "產業動態", "產業": "產業動態", "动态": "產業動態", "動態": "產業動態", "合作": "產業動態", "生态": "產業動態", "生態": "產業動態", "融资": "產業動態", "融資": "產業動態", "收购": "產業動態", "收購": "產業動態", "投资": "產業動態", "投資": "產業動態", "并购": "產業動態", "併購": "產業動態",
   // 政策 / 法規
-  "政策/监管": "政策/法規", "政策/監管": "政策/法規", "政策": "政策/法規", "监管": "政策/法規", "監管": "政策/法規", "法规": "政策/法規", "法規": "政策/法規",
+  "政策/监管": "政策/法規", "政策/監管": "政策/法規", "政策": "政策/法規", "监管": "政策/法規", "監管": "政策/法規", "法规": "政策/法規", "法規": "政策/法規", "主權ai": "政策/法規", "sovereign ai": "政策/法規", "出口管制": "政策/法規",
   // 安全 / 對齊
   "安全/对齐": "安全/對齊", "对齐": "安全/對齊", "對齊": "安全/對齊",
   // 論文 / 研究
@@ -66,25 +66,31 @@ export const TAG_SYNONYMS: Readonly<Record<string, string>> = {
   // 產品與模型
   "产品更新": "產品更新", "产品": "產品更新", "產品": "產品更新", "更新": "產品更新", "模型发布": "模型發布", "发布": "模型發布", "發布": "模型發布", "模型": "模型發布",
   // 現象與趨勢
-  "现象/趋势": "現象/趨勢", "趋势": "現象/趨勢", "趨勢": "現象/趨勢", "现象": "現象/趨勢", "現象": "現象/趨勢",
+  "现象/趋势": "現象/趨勢", "趋势": "現象/趨勢", "趨勢": "現象/趨勢", "现象": "現象/趨勢", "現象": "現象/趨勢", "ai slop": "現象/趨勢", "workslop": "現象/趨勢",
   // 專家觀點（去「大佬」中國俚語）
   "大佬观点": "專家觀點", "大佬觀點": "專家觀點", "大老觀點": "專家觀點", "大佬": "專家觀點", "大老": "專家觀點", "观点": "專家觀點", "觀點": "專家觀點", "领袖观点": "專家觀點", "領袖觀點": "專家觀點",
   // 程式開發（去「編碼」中國用語）
-  "编码": "程式開發", "編碼": "程式開發", "coding": "程式開發", "代码": "程式開發", "程式碼": "程式開發", "写代码": "程式開發", "寫程式": "程式開發",
+  "编码": "程式開發", "編碼": "程式開發", "coding": "程式開發", "vibe coding": "程式開發", "agentic coding": "程式開發", "代码": "程式開發", "程式碼": "程式開發", "写代码": "程式開發", "寫程式": "程式開發",
+  // 推理與測試期運算
+  "test-time compute": "推理", "測試期運算": "推理", "reasoning": "推理",
+  // Agent 與上下文工程
+  "agentic": "Agent", "agentic ai": "Agent", "agent memory": "Agent", "context engineering": "Agent", "harness engineering": "Agent", "parallel agents": "Agent", "multi-agent": "Agent", "多代理": "Agent",
+  // MCP、A2A 與 Agent Skills
+  "mcp": "MCP/工具調用", "webmcp": "MCP/工具調用", "a2a": "MCP/工具調用", "agent skills": "MCP/工具調用", "skills": "MCP/工具調用", "tool use": "MCP/工具調用", "function calling": "MCP/工具調用",
   // 邊緣端 / 裝置端（去「端側」中國用語）
-  "端侧": "邊緣端/裝置端", "端側": "邊緣端/裝置端", "on-device": "邊緣端/裝置端", "边缘端": "邊緣端/裝置端", "邊緣端": "邊緣端/裝置端", "设备端": "邊緣端/裝置端", "裝置端": "邊緣端/裝置端",
+  "端侧": "邊緣端/裝置端", "端側": "邊緣端/裝置端", "on-device": "邊緣端/裝置端", "edge ai": "邊緣端/裝置端", "边缘端": "邊緣端/裝置端", "邊緣端": "邊緣端/裝置端", "设备端": "邊緣端/裝置端", "裝置端": "邊緣端/裝置端",
   // 資料 / 訓練（去「數據」中國用語）
-  "数据/训练": "資料/訓練", "數據/訓練": "資料/訓練", "数据": "資料/訓練", "數據": "資料/訓練", "资料": "資料/訓練", "資料": "資料/訓練", "训练": "資料/訓練", "訓練": "資料/訓練",
+  "数据/训练": "資料/訓練", "數據/訓練": "資料/訓練", "数据": "資料/訓練", "數據": "資料/訓練", "资料": "資料/訓練", "資料": "資料/訓練", "训练": "資料/訓練", "訓練": "資料/訓練", "continual learning": "資料/訓練", "持續學習": "資料/訓練",
   // 搜尋
-  "搜索": "搜尋", "search": "搜尋",
+  "搜索": "搜尋", "search": "搜尋", "deep research": "搜尋", "深度研究": "搜尋",
   // 視訊 / 影片
   "视频": "視訊/影片", "視頻": "視訊/影片", "影片": "視訊/影片", "视频生成": "視訊/影片", "影片生成": "視訊/影片",
-  // 具身智能 / 機器人
-  "具身智能": "具身智能/機器人", "机器人": "具身智能/機器人", "機器人": "具身智能/機器人", "embodied": "具身智能/機器人",
+  // 實體 AI / 機器人 / 自駕 / 世界模型
+  "具身智能": "具身智能/機器人", "具身智慧": "具身智能/機器人", "physical ai": "具身智能/機器人", "實體ai": "具身智能/機器人", "world model": "具身智能/機器人", "world models": "具身智能/機器人", "世界模型": "具身智能/機器人", "机器人": "具身智能/機器人", "機器人": "具身智能/機器人", "自駕": "具身智能/機器人", "自動駕駛": "具身智能/機器人", "robotaxi": "具身智能/機器人", "embodied": "具身智能/機器人",
   // 評測與基準
   "评测/基准": "評測/基準", "評測": "評測/基準", "基准": "評測/基準", "基準": "評測/基準", "benchmark": "評測/基準",
   // 資訊安全（硬核系統資安、CVE 與漏洞）
-  "資安": "資訊安全", "网络安全": "資訊安全", "網絡安全": "資訊安全", "信息安全": "資訊安全", "系统安全": "資訊安全", "系統安全": "資訊安全", "cve": "資訊安全", "cves": "資訊安全", "漏洞": "資訊安全", "零日": "資訊安全", "0-day": "資訊安全", "0day": "資訊安全", "rce": "資訊安全", "提權": "資訊安全", "提权": "資訊安全", "滲透測試": "資訊安全", "渗透测试": "資訊安全", "逆向工程": "資訊安全", "逆向": "資訊安全", "密碼學": "資訊安全", "密码学": "資訊安全", "供應鏈安全": "資訊安全", "供应链安全": "資訊安全", "駭客": "資訊安全", "黑客": "資訊安全", "安全防護": "資訊安全", "安全防御": "資訊安全", "安全扫描": "資訊安全", "security": "資訊安全", "infosec": "資訊安全", "cybersecurity": "資訊安全",
+  "資安": "資訊安全", "网络安全": "資訊安全", "網絡安全": "資訊安全", "信息安全": "資訊安全", "系统安全": "資訊安全", "系統安全": "資訊安全", "cve": "資訊安全", "cves": "資訊安全", "漏洞": "資訊安全", "零日": "資訊安全", "0-day": "資訊安全", "0day": "資訊安全", "rce": "資訊安全", "提權": "資訊安全", "提权": "資訊安全", "滲透測試": "資訊安全", "渗透测试": "資訊安全", "逆向工程": "資訊安全", "逆向": "資訊安全", "密碼學": "資訊安全", "密码学": "資訊安全", "供應鏈安全": "資訊安全", "供应链安全": "資訊安全", "駭客": "資訊安全", "黑客": "資訊安全", "安全防護": "資訊安全", "安全防御": "資訊安全", "安全扫描": "資訊安全", "prompt injection": "資訊安全", "提示詞注入": "資訊安全", "security": "資訊安全", "infosec": "資訊安全", "cybersecurity": "資訊安全",
   // 系統架構（作業系統、分散式架構與基礎設施）
   "系統與基礎設施": "系統架構", "系统架构": "系統架構", "基礎設施": "系統架構", "基础设施": "系統架構", "分布式系统": "系統架構", "分散式系統": "系統架構", "操作系统": "系統架構", "作業系統": "系統架構", "内核": "系統架構", "核心": "系統架構", "kernel": "系統架構", "linux": "系統架構", "ebpf": "系統架構", "数据库": "系統架構", "資料庫": "系統架構", "database": "系統架構", "网络协议": "系統架構", "網路協定": "系統架構", "容器": "系統架構", "docker": "系統架構", "k8s": "系統架構", "kubernetes": "系統架構", "systems": "系統架構", "infrastructure": "系統架構",
   // 程式語言與編譯器
@@ -92,13 +98,15 @@ export const TAG_SYNONYMS: Readonly<Record<string, string>> = {
   // 開發工具與終端
   "开发工具": "開發工具", "开发者工具": "開發工具", "命令行": "開發工具", "終端": "開發工具", "终端": "開發工具", "cli": "開發工具", "tui": "開發工具", "neovim": "開發工具", "vim": "開發工具", "包管理器": "開發工具", "套件管理": "開發工具", "dev-tools": "開發工具", "devtools": "開發工具",
   // 硬體與半導體
-  "硬件": "硬體/半導體", "硬體": "硬體/半導體", "半导体": "硬體/半導體", "半導體": "硬體/半導體", "芯片": "硬體/半導體", "晶片": "硬體/半導體", "gpu": "硬體/半導體", "cpu": "硬體/半導體", "tpu": "硬體/半導體", "risc-v": "硬體/半導體", "arm": "硬體/半導體", "嵌入式": "硬體/半導體", "单片机": "硬體/半導體", "單晶片": "硬體/半導體", "hardware": "硬體/半導體", "silicon": "硬體/半導體",
+  "硬件": "硬體/半導體", "硬體": "硬體/半導體", "半导体": "硬體/半導體", "半導體": "硬體/半導體", "芯片": "硬體/半導體", "晶片": "硬體/半導體", "gpu": "硬體/半導體", "cpu": "硬體/半導體", "tpu": "硬體/半導體", "asic": "硬體/半導體", "cowos": "硬體/半導體", "risc-v": "硬體/半導體", "arm": "硬體/半導體", "嵌入式": "硬體/半導體", "单片机": "硬體/半導體", "單晶片": "硬體/半導體", "hardware": "硬體/半導體", "silicon": "硬體/半導體",
   // 記憶體與 HBM
   "記憶體": "記憶體/HBM", "内存": "記憶體/HBM", "內存": "記憶體/HBM", "顯存": "記憶體/HBM", "显存": "記憶體/HBM", "高頻寬記憶體": "記憶體/HBM", "高带宽内存": "記憶體/HBM", "hbm": "記憶體/HBM", "hbm3e": "記憶體/HBM", "hbm4": "記憶體/HBM", "dram": "記憶體/HBM", "ddr5": "記憶體/HBM", "ddr6": "記憶體/HBM", "gddr": "記憶體/HBM", "gddr7": "記憶體/HBM", "lpddr": "記憶體/HBM", "cxl": "記憶體/HBM", "memory": "記憶體/HBM", "美光": "記憶體/HBM", "micron": "記憶體/HBM", "海力士": "記憶體/HBM", "sk hynix": "記憶體/HBM",
+  // 資料中心、算力電力與光互連
+  "資料中心": "資料中心/電力", "数据中心": "資料中心/電力", "datacenter": "資料中心/電力", "data center": "資料中心/電力", "算力中心": "資料中心/電力", "neocloud": "資料中心/電力", "核電": "資料中心/電力", "核能": "資料中心/電力", "電網": "資料中心/電力", "电网": "資料中心/電力", "液冷": "資料中心/電力", "散熱": "資料中心/電力", "矽光子": "資料中心/電力", "硅光子": "資料中心/電力", "cpo": "資料中心/電力", "共封裝光學": "資料中心/電力",
   // 獨立開發（Indie Hackers / Show HN）
   "独立开发": "獨立開發", "獨立開發者": "獨立開發", "独立开发者": "獨立開發", "indie hacker": "獨立開發", "indie hackers": "獨立開發", "indiehacker": "獨立開發", "show hn": "獨立開發", "side project": "獨立開發", "副业": "獨立開發", "自托管": "獨立開發", "自託管": "獨立開發", "self-hosted": "獨立開發", "indie": "獨立開發",
   // 前沿科學與硬科技
-  "科学": "前沿科學", "科學": "前沿科學", "生物": "前沿科學", "医学": "前沿科學", "醫學": "前沿科學", "量子计算": "前沿科學", "量子計算": "前沿科學", "量子": "前沿科學", "核能": "前沿科學", "航天": "前沿科學", "航太": "前沿科學", "数学": "前沿科學", "數學": "前沿科學", "science": "前沿科學",
+  "科学": "前沿科學", "科學": "前沿科學", "生物": "前沿科學", "医学": "前沿科學", "醫學": "前沿科學", "量子计算": "前沿科學", "量子計算": "前沿科學", "量子": "前沿科學", "航天": "前沿科學", "航太": "前沿科學", "数学": "前沿科學", "數學": "前沿科學", "science": "前沿科學",
   // 數位權益與開放網路
   "数字权益": "數位權益", "數位權利": "數位權益", "数字权利": "數位權益", "隐私": "數位權益", "隱私": "數位權益", "privacy": "數位權益", "反垄断": "數位權益", "反壟斷": "數位權益", "开放网络": "數位權益", "開放網路": "數位權益", "开源许可": "數位權益", "開源授權": "數位權益", "自由软件": "數位權益", "自由軟體": "數位權益", "版权": "數位權益", "版權": "數位權益",
   // 通用工具與媒體
@@ -176,6 +184,12 @@ export const ENTITIES: Record<string, EntityDefinition> = {
     aliases: ["AMD", "Ryzen", "EPYC", "Instinct", "Radeon", "ROCm", "超微"],
     ticker: { symbol: "AMD", exchange: "NASDAQ", shortName: "AMD" },
   },
+  intel: {
+    name: "Intel",
+    displayTag: "Intel",
+    aliases: ["Intel", "英特爾", "英特尔", "Xeon", "Gaudi", "Intel Foundry", "18A"],
+    ticker: { symbol: "INTC", exchange: "NASDAQ", shortName: "Intel" },
+  },
   apple: {
     name: "Apple",
     displayTag: "Apple",
@@ -194,7 +208,25 @@ export const ENTITIES: Record<string, EntityDefinition> = {
     aliases: ["台積電", "TSMC", "2330", "Taiwan Semiconductor"],
     ticker: { symbol: "2330.TW", exchange: "TWSE", shortName: "台積電" },
   },
+  cloudflare: {
+    name: "Cloudflare",
+    displayTag: "Cloudflare",
+    aliases: ["Cloudflare", "Cloudflare Workers", "Cloudflare AI"],
+    ticker: { symbol: "NET", exchange: "NYSE", shortName: "Cloudflare" },
+  },
+  vercel: {
+    name: "Vercel",
+    displayTag: "Vercel",
+    aliases: ["Vercel", "Next.js", "v0"],
+  },
+  spacex: {
+    name: "SpaceX",
+    displayTag: "SpaceX",
+    aliases: ["SpaceX", "Starship", "星艦", "Starlink", "星鏈"],
+  },
   mistral: { name: "Mistral", displayTag: "Mistral", aliases: ["Mistral", "Mixtral", "Magistral", "Devstral", "Codestral"] },
+  perplexity: { name: "Perplexity", displayTag: "Perplexity", aliases: ["Perplexity", "Sonar"] },
+  elevenlabs: { name: "ElevenLabs", displayTag: "ElevenLabs", aliases: ["ElevenLabs", "Eleven Labs"] },
   meituan: {
     name: "美團",
     displayTag: "美團",
@@ -226,6 +258,10 @@ export const IDENTITY_LEXICON: ReadonlyArray<{ id: string; name: string; pattern
   { id: "microsoft", name: "Microsoft / Copilot", patterns: [/microsoft|copilot|微軟|微软/i] },
   { id: "nvidia", name: "NVIDIA", patterns: [/nvidia|輝達|英偉達|英伟达|\bnemotron\b|\bnemo\b|\bblackwell\b|\brubin(?:\s+ultra)?\b|\bcuda\b/i] },
   { id: "amd", name: "AMD", patterns: [/\bamd\b|\bryzen\b|\bepyc\b|\binstinct\b|\brocm\b|超微/i] },
+  { id: "intel", name: "Intel", patterns: [/\bintel\b|英特爾|英特尔|\bxeon\b|\bgaudi\b/i] },
+  { id: "cloudflare", name: "Cloudflare", patterns: [/cloudflare/i] },
+  { id: "vercel", name: "Vercel", patterns: [/\bvercel\b/i] },
+  { id: "spacex", name: "SpaceX", patterns: [/spacex|starlink|星鏈|星链|星艦|星舰|\bstarship\b/i] },
   { id: "qwen", name: "千問 Qwen", patterns: [/\bqwen|通義|通义|千問|千问/i] },
   { id: "hugging-face", name: "Hugging Face", patterns: [/hugging\s?face/i] },
   { id: "cursor", name: "Cursor", patterns: [/\bCursor\b/] },
@@ -263,7 +299,13 @@ export const PUBLISHER_DOMAINS: ReadonlyArray<{ entityId: string; domains: reado
   { entityId: "microsoft", domains: ["microsoft.com"] },
   { entityId: "nvidia", domains: ["nvidia.com"] },
   { entityId: "amd", domains: ["amd.com"] },
+  { entityId: "intel", domains: ["intel.com"] },
+  { entityId: "cloudflare", domains: ["blog.cloudflare.com", "cloudflare.com"] },
+  { entityId: "vercel", domains: ["vercel.com"] },
+  { entityId: "spacex", domains: ["spacex.com", "starlink.com"] },
   { entityId: "mistral", domains: ["mistral.ai"] },
+  { entityId: "perplexity", domains: ["perplexity.ai"] },
+  { entityId: "elevenlabs", domains: ["elevenlabs.io"] },
   { entityId: "qwen", domains: ["qwen.ai"] },
   { entityId: "cursor", domains: ["cursor.com"] },
   { entityId: "openrouter", domains: ["openrouter.ai"] },

@@ -2,6 +2,18 @@
 
 本專案遵循語意化版本（Semantic Versioning）與時序更新原則，記錄所有架構升級、功能迭代、UI/UX 優化與 Bug 修復。
 
+## [2026-12-23] — 全面盤點並對齊 2026 年底 AI／科技熱詞與站內高聲量主題
+
+- **補齊 7 個站內破百篇的高聲量主題 (`industry/topics.json`, `industry/taxonomy.ts`, `industry/prompts/content-understanding.md`, `scripts/backfill-topic-tags.ts`)**：
+  - 新增技術方向 `datacenter`（**AI 資料中心與電力**，`資料中心/電力` 標籤：涵蓋 Neocloud、核能／電網、液冷散熱、矽光子 CPO）。
+  - 新增 6 個站內已有 120–415 篇庫存的公司主題：`intel`（Intel 英特爾）、`cloudflare`（Cloudflare）、`vercel`（Vercel / Next.js）、`spacex`（SpaceX / Starlink）、`perplexity`（Perplexity）、`elevenlabs`（ElevenLabs），總主題達 61 個。
+- **全面更新既有主題名稱、簡介與同義詞至 2026 年底最新熱詞 (`industry/topics.json`, `industry/taxonomy.ts`)**：
+  - `agent` 納入 Agentic Engineering、Claude Code、Codex、Meta Muse、OpenClaw、Parallel Agents、Agent Memory 與 Harness / Context Engineering。
+  - `mcp` 升級為「**MCP、A2A 與 Agent Skills**」（含 WebMCP 與工具呼叫安全）；`coding` 升級為「**AI 程式開發與 Vibe Coding**」；`reasoning` 升級為「**推理與測試期運算**」（Test-Time Compute / Reasoning Effort）；`embodied` 升級為「**實體 AI、機器人與自駕**」（Physical AI、World Models 世界模型、Waymo / Tesla）；`infosec` 升級為「**資訊安全與 AI 攻防**」（Cyber AI、Prompt Injection、惡意 Agent Skills）。
+  - `image-gen` / `video` 補齊 Nano Banana、Kling、Veo、Muse Image 2 / Video 2；`trends` / `policy` 補齊 AI Capex、Workslop / AI Slop、Sovereign AI 與晶片出口管制。
+
+---
+
 ## [2026-12-23] — 對齊 2026 最新模型與產業主題（Meta / Muse、AMD、記憶體與 HBM、Mistral）
 
 - **Meta 全面對齊 Muse 系列 (`industry/taxonomy.ts`, `industry/topics.json`, `packages/backend/src/publication/podcast.ts`)**：
