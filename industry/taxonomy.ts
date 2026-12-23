@@ -43,7 +43,7 @@ export const CATEGORY_TAG_BY_KEY: Readonly<Record<(typeof CATEGORIES)[number]["k
 /** 可選的主題標籤（台灣正體科技術語）。 */
 export const TOPIC_TAGS = [
   "Agent", "程式開發", "推理", "多模態", "語音", "視訊/影片", "圖像生成", "RAG", "邊緣端/裝置端", "資料/訓練", "搜尋", "部署/工程", "開源生態", "具身智能/機器人", "MCP/工具調用",
-  "資訊安全", "系統架構", "程式語言", "開發工具", "硬體/半導體", "獨立開發", "前沿科學", "數位權益",
+  "資訊安全", "系統架構", "程式語言", "開發工具", "硬體/半導體", "記憶體/HBM", "獨立開發", "前沿科學", "數位權益",
 ] as const;
 
 /** 可選的實體標籤（公司、機構、平台）。 */
@@ -93,6 +93,8 @@ export const TAG_SYNONYMS: Readonly<Record<string, string>> = {
   "开发工具": "開發工具", "开发者工具": "開發工具", "命令行": "開發工具", "終端": "開發工具", "终端": "開發工具", "cli": "開發工具", "tui": "開發工具", "neovim": "開發工具", "vim": "開發工具", "包管理器": "開發工具", "套件管理": "開發工具", "dev-tools": "開發工具", "devtools": "開發工具",
   // 硬體與半導體
   "硬件": "硬體/半導體", "硬體": "硬體/半導體", "半导体": "硬體/半導體", "半導體": "硬體/半導體", "芯片": "硬體/半導體", "晶片": "硬體/半導體", "gpu": "硬體/半導體", "cpu": "硬體/半導體", "tpu": "硬體/半導體", "risc-v": "硬體/半導體", "arm": "硬體/半導體", "嵌入式": "硬體/半導體", "单片机": "硬體/半導體", "單晶片": "硬體/半導體", "hardware": "硬體/半導體", "silicon": "硬體/半導體",
+  // 記憶體與 HBM
+  "記憶體": "記憶體/HBM", "内存": "記憶體/HBM", "內存": "記憶體/HBM", "顯存": "記憶體/HBM", "显存": "記憶體/HBM", "高頻寬記憶體": "記憶體/HBM", "高带宽内存": "記憶體/HBM", "hbm": "記憶體/HBM", "hbm3e": "記憶體/HBM", "hbm4": "記憶體/HBM", "dram": "記憶體/HBM", "ddr5": "記憶體/HBM", "ddr6": "記憶體/HBM", "gddr": "記憶體/HBM", "gddr7": "記憶體/HBM", "lpddr": "記憶體/HBM", "cxl": "記憶體/HBM", "memory": "記憶體/HBM", "美光": "記憶體/HBM", "micron": "記憶體/HBM", "海力士": "記憶體/HBM", "sk hynix": "記憶體/HBM",
   // 獨立開發（Indie Hackers / Show HN）
   "独立开发": "獨立開發", "獨立開發者": "獨立開發", "独立开发者": "獨立開發", "indie hacker": "獨立開發", "indie hackers": "獨立開發", "indiehacker": "獨立開發", "show hn": "獨立開發", "side project": "獨立開發", "副业": "獨立開發", "自托管": "獨立開發", "自託管": "獨立開發", "self-hosted": "獨立開發", "indie": "獨立開發",
   // 前沿科學與硬科技
@@ -141,32 +143,38 @@ export const ENTITIES: Record<string, EntityDefinition> = {
   },
   deepseek: { name: "DeepSeek", displayTag: "DeepSeek", aliases: ["DeepSeek", "深度求索"] },
   qwen: {
-    name: "千问 Qwen",
+    name: "千問 Qwen",
     displayTag: null,
-    aliases: ["Qwen", "通义", "阿里", "阿里巴巴"],
+    aliases: ["Qwen", "通義", "通义", "千問", "千问", "阿里", "阿里巴巴"],
     ticker: { symbol: "9988.HK", exchange: "HKEX", shortName: "阿里巴巴" },
   },
   kimi: { name: "Kimi / 月之暗面", displayTag: null, aliases: ["Kimi", "月之暗面", "Moonshot"] },
   minimax: { name: "MiniMax", displayTag: null, aliases: ["MiniMax", "海螺"] },
-  zhipu: { name: "智谱 GLM", displayTag: null, aliases: ["智谱", "GLM", "Z.ai"] },
+  zhipu: { name: "智譜 GLM", displayTag: null, aliases: ["智譜", "智谱", "GLM", "Z.ai"] },
   xai: { name: "xAI", displayTag: "xAI", aliases: ["xAI", "Grok"] },
   meta: {
     name: "Meta",
     displayTag: "Meta",
-    aliases: ["Meta", "Llama"],
+    aliases: ["Meta", "Muse", "Muse Spark", "Muse Wonder", "Muse Glimmer", "Llama"],
     ticker: { symbol: "META", exchange: "NASDAQ", shortName: "Meta" },
   },
   microsoft: {
     name: "Microsoft",
     displayTag: "Microsoft",
-    aliases: ["Microsoft", "微软", "Copilot"],
+    aliases: ["Microsoft", "微軟", "微软", "Copilot"],
     ticker: { symbol: "MSFT", exchange: "NASDAQ", shortName: "Microsoft" },
   },
   nvidia: {
     name: "NVIDIA",
     displayTag: null,
-    aliases: ["NVIDIA", "英伟达", "輝達"],
+    aliases: ["NVIDIA", "英偉達", "英伟达", "輝達"],
     ticker: { symbol: "NVDA", exchange: "NASDAQ", shortName: "NVIDIA" },
+  },
+  amd: {
+    name: "AMD",
+    displayTag: "AMD",
+    aliases: ["AMD", "Ryzen", "EPYC", "Instinct", "Radeon", "ROCm", "超微"],
+    ticker: { symbol: "AMD", exchange: "NASDAQ", shortName: "AMD" },
   },
   apple: {
     name: "Apple",
@@ -186,6 +194,7 @@ export const ENTITIES: Record<string, EntityDefinition> = {
     aliases: ["台積電", "TSMC", "2330", "Taiwan Semiconductor"],
     ticker: { symbol: "2330.TW", exchange: "TWSE", shortName: "台積電" },
   },
+  mistral: { name: "Mistral", displayTag: "Mistral", aliases: ["Mistral", "Mixtral", "Magistral", "Devstral", "Codestral"] },
   meituan: {
     name: "美團",
     displayTag: "美團",
@@ -210,22 +219,23 @@ export const ENTITIES: Record<string, EntityDefinition> = {
 export const IDENTITY_LEXICON: ReadonlyArray<{ id: string; name: string; patterns: RegExp[] }> = [
   { id: "openai", name: "OpenAI", patterns: [/openai|chatgpt|\bgpt-?[o\d]|\bsora\b|\bcodex\b/i] },
   { id: "anthropic", name: "Anthropic", patterns: [/anthropic|\bclaude\b/i, /\b(?:opus|sonnet|haiku)\s*\d+(?:[.\-]\d+)*\b/i, /\bfable\s*\d+(?:[.\-]\d+)*\b|\bmythos\b/i] },
-  { id: "google", name: "Google / Gemini", patterns: [/google|deepmind|\bgemini\b|notebooklm|\bveo\s?\d|\bAlphaFold\b|\bAMIE\b/i] },
+  { id: "google", name: "Google / Gemini", patterns: [/google|deepmind|\bgemini\b|\bgemma\b|notebooklm|\bveo\s?\d|\bAlphaFold\b|\bAMIE\b/i] },
   { id: "deepseek", name: "DeepSeek", patterns: [/deepseek|深度求索/i] },
   { id: "xai", name: "xAI / Grok", patterns: [/\bxai\b|\bgrok\b/i] },
-  { id: "meta", name: "Meta / Llama", patterns: [/\bMeta\b/, /\bmeta\s?ai\b|\bllama\b/i] },
-  { id: "microsoft", name: "Microsoft / Copilot", patterns: [/microsoft|copilot|微软/i] },
-  { id: "nvidia", name: "NVIDIA", patterns: [/nvidia|英伟达|\bnemotron\b|\bnemo\b|\bblackwell\b|\brubin(?:\s+ultra)?\b|\bcuda\b/i] },
-  { id: "qwen", name: "千问 Qwen", patterns: [/\bqwen|通义|千问/i] },
+  { id: "meta", name: "Meta / Muse", patterns: [/\bMeta\b/, /\bmeta\s?ai\b|\bmuse\s?(?:spark|wonder|glimmer|ember|code|image|video|realtime|charm|ai)\b|\bmuse\.ai\b|\bllama\b/i] },
+  { id: "microsoft", name: "Microsoft / Copilot", patterns: [/microsoft|copilot|微軟|微软/i] },
+  { id: "nvidia", name: "NVIDIA", patterns: [/nvidia|輝達|英偉達|英伟达|\bnemotron\b|\bnemo\b|\bblackwell\b|\brubin(?:\s+ultra)?\b|\bcuda\b/i] },
+  { id: "amd", name: "AMD", patterns: [/\bamd\b|\bryzen\b|\bepyc\b|\binstinct\b|\brocm\b|超微/i] },
+  { id: "qwen", name: "千問 Qwen", patterns: [/\bqwen|通義|通义|千問|千问/i] },
   { id: "hugging-face", name: "Hugging Face", patterns: [/hugging\s?face/i] },
   { id: "cursor", name: "Cursor", patterns: [/\bCursor\b/] },
   { id: "kimi", name: "Kimi / 月之暗面", patterns: [/\bkimi\b|月之暗面|\bmoonshot\s?ai\b/i] },
   { id: "openrouter", name: "OpenRouter", patterns: [/openrouter/i] },
   { id: "minimax", name: "MiniMax", patterns: [/minimax/i] },
-  { id: "zhipu", name: "智谱 GLM", patterns: [/智谱|\bglm-?[4-9]/i] },
-  { id: "hunyuan", name: "腾讯混元", patterns: [/混元|hunyuan/i] },
-  { id: "doubao", name: "字节豆包", patterns: [/豆包|doubao|字节跳动|bytedance/i] },
-  { id: "mistral", name: "Mistral", patterns: [/mistral/i] },
+  { id: "zhipu", name: "智譜 GLM", patterns: [/智譜|智谱|\bglm-?[4-9]|\bz\.ai\b/i] },
+  { id: "hunyuan", name: "騰訊混元", patterns: [/混元|hunyuan|騰訊|腾讯/i] },
+  { id: "doubao", name: "字節豆包", patterns: [/豆包|doubao|字節跳動|字节跳动|bytedance/i] },
+  { id: "mistral", name: "Mistral", patterns: [/mistral|mixtral|magistral|devstral|codestral/i] },
   { id: "perplexity", name: "Perplexity", patterns: [/\bPerplexity\b/] },
   { id: "runway", name: "Runway", patterns: [/\brunway\b/i] },
   { id: "suno", name: "Suno", patterns: [/\bsuno\b/i] },
@@ -237,8 +247,8 @@ export const IDENTITY_LEXICON: ReadonlyArray<{ id: string; name: string; pattern
   { id: "windsurf", name: "Windsurf", patterns: [/windsurf/i] },
   { id: "devin", name: "Devin", patterns: [/\bdevin\b/i] },
   { id: "manus", name: "Manus", patterns: [/\bmanus\b/i] },
-  { id: "apple", name: "Apple AI", patterns: [/\bapple\s?(intelligence|silicon|ai)\b|苹果(智能|\s?AI)/i] },
-  { id: "amazon", name: "Amazon / AWS", patterns: [/amazon|\baws\b|亚马逊/i] },
+  { id: "apple", name: "Apple AI", patterns: [/\bapple\s?(intelligence|silicon|ai)\b|蘋果(?:智慧|智能|\s?AI)|苹果(?:智能|\s?AI)/i] },
+  { id: "amazon", name: "Amazon / AWS", patterns: [/amazon|\baws\b|\btrainium\b|\binferentia\b|\bbedrock\b|亞馬遜|亚马逊/i] },
   { id: "baidu", name: "百度文心", patterns: [/百度|baidu|文心|\bernie\s?bot\b/i] },
 ];
 
@@ -249,9 +259,11 @@ export const PUBLISHER_DOMAINS: ReadonlyArray<{ entityId: string; domains: reado
   { entityId: "google", domains: ["deepmind.google", "ai.google", "blog.google"] },
   { entityId: "deepseek", domains: ["deepseek.com"] },
   { entityId: "xai", domains: ["x.ai"] },
-  { entityId: "meta", domains: ["ai.meta.com"] },
+  { entityId: "meta", domains: ["ai.meta.com", "research.meta.ai", "dev.meta.ai"] },
   { entityId: "microsoft", domains: ["microsoft.com"] },
   { entityId: "nvidia", domains: ["nvidia.com"] },
+  { entityId: "amd", domains: ["amd.com"] },
+  { entityId: "mistral", domains: ["mistral.ai"] },
   { entityId: "qwen", domains: ["qwen.ai"] },
   { entityId: "cursor", domains: ["cursor.com"] },
   { entityId: "openrouter", domains: ["openrouter.ai"] },

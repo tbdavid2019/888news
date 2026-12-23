@@ -2,6 +2,18 @@
 
 本專案遵循語意化版本（Semantic Versioning）與時序更新原則，記錄所有架構升級、功能迭代、UI/UX 優化與 Bug 修復。
 
+## [2026-12-23] — 對齊 2026 最新模型與產業主題（Meta / Muse、AMD、記憶體與 HBM、Mistral）
+
+- **Meta 全面對齊 Muse 系列 (`industry/taxonomy.ts`, `industry/topics.json`, `packages/backend/src/publication/podcast.ts`)**：
+  - 主題頁由 `Meta / Llama` 更名為 `Meta / Muse`，更新介紹涵蓋 `Muse Spark / Wonder / Glimmer`、Muse 個人 AI 助理與 Superintelligence Labs。
+  - `ENTITIES.meta` 與 `IDENTITY_LEXICON` 補齊 `Muse`、`Muse Spark`、`Muse Wonder`、`Muse Glimmer` 及 `research.meta.ai`、`dev.meta.ai` 網域識別，確保無「Meta」字樣的 Muse 文章不再漏標或誤判。
+- **補齊 AMD、記憶體/HBM 與 Mistral (`industry/taxonomy.ts`, `industry/topics.json`, `industry/prompts/content-understanding.md`, `scripts/backfill-topic-tags.ts`)**：
+  - 新增 `AMD 超微`（`entity:amd`、`AMD` 美股代號、`amd.com` 與 `Ryzen/EPYC/Instinct/ROCm` 詞典）、`Mistral`（`entity:mistral`）與 `記憶體與 HBM`（`記憶體/HBM` 主題標籤，涵蓋 HBM3E/HBM4、DRAM、CXL、SK hynix 與 Micron），總主題達 54 個。
+  - 補齊 `IDENTITY_LEXICON` 的台灣正體詞彙（`輝達`、`微軟`、`蘋果`、`亞馬遜`、`通義`、`千問`、`智譜`、`騰訊`、`字節跳動`）與 Google `Gemma`、AWS `Trainium/Inferentia/Bedrock` 等最新別名。
+  - `scripts/backfill-topic-tags.ts` 新增 `記憶體/HBM`、`entity:amd` 與 `entity:mistral` 歷史回填規則。
+
+---
+
 ## [2026-12-23] — 擴充主題分類並升級 `/topics` 熱度排序、快篩與多語系體驗
 
 - **新增 5 個高價值主題頁並潤飾台灣正體用語 (`industry/topics.json`)**：

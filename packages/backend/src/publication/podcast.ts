@@ -90,7 +90,7 @@ export async function loadPodcastChannels(params: {
 const TAG_KEYWORD_MAP: Record<string, string[]> = {
   amazon: ["amazon", "amzn", "aws", "亞馬遜", "亚马逊"],
   google: ["google", "googl", "goog", "alphabet", "gemini", "deepmind", "谷歌"],
-  meta: ["meta", "facebook", "llama"],
+  meta: ["meta", "facebook", "muse", "llama"],
   microsoft: ["microsoft", "msft", "copilot", "微軟", "微软"],
   nvidia: ["nvidia", "nvda", "輝達", "英伟达"],
   apple: ["apple", "aapl", "蘋果", "苹果"],

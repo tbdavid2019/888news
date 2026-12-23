@@ -27,7 +27,7 @@
         "OpenAI",
         "entity:openai"
       ],
-      "definition": "OpenAI 的全部動態：GPT 系列模型、ChatGPT 與 Sora 產品、公司戰略與人事的持續追蹤。",
+      "definition": "OpenAI 的全部動態：GPT 系列模型、ChatGPT、Codex 與 Sora 產品、公司戰略與人事的持續追蹤。",
       "related": [
         "anthropic",
         "google",
@@ -161,18 +161,19 @@
     },
     {
       "slug": "meta",
-      "name": "Meta / Llama",
+      "name": "Meta / Muse",
       "group": "company",
       "entityId": "meta",
       "tags": [
         "Meta",
         "entity:meta"
       ],
-      "definition": "Meta 的 AI 動態：Llama 開源模型系列、超級智慧實驗室與元宇宙之外的 AI 豪賭。",
+      "definition": "Meta 的 AI 動態：Muse 系列模型（Muse Spark / Wonder / Glimmer）、Muse 個人 AI 助理、超級智慧實驗室與 Llama 開源生態追蹤。",
       "related": [
-        "xai",
-        "open-source",
-        "industry"
+        "openai",
+        "anthropic",
+        "agent",
+        "open-source"
       ]
     },
     {
@@ -201,10 +202,28 @@
       ],
       "definition": "輝達的 AI 晶片與生態動態：GPU 新品、CUDA 生態、機器人平台與 AI 算力市場的風向。",
       "related": [
+        "amd",
         "tsmc",
         "hardware",
-        "engineering",
-        "embodied"
+        "memory",
+        "engineering"
+      ]
+    },
+    {
+      "slug": "amd",
+      "name": "AMD 超微",
+      "group": "company",
+      "entityId": "amd",
+      "tags": [
+        "AMD",
+        "entity:amd"
+      ],
+      "definition": "AMD 的 AI 晶片與運算生態：Instinct 加速卡、EPYC 伺服器處理器、Ryzen AI 與 ROCm 軟體堆疊動態。",
+      "related": [
+        "nvidia",
+        "tsmc",
+        "hardware",
+        "memory"
       ]
     },
     {
@@ -251,8 +270,25 @@
       "definition": "台積電與先進製程動態：2 奈米/CoWoS 先進封裝產能、全球晶圓廠佈局與 AI 晶片供應鏈風向。",
       "related": [
         "nvidia",
+        "amd",
         "hardware",
-        "apple"
+        "memory"
+      ]
+    },
+    {
+      "slug": "mistral",
+      "name": "Mistral",
+      "group": "company",
+      "entityId": "mistral",
+      "tags": [
+        "Mistral",
+        "entity:mistral"
+      ],
+      "definition": "歐洲旗艦模型團隊 Mistral AI 動態：Mistral、Devstral 與開源權重模型迭代、企業部署與歐洲 AI 生態。",
+      "related": [
+        "open-source",
+        "coding",
+        "model-releases"
       ]
     },
     {
@@ -552,9 +588,25 @@
       "definition": "運算晶片與實體硬體工程：GPU、TPU、CPU、RISC-V、ARM 架構、半導體製造與先進製程、嵌入式系統與單板電腦。",
       "related": [
         "nvidia",
+        "amd",
         "tsmc",
-        "systems",
-        "on-device"
+        "memory",
+        "systems"
+      ]
+    },
+    {
+      "slug": "memory",
+      "name": "記憶體與 HBM",
+      "group": "field",
+      "tags": [
+        "記憶體/HBM"
+      ],
+      "definition": "AI 算力瓶頸與記憶體產業：HBM3E/HBM4 高頻寬記憶體、DRAM/DDR5、CXL 記憶體擴展，以及 SK hynix、Micron、三星供應鏈動態。",
+      "related": [
+        "hardware",
+        "nvidia",
+        "amd",
+        "tsmc"
       ]
     },
     {

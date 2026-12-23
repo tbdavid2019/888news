@@ -62,6 +62,24 @@ const BACKFILL_RULES: BackfillRule[] = [
     regex: "\\b(privacy|antitrust|monopoly|open web|gpl|mit license|copyleft|copyright|digital rights|surveillance|gdpr)\\b|隱私|反壟斷|開放網路|數位權利|數位權益|著作權|版權|開源授權|自由軟體",
     description: "隱私監管、反壟斷與開源授權",
   },
+  {
+    tag: "記憶體/HBM",
+    slug: "memory",
+    regex: "\\b(hbm|hbm3e|hbm4|dram|ddr5|ddr6|gddr7|lpddr5|cxl|sk\\s?hynix|micron)\\b|高頻寬記憶體|記憶體價格|記憶體市場|記憶體供應|海力士|美光",
+    description: "HBM、DRAM、CXL 與記憶體供應鏈",
+  },
+  {
+    tag: "entity:amd",
+    slug: "amd",
+    regex: "\\b(amd|ryzen|epyc|instinct|radeon|rocm)\\b|超微",
+    description: "AMD 晶片與 ROCm 生態",
+  },
+  {
+    tag: "entity:mistral",
+    slug: "mistral",
+    regex: "\\b(mistral|mixtral|magistral|devstral|codestral)\\b",
+    description: "Mistral AI 模型與動態",
+  },
 ];
 
 async function main() {
