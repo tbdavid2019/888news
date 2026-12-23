@@ -144,6 +144,7 @@ export default function ItemPage() {
   const originalLabel = isX ? t("item.view_on_x") : t("item.open_original");
 
   const related = item.relatedStories.filter((s) => s.publicId !== item.story?.publicId);
+  const relatedItems = item.relatedItems ?? [];
 
   const back = () => {
     if (window.history.state?.idx > 0) navigate(-1);
@@ -282,12 +283,42 @@ export default function ItemPage() {
       {item.tags.length > 0 && (
         <RailSection title={t("item.tags")}>
           <div className="flex flex-wrap gap-1.5">
-            {item.tags.slice(0, 8).map((t) => (
-              <Link key={t} to={`/all?tag=${encodeURIComponent(t)}`} className="chip">
-                #{t}
+            {item.tags.slice(0, 8).map((tag) => (
+              <Link key={tag} to={`/all?tag=${encodeURIComponent(tag)}`} className="chip">
+                #{tag}
               </Link>
             ))}
           </div>
+        </RailSection>
+      )}
+      {relatedItems.length > 0 && (
+        <RailSection title={t("item.related_items")}>
+          <ul className="divide-y divide-line-soft">
+            {relatedItems.map((rel) => (
+              <li key={rel.id} className="py-2.5 first:pt-0 last:pb-0">
+                <Link
+                  to={`/items/${rel.id}`}
+                  prefetch="intent"
+                  className="group block"
+                >
+                  <div className="line-clamp-2 text-[13px] font-medium leading-[1.45] text-ink-2 transition-colors group-hover:text-accent">
+                    {rel.title}
+                  </div>
+                  <div className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11.5px] text-ink-4">
+                    <span className="truncate max-w-[120px]">{rel.sourceName}</span>
+                    <span>·</span>
+                    <span suppressHydrationWarning>{relativeTime(rel.timelineAt, locale)}</span>
+                    {rel.matchedTag && (
+                      <>
+                        <span>·</span>
+                        <span className="text-ink-3">#{rel.matchedTag}</span>
+                      </>
+                    )}
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </RailSection>
       )}
     </>
@@ -578,6 +609,34 @@ export default function ItemPage() {
                   <li key={s.publicId}>
                     <Link to={`/story/${s.publicId}`} className="block py-2.5 text-[14px] text-ink-2 hover:text-accent">
                       {s.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {relatedItems.length > 0 && (
+            <section className="mt-8 border-t border-line pt-6 lg:hidden">
+              <h2 className="mb-2 text-[14px] font-semibold text-ink">{t("item.related_items")}</h2>
+              <ul className="divide-y divide-line-soft">
+                {relatedItems.map((rel) => (
+                  <li key={rel.id}>
+                    <Link to={`/items/${rel.id}`} prefetch="intent" className="group block py-2.5">
+                      <div className="line-clamp-2 text-[14px] font-medium leading-snug text-ink-2 group-hover:text-accent">
+                        {rel.title}
+                      </div>
+                      <div className="mt-1 flex flex-wrap items-center gap-x-1.5 text-[12px] text-ink-4">
+                        <span>{rel.sourceName}</span>
+                        <span>·</span>
+                        <span suppressHydrationWarning>{relativeTime(rel.timelineAt, locale)}</span>
+                        {rel.matchedTag && (
+                          <>
+                            <span>·</span>
+                            <span className="text-ink-3">#{rel.matchedTag}</span>
+                          </>
+                        )}
+                      </div>
                     </Link>
                   </li>
                 ))}

@@ -165,6 +165,7 @@ export const zhTW: Record<TranslationKey, string> = {
   "item.link_copied": "連結已複製",
   "item.export_markdown": "匯出 Markdown",
   "item.related_stories": "相關事件",
+  "item.related_items": "相關推薦",
   "item.body_translation": "正文 · 中文翻譯",
   "item.body_original": "正文 · 原文",
   "item.body": "正文",

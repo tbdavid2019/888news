@@ -167,6 +167,7 @@ export type TranslationKey =
   | "item.link_copied"
   | "item.export_markdown"
   | "item.related_stories"
+  | "item.related_items"
   | "item.body_translation"
   | "item.body_original"
   | "item.body"

@@ -2,6 +2,17 @@
 
 本專案遵循語意化版本（Semantic Versioning）與時序更新原則，記錄所有架構升級、功能迭代、UI/UX 優化與 Bug 修復。
 
+## [2026-12-23] — 文章頁右側「相關推薦」模組與 `AGENTS.md` 主題定期巡檢規範
+
+- **文章詳情頁新增「相關推薦」模組 (`packages/backend/src/publication/related.ts`, `packages/backend/src/publication/detail.ts`, `apps/web/app/routes/item.tsx`)**：
+  - 後端在載入 `/api/site/items/:id` 時並行查詢近 30 天精選文章，依實體標籤（權重 +3）、主題標籤（+2）、同分類（+1）與時效性排序，並自動排除同事件（`fact_id`）重複報導，回傳最多 5 篇 `relatedItems`（附來源、發布時間與命中的 `#標籤`）。
+  - 桌機版於文章右側欄「標籤」下方呈現「相關推薦」，有效填補右側下方留白並預留底部間距避免與懸浮「AI 伴隨問答」按鈕重疊；手機版則同步顯示於文末討論區上方。
+  - 新增單元測試 `tests/related-items.test.ts` 驗證排序權重、同事件去重與內部 `entity:` 標籤過濾。
+- **將定期巡檢與汰換冷門主題規則寫入 `AGENTS.md`**：
+  - 明確規定後續開發時主動比對線上 `/api/site/topics`、`/api/site/hot` 與最新產業熱詞，檢討並合併／下架長期文章過少或退燒的主題，且同步更新 `topics.json`、`taxonomy.ts`、`content-understanding.md` 與 `backfill-topic-tags.ts`。
+
+---
+
 ## [2026-12-23] — 全面盤點並對齊 2026 年底 AI／科技熱詞與站內高聲量主題
 
 - **補齊 7 個站內破百篇的高聲量主題 (`industry/topics.json`, `industry/taxonomy.ts`, `industry/prompts/content-understanding.md`, `scripts/backfill-topic-tags.ts`)**：

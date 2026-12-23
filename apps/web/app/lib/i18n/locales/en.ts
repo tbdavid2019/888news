@@ -165,6 +165,7 @@ export const en: Record<TranslationKey, string> = {
   "item.link_copied": "Link copied",
   "item.export_markdown": "Export Markdown",
   "item.related_stories": "Related Stories",
+  "item.related_items": "Related Reading",
   "item.body_translation": "Body · Translation",
   "item.body_original": "Body · Original",
   "item.body": "Body",

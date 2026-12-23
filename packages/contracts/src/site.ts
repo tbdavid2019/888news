@@ -137,6 +137,15 @@ export interface OutlineEntry {
   level: number;
 }
 
+export interface RelatedItemRef {
+  id: string;
+  title: string;
+  sourceName: string;
+  timelineAt: string;
+  score: number | null;
+  matchedTag: string | null;
+}
+
 export interface ItemDetail extends ItemSummary {
   readingMode: "full" | "summary-only";
   author: string | null;
@@ -145,6 +154,7 @@ export interface ItemDetail extends ItemSummary {
   body: { zh: string | null; original: string | null; zhKind: "translation" | "original" | null; complete: boolean } | null;
   outline: OutlineEntry[];
   relatedStories: StoryRef[];
+  relatedItems: RelatedItemRef[];
   indexable: boolean;
   markdownAvailable: boolean;
   group: GroupInfo | null;

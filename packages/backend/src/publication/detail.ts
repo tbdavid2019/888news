@@ -1,11 +1,12 @@
 // Item detail and Markdown export, both behind the same visibility and licence rules.
-import type { ItemDetail, SiteItemDetail, OutlineEntry, StoryRef } from "@aihot/contracts/site";
+import type { ItemDetail, SiteItemDetail, OutlineEntry, RelatedItemRef, StoryRef } from "@aihot/contracts/site";
 import TurndownService from "turndown";
 import { sql } from "../db.ts";
 import { proxyBodyImages } from "../media/imgproxy.ts";
 import { cleanTweetText, renderTablesInHtml, textToHtml, tweetTextToHtml } from "../content/sanitize.ts";
 import { ITEM_COLUMNS, ITEM_FROM, selectedCondition, toItemSummary, xView, type ItemRow } from "./items.ts";
 import { itemUrl } from "./links.ts";
+import { rankRelatedItems, type RelatedCandidateRow } from "./related.ts";
 import { hasItemPage } from "./rules.ts";
 import { SITE } from "@aihot/industry/site";
 import { stripTags } from "../lib/text.ts";
@@ -44,6 +45,40 @@ async function loadRow(id: string): Promise<DetailRow | null> {
   return row ?? null;
 }
 
+async function loadRelatedItems(row: DetailRow, now: Date, limit = 5): Promise<RelatedItemRef[]> {
+  const recentFrom = new Date(now.getTime() - 30 * 86400_000);
+  const candidates: RelatedCandidateRow[] = [];
+
+  if (row.tags.length > 0) {
+    const byTags = await sql<RelatedCandidateRow[]>`
+      SELECT p.article_id AS id, p.title, s.name AS source_name, p.timeline_at, p.score, p.tags, p.category, p.fact_id
+      FROM publications p
+      JOIN sources s ON s.id = p.source_id
+      WHERE ${selectedCondition(now)}
+        AND p.article_id <> ${row.id}
+        AND p.timeline_at >= ${recentFrom}
+        AND p.tags && ${row.tags}::text[]
+      ORDER BY p.timeline_at DESC
+      LIMIT 40`;
+    candidates.push(...byTags);
+  }
+
+  let ranked = rankRelatedItems(row, candidates, limit);
+  if (ranked.length < limit) {
+    const fallback = await sql<RelatedCandidateRow[]>`
+      SELECT p.article_id AS id, p.title, s.name AS source_name, p.timeline_at, p.score, p.tags, p.category, p.fact_id
+      FROM publications p
+      JOIN sources s ON s.id = p.source_id
+      WHERE ${selectedCondition(now)}
+        AND p.article_id <> ${row.id}
+        ${row.category ? sql`AND p.category = ${row.category}` : sql``}
+      ORDER BY p.timeline_at DESC
+      LIMIT 20`;
+    ranked = rankRelatedItems(row, [...candidates, ...fallback], limit);
+  }
+  return ranked;
+}
+
 /**
  * Public detail (rules.hasItemPage): items the lists leave out (low relevance, merged duplicates, no
  * Chinese summary yet) keep a noindex page; withdrawn and hot_signal items are a 404.
@@ -66,6 +101,7 @@ export async function loadItemDetail(id: string, now = new Date()): Promise<Deta
       body: null,
       outline: [],
       relatedStories: [],
+      relatedItems: [],
       indexable: false,
       markdownAvailable: false,
       group: null,
@@ -73,11 +109,14 @@ export async function loadItemDetail(id: string, now = new Date()): Promise<Deta
     return { kind: "found", detail, row };
   }
 
-  const related = await sql<StoryRef[]>`
-    SELECT DISTINCT st.public_id::text AS "publicId", st.title
-    FROM fact_articles fa JOIN facts f ON f.id = fa.fact_id JOIN stories st ON st.id = f.story_id
-    WHERE fa.article_id = ${id} AND fa.role <> 'mention' AND st.merged_into IS NULL
-    LIMIT 6`;
+  const [related, relatedItems] = await Promise.all([
+    sql<StoryRef[]>`
+      SELECT DISTINCT st.public_id::text AS "publicId", st.title
+      FROM fact_articles fa JOIN facts f ON f.id = fa.fact_id JOIN stories st ON st.id = f.story_id
+      WHERE fa.article_id = ${id} AND fa.role <> 'mention' AND st.merged_into IS NULL
+      LIMIT 6`,
+    loadRelatedItems(row, now),
+  ]);
 
   let body: ItemDetail["body"] = null;
   let outline: OutlineEntry[] = [];
@@ -136,6 +175,7 @@ export async function loadItemDetail(id: string, now = new Date()): Promise<Deta
     body,
     outline,
     relatedStories: related,
+    relatedItems,
     indexable: row.indexable,
     markdownAvailable: markdownAvailable(row),
     group,
