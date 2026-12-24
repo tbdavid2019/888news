@@ -2,6 +2,16 @@
 
 本專案遵循語意化版本（Semantic Versioning）與時序更新原則，記錄所有架構升級、功能迭代、UI/UX 優化與 Bug 修復。
 
+## [2026-12-24] — 每週主題與熱詞巡檢：新增 PyTorch、n8n、LangChain、OpenClaw 主題並補齊 Antigravity／EIM-1／SpaceXSI 識別
+
+- **新增 4 個站內高聲量生態主題 (`industry/topics.json`, `industry/taxonomy.ts`, `scripts/backfill-topic-tags.ts`)**：
+  - 比對 `/api/site/topics`、`/api/site/pool` 與一手追蹤信源，補齊尚未建主題頁的四個高聲量技術／產品生態：`n8n 自動化`（`n8n`，池內 199 篇）、`PyTorch`（`pytorch`，池內 174 篇）、`LangChain / LangGraph`（`langchain`，池內 118 篇）與 `OpenClaw`（`openclaw`，池內 116 篇），總主題數由 62 個擴充至 66 個，同步建立 `ENTITIES`、`IDENTITY_LEXICON`、`PUBLISHER_DOMAINS` 與歷史回填規則。
+- **更新近期旗艦模型與產品熱詞 (`industry/topics.json`, `industry/taxonomy.ts`, `industry/prompts/rules-domain.md`, `scripts/backfill-topic-tags.ts`)**：
+  - 為 `Google` 補入週活躍破 500 萬的開發工具 `Antigravity`（池內 140 篇）與 `Gemini 4` 系列追蹤，並新增 `entity:google` 歷史回填規則；同步將 `Antigravity` 加入 `coding` 主題介紹與 `TAG_SYNONYMS`。
+  - 為 `OpenAI` 身份詞典補入 `EIM-1`（`/api/site/hot` 熱度第 2），為 `Anthropic` 主題補入 `Fable` 系列，為 `SpaceX` 補入 `SpaceXSI` 別名與歷史回填正則，並更新 `rules-domain.md` 專有名詞範例至 2026 年底最新模型線（GPT-6、Claude Fable 5、Muse Spark、Gemini 4、DeepSeek-V4.1、Qwen3.8、GLM-5.4、Kimi K3）。
+- **主題健康度盤點**：
+  - `indie-dev` 目前總文章數 5 篇且近 30 天新增 2 篇；其餘 10 個少於 10 篇的主題（`elevenlabs`、`mistral`、`intel`、`perplexity`、`github`、`cloudflare`、`vercel`、`amd`、`spacex`、`memory`）均於 2026-12-23 上線（未滿 14 天）且池內已有 131–1,222 篇歷史文章待正式機執行 `backfill-topic-tags.ts`，故全部予以保留不誤刪。
+
 ## [2026-12-23] — 每週主題與熱詞巡檢：補齊 GitHub 主題並更新 2026 年底模型／產品詞典
 
 - **新增高聲量主題 `GitHub` (`industry/topics.json`, `industry/taxonomy.ts`, `scripts/backfill-topic-tags.ts`)**：

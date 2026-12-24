@@ -107,8 +107,8 @@ const BACKFILL_RULES: BackfillRule[] = [
   {
     tag: "entity:spacex",
     slug: "spacex",
-    regex: "\\b(spacex|starship|starlink)\\b|星艦|星鏈",
-    description: "SpaceX 與 Starlink 航太動態",
+    regex: "\\b(spacex(?:si)?|starship|starlink)\\b|星艦|星鏈",
+    description: "SpaceX、SpaceXSI 與 Starlink 航太及前沿安全動態",
   },
   {
     tag: "entity:perplexity",
@@ -127,6 +127,36 @@ const BACKFILL_RULES: BackfillRule[] = [
     slug: "github",
     regex: "\\b(github\\s+(copilot|actions|models|spark|enterprise|advanced\\s+security|cli|desktop|sponsors|pages)|github\\.blog)\\b",
     description: "GitHub Copilot、Actions 與平台生態動態",
+  },
+  {
+    tag: "entity:google",
+    slug: "google",
+    regex: "\\bantigravity\\b",
+    description: "補標 Google Antigravity 開發工具與代理生態文章",
+  },
+  {
+    tag: "entity:pytorch",
+    slug: "pytorch",
+    regex: "\\bpytorch\\b",
+    description: "PyTorch 深度學習框架與編譯器生態",
+  },
+  {
+    tag: "entity:n8n",
+    slug: "n8n",
+    regex: "\\bn8n\\b",
+    description: "n8n 工作流自動化與 AI Agent 串接",
+  },
+  {
+    tag: "entity:langchain",
+    slug: "langchain",
+    regex: "\\b(langchain|langgraph|langsmith)\\b",
+    description: "LangChain、LangGraph 與 LangSmith 編排生態",
+  },
+  {
+    tag: "entity:openclaw",
+    slug: "openclaw",
+    regex: "\\b(openclaw|clawops)\\b",
+    description: "OpenClaw 開源 AI 助理生態與安全防護",
   },
 ];
 

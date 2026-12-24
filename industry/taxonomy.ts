@@ -70,11 +70,11 @@ export const TAG_SYNONYMS: Readonly<Record<string, string>> = {
   // 專家觀點（去「大佬」中國俚語）
   "大佬观点": "專家觀點", "大佬觀點": "專家觀點", "大老觀點": "專家觀點", "大佬": "專家觀點", "大老": "專家觀點", "观点": "專家觀點", "觀點": "專家觀點", "领袖观点": "專家觀點", "領袖觀點": "專家觀點",
   // 程式開發（去「編碼」中國用語）
-  "编码": "程式開發", "編碼": "程式開發", "coding": "程式開發", "vibe coding": "程式開發", "agentic coding": "程式開發", "代码": "程式開發", "程式碼": "程式開發", "写代码": "程式開發", "寫程式": "程式開發",
+  "编码": "程式開發", "編碼": "程式開發", "coding": "程式開發", "vibe coding": "程式開發", "agentic coding": "程式開發", "antigravity": "程式開發", "代码": "程式開發", "程式碼": "程式開發", "写代码": "程式開發", "寫程式": "程式開發",
   // 推理與測試期運算
   "test-time compute": "推理", "測試期運算": "推理", "reasoning": "推理",
   // Agent 與上下文工程
-  "agentic": "Agent", "agentic ai": "Agent", "agent memory": "Agent", "context engineering": "Agent", "harness engineering": "Agent", "parallel agents": "Agent", "multi-agent": "Agent", "多代理": "Agent",
+  "agentic": "Agent", "agentic ai": "Agent", "agent memory": "Agent", "context engineering": "Agent", "harness engineering": "Agent", "parallel agents": "Agent", "multi-agent": "Agent", "多代理": "Agent", "openclaw": "Agent", "langchain": "Agent", "langgraph": "Agent",
   // MCP、A2A 與 Agent Skills
   "mcp": "MCP/工具調用", "webmcp": "MCP/工具調用", "a2a": "MCP/工具調用", "agent skills": "MCP/工具調用", "skills": "MCP/工具調用", "tool use": "MCP/工具調用", "function calling": "MCP/工具調用",
   // 邊緣端 / 裝置端（去「端側」中國用語）
@@ -147,7 +147,7 @@ export const ENTITIES: Record<string, EntityDefinition> = {
   google: {
     name: "Google",
     displayTag: "Google",
-    aliases: ["Google", "DeepMind", "Gemini", "谷歌", "Alphabet"],
+    aliases: ["Google", "DeepMind", "Gemini", "Antigravity", "谷歌", "Alphabet"],
     ticker: { symbol: "GOOGL", exchange: "NASDAQ", shortName: "Alphabet" },
   },
   deepseek: { name: "DeepSeek", displayTag: "DeepSeek", aliases: ["DeepSeek", "深度求索"] },
@@ -223,7 +223,7 @@ export const ENTITIES: Record<string, EntityDefinition> = {
   spacex: {
     name: "SpaceX",
     displayTag: "SpaceX",
-    aliases: ["SpaceX", "Starship", "星艦", "Starlink", "星鏈"],
+    aliases: ["SpaceX", "SpaceXSI", "Starship", "星艦", "Starlink", "星鏈"],
   },
   mistral: { name: "Mistral", displayTag: "Mistral", aliases: ["Mistral", "Mixtral", "Magistral", "Devstral", "Codestral"] },
   perplexity: { name: "Perplexity", displayTag: "Perplexity", aliases: ["Perplexity", "Sonar"] },
@@ -242,6 +242,10 @@ export const ENTITIES: Record<string, EntityDefinition> = {
   },
   "hugging-face": { name: "Hugging Face", displayTag: "Hugging Face", aliases: ["Hugging Face"] },
   github: { name: "GitHub", displayTag: "GitHub", aliases: ["GitHub", "GitHub Copilot", "GitHub Actions", "GitHub Models", "GitHub Spark"] },
+  pytorch: { name: "PyTorch", displayTag: null, aliases: ["PyTorch", "torch.compile", "TorchDynamo"] },
+  n8n: { name: "n8n", displayTag: null, aliases: ["n8n"] },
+  langchain: { name: "LangChain", displayTag: null, aliases: ["LangChain", "LangGraph", "LangSmith"] },
+  openclaw: { name: "OpenClaw", displayTag: null, aliases: ["OpenClaw", "ClawOps"] },
   cursor: { name: "Cursor", displayTag: null, aliases: ["Cursor", "Anysphere"] },
   openrouter: { name: "OpenRouter", displayTag: null, aliases: ["OpenRouter"] },
 };
@@ -251,9 +255,9 @@ export const ENTITIES: Record<string, EntityDefinition> = {
  * 行业没有这个问题时可以留空数组。
  */
 export const IDENTITY_LEXICON: ReadonlyArray<{ id: string; name: string; patterns: RegExp[] }> = [
-  { id: "openai", name: "OpenAI", patterns: [/openai|chatgpt|\bgpt-?(?:[o\d]|ada)\b|\bsora\b|\bcodex\b/i] },
+  { id: "openai", name: "OpenAI", patterns: [/openai|chatgpt|\bgpt-?(?:[o\d]|ada)\b|\bsora\b|\bcodex\b|\beim-?\d+\b/i] },
   { id: "anthropic", name: "Anthropic", patterns: [/anthropic|\bclaude\b/i, /\b(?:opus|sonnet|haiku)\s*\d+(?:[.\-]\d+)*\b/i, /\bfable\s*\d+(?:[.\-]\d+)*\b|\bmythos\b/i] },
-  { id: "google", name: "Google / Gemini", patterns: [/google|deepmind|\bgemini\b|\bgemma\b|notebooklm|\bveo\s?\d|\bAlphaFold\b|\bAMIE\b/i] },
+  { id: "google", name: "Google / Gemini", patterns: [/google|deepmind|\bgemini\b|\bgemma\b|\bantigravity\b|notebooklm|\bveo\s?\d|\bAlphaFold\b|\bAMIE\b/i] },
   { id: "deepseek", name: "DeepSeek", patterns: [/deepseek|深度求索/i] },
   { id: "xai", name: "xAI / Grok", patterns: [/\bxai\b|\bgrok\b/i] },
   { id: "meta", name: "Meta / Muse", patterns: [/\bMeta\b/, /\bmeta\s?ai\b|\bmuse\s?(?:spark|wonder|glimmer|ember|code|image|video|realtime|charm|ai)\b|\bmuse\.ai\b|\bllama\b/i] },
@@ -267,6 +271,10 @@ export const IDENTITY_LEXICON: ReadonlyArray<{ id: string; name: string; pattern
   { id: "qwen", name: "千問 Qwen", patterns: [/\bqwen|通義|通义|千問|千问/i] },
   { id: "hugging-face", name: "Hugging Face", patterns: [/hugging\s?face/i] },
   { id: "github", name: "GitHub", patterns: [/github/i] },
+  { id: "pytorch", name: "PyTorch", patterns: [/\bpytorch\b/i] },
+  { id: "n8n", name: "n8n", patterns: [/\bn8n\b/i] },
+  { id: "langchain", name: "LangChain", patterns: [/\b(?:langchain|langgraph|langsmith)\b/i] },
+  { id: "openclaw", name: "OpenClaw", patterns: [/\b(?:openclaw|clawops)\b/i] },
   { id: "cursor", name: "Cursor", patterns: [/\bCursor\b/] },
   { id: "kimi", name: "Kimi / 月之暗面", patterns: [/\bkimi\b|月之暗面|\bmoonshot\s?ai\b/i] },
   { id: "openrouter", name: "OpenRouter", patterns: [/openrouter/i] },
@@ -311,6 +319,9 @@ export const PUBLISHER_DOMAINS: ReadonlyArray<{ entityId: string; domains: reado
   { entityId: "elevenlabs", domains: ["elevenlabs.io"] },
   { entityId: "qwen", domains: ["qwen.ai"] },
   { entityId: "github", domains: ["github.blog"] },
+  { entityId: "pytorch", domains: ["pytorch.org"] },
+  { entityId: "n8n", domains: ["n8n.io"] },
+  { entityId: "langchain", domains: ["langchain.com"] },
   { entityId: "cursor", domains: ["cursor.com"] },
   { entityId: "openrouter", domains: ["openrouter.ai"] },
 ];

@@ -21,15 +21,15 @@
 
 2. 以下專有名詞**一律保留英文原文**，不翻譯不加中文括註：
    - 科技公司與專案名稱依原文保留，例如 OpenAI / Anthropic / Google DeepMind / xAI / Meta / Mistral / DeepSeek / Linux / PostgreSQL / Rust / Kubernetes / Hugging Face
-   - 模型族（舉例 + 通用規則）：GPT / Claude / Gemini / Llama / Qwen / Grok / o 系列 / DeepSeek / Mistral / Mixtral / Phi / Sora / Veo / Imagen
+   - 模型族（舉例 + 通用規則）：GPT / Claude / Fable / Gemini / Muse / Llama / Qwen / Grok / o 系列 / DeepSeek / Mistral / Mixtral / Phi / Sora / Veo / Imagen / Seedance
      **規則**：任何大型模型族名、產品代號一律保留英文
-   - 模型版本號（舉例 + 通用規則）：GPT-5 / Claude 4.7 / Claude Sonnet 4.6 / Llama 4 / Gemini 3 / o3 / o4 / DeepSeek-V4 / Qwen3.7
-     **規則**：版本號一字不改（包括字母數字後綴如 4o / 4.7 / 405B / V4 / R1），絕不「翻譯性擴寫」（不要把 "405B" 譯成「4050 億」，不要把 "V4" 譯成「第 4 代」）
+   - 模型版本號（舉例 + 通用規則）：GPT-6 / Claude 5.5 / Claude Fable 5 / Muse Spark / Gemini 4 / DeepSeek-V4.1 / Qwen3.8 / GLM-5.4 / Kimi K3
+     **規則**：版本號一字不改（包括字母數字後綴如 4o / 5.5 / 405B / V4.1 / R1），絕不「翻譯性擴寫」（不要把 "405B" 譯成「4050 億」，不要把 "V4" 譯成「第 4 代」）
    - 技術縮寫（舉例 + 通用規則）：LLM / RAG / RLHF / DPO / LoRA / QLoRA / PEFT / MoE / CoT / ReAct / KV cache / SOTA / AGI / MCP / ADK / NPU / GPU / TPU
      **規則**：保留原文中的技術縮寫，不自行套用 AI/ML 含義；依上下文保留 CVE、RCE、PoC、CPU、API 等縮寫
    - 評測基準（舉例 + 通用規則）：MMLU / GPQA / HumanEval / SWE-bench / SWE-bench Verified / AIME / HLE / ARC-AGI / ARC-AGI 2 / MT-Bench / Chatbot Arena / Aider Polyglot / LiveCodeBench
      **規則**：以 -bench / -eval 結尾或全大寫的評測名一律保留英文
-   - AI 工具／產品：Cursor / Copilot / Codex / Aider / Devin / Cline / Claude Code / Windsurf / Zed / v0 / Bolt / Lovable / Replit Agent
+   - AI 工具／產品：Cursor / Copilot / Codex / Antigravity / Aider / Devin / Cline / Claude Code / Windsurf / Zed / OpenClaw / n8n / v0 / Bolt / Lovable / Replit Agent
    - Agent 框架：LangChain / LangGraph / LlamaIndex / CrewAI / AutoGen / Pydantic AI / Vercel AI SDK / DSPy
    - 推論／部署：Ollama / vLLM / SGLang / TensorRT / Triton / CUDA / ROCm
    - 通用技術：API / SDK / CLI / IDE / SaaS / CDN / SSO / OAuth / JWT / WebSocket / SSE / gRPC
