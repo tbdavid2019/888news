@@ -46,7 +46,7 @@
   1. `industry/topics.json`（主題名稱、繁體中文描述、標籤與關聯主題）
   2. `industry/taxonomy.ts`（`ENTITIES`、`IDENTITY_LEXICON`、`TOPIC_TAGS`、`TAG_SYNONYMS`、`PUBLISHER_DOMAINS`）
   3. `industry/prompts/content-understanding.md`（讓模型打標時辨識最新標籤與產品名）
-  4. `scripts/backfill-topic-tags.ts`（讓歷史文章可回補新標籤）
+  4. `industry/topic-backfill.ts`（讓歷史文章於 worker 啟動時自動回補新標籤，亦可由 `scripts/backfill-topic-tags.ts` 手動執行）
 - **語系與用語一致**：面向讀者的主題名稱與介紹統一使用繁體中文（台灣慣用語）。
 
 ## 写代码与交付

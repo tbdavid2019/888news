@@ -43,7 +43,7 @@ Whenever you add, rename, merge, or remove a topic or hot term, keep all four fi
 1. `industry/topics.json` — topic `slug`, `name` (Traditional Chinese, Taiwan terminology), `group` (`company` | `field` | `genre`), `entityId` (if company), `tags`, `definition` (zh-TW), and valid `related` slugs.
 2. `industry/taxonomy.ts` — `ENTITIES`, `IDENTITY_LEXICON` (include zh-TW & zh-CN aliases + new flagship model names), `TOPIC_TAGS`, `TAG_SYNONYMS`, `PUBLISHER_DOMAINS`.
 3. `industry/prompts/content-understanding.md` — ensure the tagging prompt reflects any newly added `TOPIC_TAGS` or renamed flagship models.
-4. `scripts/backfill-topic-tags.ts` — add matching rules so historical articles can be backfilled into newly added tags/entities.
+4. `industry/topic-backfill.ts` — add matching rules so historical articles are automatically backfilled on worker startup (and via `scripts/backfill-topic-tags.ts` for manual/dry-run execution).
 
 ## 4. Validate, Document, and Ship
 
@@ -83,4 +83,4 @@ node --experimental-strip-types --test apps/web/tests/*.test.ts tests/podcast-re
 Then:
 1. Prepend a concise Traditional Chinese entry to `CHANGELOG.md` summarizing added, refreshed, or pruned topics.
 2. `git add` the changed files, `git commit -m "chore(topics): weekly topic and hot-term audit"`, and `git push origin main`.
-3. Report a short summary in Traditional Chinese (added / refreshed / pruned topics, plus any newly added tags that could benefit from running `node --env-file=.env scripts/backfill-topic-tags.ts` on the server).
+3. Report a short summary in Traditional Chinese (added / refreshed / pruned topics; worker startup automatically executes `backfillTopicTags()` after deploy).

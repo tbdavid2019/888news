@@ -2,6 +2,15 @@
 
 本專案遵循語意化版本（Semantic Versioning）與時序更新原則，記錄所有架構升級、功能迭代、UI/UX 優化與 Bug 修復。
 
+## [2026-12-24] — Worker 開機背景自動回填歷史主題標籤
+
+- **抽離回填規則與後端服務 (`industry/topic-backfill.ts`, `packages/backend/src/publication/topic-backfill.ts`)**：
+  - 將 `TOPIC_BACKFILL_RULES` 獨立至 `@888news/industry/topic-backfill`，並實作冪等的 `backfillTopicTags` 服務，支援 `dryRun` 與優雅停止檢查（`shouldStop`）。
+- **Worker 啟動時非阻塞自動回填 (`apps/worker/src/main.ts`, `scripts/backfill-topic-tags.ts`)**：
+  - `apps/worker` 啟動完成後於背景執行一次 `backfillTopicTags({ shouldStop: () => stopping })`，在完全不阻塞 `setup`、API 或 worker 佇列啟動的前提下，於每次部署自動將歷史 `publications` 與 `analyses` 補上新增的主題／實體標籤；原有 CLI `scripts/backfill-topic-tags.ts` 保留作為手動與 `--dry-run` 入口。
+- **規範文件與單元測試 (`AGENTS.md`, `.agents/skills/weekly-topic-audit/SKILL.md`, `tests/topic-backfill.test.ts`)**：
+  - 同步更新巡檢規則路徑說明，並新增單元測試驗證規則與 `topics.json`/`taxonomy.ts` 一致性、冪等重複執行、`dryRun` 與中斷保護。
+
 ## [2026-12-24] — 每週主題與熱詞巡檢：新增 PyTorch、n8n、LangChain、OpenClaw 主題並補齊 Antigravity／EIM-1／SpaceXSI 識別
 
 - **新增 4 個站內高聲量生態主題 (`industry/topics.json`, `industry/taxonomy.ts`, `scripts/backfill-topic-tags.ts`)**：

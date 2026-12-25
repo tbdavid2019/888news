@@ -11,6 +11,7 @@ import { registerPublicationJobs } from "@888news/backend/jobs/publication";
 import { importOfficialPrices, syncLeaderboardCatalog } from "@888news/backend/leaderboard/prices";
 import { registerSchedules } from "./schedules.ts";
 import { ensureContentTargets } from "@888news/backend/notify/deliver";
+import { backfillTopicTags } from "@888news/backend/publication/topic-backfill";
 import { startAskBridge } from "./ask.ts";
 import { startHeartbeat } from "@888news/backend/operations/heartbeat";
 
@@ -51,6 +52,19 @@ const heartbeat = startHeartbeat("worker");
 console.log(JSON.stringify({ level: "info", msg: "worker started", pid: process.pid }));
 
 let stopping = false;
+void backfillTopicTags({ shouldStop: () => stopping })
+  .then((res) => {
+    if (res.totalPubsUpdated > 0 || res.totalAnalysesUpdated > 0) {
+      console.log(JSON.stringify({
+        level: "info",
+        msg: "topic tags backfilled",
+        totalPubsUpdated: res.totalPubsUpdated,
+        totalAnalysesUpdated: res.totalAnalysesUpdated,
+        stopped: res.stopped,
+      }));
+    }
+  })
+  .catch((err: Error) => console.warn(JSON.stringify({ level: "warn", msg: "topic tags backfill failed", error: err.message })));
 const shutdown = async () => {
   if (stopping) return;
   stopping = true;
