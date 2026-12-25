@@ -142,7 +142,7 @@ import { useI18n } from "../../lib/i18n";
 
 function LoadState({ loading, error, next, onMore, onRetry, empty }: { loading: boolean; error: boolean; next: string | null; onMore: () => void; onRetry: () => void; empty: boolean }) {
   const { t } = useI18n();
-  if (loading && empty) return <div className="space-y-2 py-1">{[0, 1].map((i) => <div key={i} className="skeleton h-4" />)}</div>;
+  if (loading && empty) return <div className="py-1"><div className="skeleton h-8 w-full" /></div>;
   if (error) return <button type="button" onClick={onRetry} className="py-1 text-[12.5px] text-hot">{t("feed.load_failed")}</button>;
   if (next && !loading) return <button type="button" onClick={onMore} className="py-1 text-[12.5px] text-accent hover:underline">{t("feed.load_more")}</button>;
   return null;
