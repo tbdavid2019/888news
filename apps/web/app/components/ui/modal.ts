@@ -1,6 +1,7 @@
 // Shared lifecycle for the sheet, search and image viewer: only the top layer handles the keyboard,
 // and scrolling stays locked until the last layer closes, including when one dialog replaces another.
 import { useEffect, useRef, type RefObject } from "react";
+import { isImeComposing } from "../../lib/ime";
 
 const layers: object[] = [];
 let pageOverflow = "";
@@ -30,7 +31,7 @@ export function useModal({ open, panel, onClose, initialFocus, returnFocus, onKe
     if (!element.contains(document.activeElement)) (initialFocus?.current ?? element).focus({ preventScroll: true });
     const onKey = (event: KeyboardEvent) => {
       if (layers.at(-1) !== layer) return;
-      if (event.key === "Escape") {
+      if (event.key === "Escape" && !isImeComposing(event)) {
         event.preventDefault();
         current.current.onClose();
       } else if (event.key === "Tab") {

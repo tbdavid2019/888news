@@ -4,6 +4,7 @@ import type { Route } from "./+types/audit";
 import { adminGet } from "../../lib/admin.server";
 import { bj } from "../../features/admin/format";
 import { AdminPage, Card, DataTable, Input, Json, Pager } from "../../features/admin/ui";
+import { useImeFormProps } from "../../lib/ime";
 
 interface Row {
   id: number;
@@ -32,9 +33,10 @@ function subjectLink(subject: string | null) {
 
 export default function Audit({ loaderData }: Route.ComponentProps) {
   const [sp] = useSearchParams();
+  const imeFormProps = useImeFormProps();
   return (
     <AdminPage title="審計記錄" subtitle="所有人工操作：誰、何時、改了什麼、原因為何。">
-      <Form method="get" className="mb-4 flex max-w-xl gap-2">
+      <Form method="get" className="mb-4 flex max-w-xl gap-2" {...imeFormProps}>
         <Input name="action" defaultValue={sp.get("action") ?? ""} placeholder="操作前綴，例如 content. 或 source." aria-label="依操作篩選" />
         <Input name="subject" defaultValue={sp.get("subject") ?? ""} placeholder="對象，例如 source:openai-blog" aria-label="依對象篩選" />
       </Form>

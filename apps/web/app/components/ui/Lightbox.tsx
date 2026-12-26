@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { Presence } from "./Presence";
 import { IconArrowLeft, IconArrowRight, IconClose } from "../icons";
+import { isImeComposing } from "../../lib/ime";
 
 export interface LightboxImage {
   src: string;
@@ -32,7 +33,7 @@ export function Lightbox({ images, index, onIndex, onClose }: { images: Lightbox
       if (at !== null && count > 1) go((at + by + count) % count);
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") state.current.onClose();
+      if (e.key === "Escape" && !isImeComposing(e)) state.current.onClose();
       else if (e.key === "ArrowRight") step(1);
       else if (e.key === "ArrowLeft") step(-1);
       else if (e.key === "Tab") {

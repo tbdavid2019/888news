@@ -2,6 +2,19 @@
 
 本專案遵循語意化版本（Semantic Versioning）與時序更新原則，記錄所有架構升級、功能迭代、UI/UX 優化與 Bug 修復。
 
+## [2026-12-26] — 全面補齊搜尋框、表單輸入與彈窗的中文輸入法 (IME) 防護
+
+- **共用 IME 組合狀態防護模組 (`apps/web/app/lib/ime.ts`)**：
+  - 新增 `isImeComposing`、`shouldPreventImeFormEnter`、`useImeComposition`、`useImeInputProps` 與 `useImeFormProps`，同時涵蓋標準 `isComposing`、舊版／WebKit `keyCode === 229`、`key === "Process"`、`compositionstart`/`compositionend` 追蹤與 `onBlur` 狀態重置，並針對 Safari 先觸發 `compositionend` 再觸發 `keydown (Enter)` 的瀏覽器特性加入 50ms 緩衝期（僅攔截 `<input>` 隱含送出，保留 `<textarea>` 原生換行行為）。
+- **全站搜尋框與輸入表單補齊防護**：
+  - **前台全站搜尋 (`apps/web/app/features/feed/Filters.tsx`)**：為桌機與手機版 `SearchField` 的 `<Form>` 與 `<input>` 加上 IME 防護，避免中文輸入法選字按 `Enter` 時直接觸發搜尋送出；同步保護 `/` 快捷聚焦。
+  - **AI 伴隨助手 (`apps/web/app/components/ask/AskCompanion.tsx`)**：升級提問 `<textarea>` 與 `<form>` 為共用 IME 防護（補齊 Safari 與 `keyCode === 229` 防護），並保護模型搜尋輸入框。
+  - **意見反饋與管理後台 (`apps/web/app/routes/feedback.tsx`, `apps/web/app/routes/admin-login.tsx`, `apps/web/app/features/admin/ui.tsx`, `apps/web/app/routes/admin/{content,sources,audit,feedback}.tsx`)**：為後台共用 `Input`、`ReasonDialog`、意見反饋表單、後台登入及所有後台搜尋／篩選表單補齊 IME 防護；另同步保護主題篩選與 Podcast 頻道搜尋框 (`topics.tsx`, `podcast/channels.tsx`)。
+- **彈窗與選單 `Escape` 鍵防誤觸 (`modal.ts`, `Menu.tsx`, `Lightbox.tsx`, `Faces.tsx`, `PwaInstall.tsx`, `PosterSheet.tsx`, `AskCompanion.tsx`, `ReasonDialog`)**：
+  - 在輸入法組字期間按下 `Escape` 取消選字框時，不再誤觸關閉對話框、燈箱或選單。
+- **單元測試 (`apps/web/tests/ime.test.ts`)**：
+  - 補齊 `isImeComposing`、Safari `compositionend` 時序視窗、`<textarea>` 豁免與各主要搜尋／表單元件接線回歸測試。
+
 ## [2026-12-24] — Worker 開機背景自動回填歷史主題標籤
 
 - **抽離回填規則與後端服務 (`industry/topic-backfill.ts`, `packages/backend/src/publication/topic-backfill.ts`)**：

@@ -6,6 +6,7 @@ import { pageMeta } from "../lib/seo";
 import { PillTabs } from "../components/ui/Tabs";
 import { EmptyState } from "../components/ui/Page";
 import { IconClose, IconSearch } from "../components/icons";
+import { useImeInputProps } from "../lib/ime";
 
 interface TopicSummary {
   slug: string;
@@ -45,6 +46,7 @@ export default function TopicsPage() {
   const { locale, t } = useI18n();
   const [sort, setSort] = useState<TopicSort>("hot");
   const [query, setQuery] = useState("");
+  const imeInputProps = useImeInputProps();
 
   const hasPopulatedTopics = useMemo(() => topics.some((item) => item.total >= 5), [topics]);
   const normalizedQuery = query.trim().toLowerCase();
@@ -138,6 +140,7 @@ export default function TopicsPage() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={t("topics.filter_placeholder")}
+                {...imeInputProps}
                 className="h-8 w-full rounded-full bg-bg-sunk pl-8 pr-8 text-[13px] text-ink outline-none ring-1 ring-inset ring-line-soft transition-[background-color,box-shadow] placeholder:text-ink-4 hover:ring-line-strong focus:bg-surface focus:ring-accent"
               />
               {query && (

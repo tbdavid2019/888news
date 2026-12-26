@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { HotParticipant } from "@888news/contracts/site";
 import { shortSourceName } from "../../lib/format";
+import { isImeComposing } from "../../lib/ime";
 import { SourceAvatar } from "../../components/ui/SourceAvatar";
 
 /**
@@ -51,7 +52,9 @@ function FacesButton({ participants, total, names, children }: { participants: H
     const onDown = (e: PointerEvent) => {
       if (!root.current?.contains(e.target as Node) && !popup.current?.contains(e.target as Node)) close();
     };
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !isImeComposing(e)) close();
+    };
     document.addEventListener("pointerdown", onDown);
     document.addEventListener("keydown", onKey);
     window.addEventListener("scroll", close, { passive: true });

@@ -5,6 +5,7 @@ import { SITE } from "@888news/industry/site";
 import { IconClose, IconSearch } from "../../components/icons";
 import { PillTabs } from "../../components/ui/Tabs";
 import { useI18n, type TranslationKey } from "../../lib/i18n";
+import { isImeComposing, useImeFormProps, useImeInputProps } from "../../lib/ime";
 import { categoryFilters } from "./category-filters";
 
 /**
@@ -30,7 +31,7 @@ export function CategoryTabs({ base, category, channel = "all", layoutId, size =
 function useSlashFocus(ref: React.RefObject<HTMLInputElement | null>) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "/" && !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || (e.target as HTMLElement)?.isContentEditable)) {
+      if (e.key === "/" && !isImeComposing(e) && !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || (e.target as HTMLElement)?.isContentEditable)) {
         e.preventDefault();
         ref.current?.focus();
       }
@@ -49,6 +50,8 @@ export function SearchField({ action = "/all", defaultValue = "", keep = {}, var
   const navigation = useNavigation();
   const inputRef = useRef<HTMLInputElement>(null);
   const { t } = useI18n();
+  const imeFormProps = useImeFormProps();
+  const imeInputProps = useImeInputProps();
   useEffect(() => setValue(defaultValue), [defaultValue]);
   useSlashFocus(inputRef);
   useEffect(() => {
@@ -59,7 +62,7 @@ export function SearchField({ action = "/all", defaultValue = "", keep = {}, var
 
   if (variant === "bar") {
     return (
-      <Form method="get" action={action} role="search" className="flex gap-2">
+      <Form method="get" action={action} role="search" className="flex gap-2" {...imeFormProps}>
         {hidden}
         <label className="relative flex-1">
           <span className="sr-only">{t("feed.search_label")}</span>
@@ -73,6 +76,7 @@ export function SearchField({ action = "/all", defaultValue = "", keep = {}, var
             maxLength={200}
             autoComplete="off"
             enterKeyHint="search"
+            {...imeInputProps}
             className="h-11 w-full rounded-full border border-line-strong bg-surface pl-10 pr-9 text-[15px] text-ink outline-none transition-[border-color,box-shadow] placeholder:text-ink-4 focus:border-accent focus:shadow-[0_0_0_3px_var(--accent-soft)]"
           />
           {value && (
@@ -89,7 +93,7 @@ export function SearchField({ action = "/all", defaultValue = "", keep = {}, var
   }
 
   return (
-    <Form method="get" action={action} role="search" className="group relative w-full shrink-0 lg:w-48 xl:w-56 2xl:w-60">
+    <Form method="get" action={action} role="search" className="group relative w-full shrink-0 lg:w-48 xl:w-56 2xl:w-60" {...imeFormProps}>
       {hidden}
       <label htmlFor="site-search" className="sr-only">
         {t("feed.search_label")}
@@ -104,6 +108,7 @@ export function SearchField({ action = "/all", defaultValue = "", keep = {}, var
         placeholder={t("feed.search_placeholder")}
         maxLength={200}
         autoComplete="off"
+        {...imeInputProps}
         className="h-[42px] w-full rounded-full bg-bg-sunk pl-10 pr-10 text-[14px] text-ink outline-none ring-1 ring-inset ring-line-soft transition-[background-color,box-shadow] placeholder:text-ink-4 hover:ring-line-strong focus:bg-surface focus:shadow-[0_0_0_3px_var(--accent-soft)] focus:ring-accent dark:bg-bg-muted/60 dark:focus:bg-surface"
       />
       {value ? (

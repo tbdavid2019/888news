@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
 import { ago, bj } from "./format";
 import { useI18n } from "../../lib/i18n";
+import { isImeComposing, useImeFormProps, useImeInputProps } from "../../lib/ime";
 
 export function AdminPage({ title, subtitle, actions, children }: { title: ReactNode; subtitle?: ReactNode; actions?: ReactNode; children: ReactNode }) {
   return (
@@ -191,7 +192,13 @@ export function Field({ label, hint, children }: { label: ReactNode; hint?: Reac
 }
 
 export function Input(props: React.ComponentProps<"input">) {
-  return <input {...props} className={`${INPUT} ${props.className ?? ""}`} />;
+  const imeProps = useImeInputProps({
+    onKeyDown: props.onKeyDown,
+    onCompositionStart: props.onCompositionStart,
+    onCompositionEnd: props.onCompositionEnd,
+    onBlur: props.onBlur,
+  });
+  return <input {...props} {...imeProps} className={`${INPUT} ${props.className ?? ""}`} />;
 }
 
 export function Textarea(props: React.ComponentProps<"textarea">) {
@@ -299,6 +306,14 @@ export function ReasonDialog({
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
   const hasChildren = Boolean(children);
+  const imeFormProps = useImeFormProps<HTMLFormElement>({
+    onSubmit: async (e) => {
+      e.preventDefault();
+      if (requireReason && !reason.trim()) return;
+      const closed = await onSubmit(reason.trim());
+      if (closed !== false) onClose();
+    },
+  });
 
   useEffect(() => {
     if (!open) return;
@@ -314,7 +329,7 @@ export function ReasonDialog({
       }
     }, 60);
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeRef.current();
+      if (e.key === "Escape" && !isImeComposing(e)) closeRef.current();
     };
     window.addEventListener("keydown", onKey);
     return () => {
@@ -337,12 +352,7 @@ export function ReasonDialog({
             exit={{ y: 10, scale: 0.98, opacity: 0 }}
             transition={{ duration: 0.22, ease: [0.25, 1, 0.5, 1] }}
             className={`relative flex max-h-[calc(100dvh-1.5rem)] w-full ${size === "lg" ? "max-w-2xl" : "max-w-lg"} flex-col overflow-hidden rounded-sheet bg-raised shadow-2xl ring-1 ring-line-strong sm:max-h-[calc(100dvh-3rem)]`}
-            onSubmit={async (e) => {
-              e.preventDefault();
-              if (requireReason && !reason.trim()) return;
-              const closed = await onSubmit(reason.trim());
-              if (closed !== false) onClose();
-            }}
+            {...imeFormProps}
           >
             <div className={`shrink-0 px-5 pt-5 ${hasChildren ? "border-b border-line pb-3.5" : "pb-2"}`}>
               <h2 className="text-[16px] font-semibold text-ink">{title}</h2>

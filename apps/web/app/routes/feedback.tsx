@@ -11,6 +11,7 @@ import { IconCheck, IconClose, IconImage } from "../components/icons";
 import { RingMark } from "../components/Logo";
 import { AsideCard, ReadingLayout } from "../components/ui/Page";
 import { useI18n } from "../lib/i18n";
+import { useImeFormProps, useImeInputProps } from "../lib/ime";
 
 /** Shared caches may keep this page for five minutes. */
 export function headers() {
@@ -181,6 +182,8 @@ export default function FeedbackPage() {
   const field = "w-full rounded-card bg-bg-sunk text-ink outline-none ring-1 ring-inset ring-line-soft transition-[background-color,box-shadow] placeholder:text-ink-4 hover:ring-line-strong focus:bg-surface focus:shadow-[0_0_0_3px_var(--accent-soft)] focus:ring-accent dark:bg-bg-muted/60 dark:focus:bg-surface";
   const label = "mb-2 block text-[13px] font-semibold text-ink";
   const canSend = draft.content.trim().length >= 2 && state.kind !== "sending" && (!captcha.enabled || !!turnstileToken || turnstileDegraded);
+  const imeFormProps = useImeFormProps<HTMLFormElement>({ onSubmit: submit });
+  const imeEmailProps = useImeInputProps();
   return (
     <ReadingLayout aside={<FeedbackAside />}>
       <header>
@@ -189,7 +192,7 @@ export default function FeedbackPage() {
       </header>
 
       <form
-        onSubmit={submit}
+        {...imeFormProps}
         onDragOver={(e) => {
           e.preventDefault();
           setDragging(true);
@@ -230,7 +233,7 @@ export default function FeedbackPage() {
             <label htmlFor="fb-email" className={label}>
               {t("feedback.email_label")} <span className="font-normal text-ink-4">{t("feedback.optional")}</span>
             </label>
-            <input id="fb-email" type="email" value={draft.email} onChange={(e) => setDraft({ ...draft, email: e.target.value })} placeholder={t("feedback.email_placeholder")} className={`${field} h-11 px-4 text-[14.5px]`} />
+            <input id="fb-email" type="email" value={draft.email} onChange={(e) => setDraft({ ...draft, email: e.target.value })} placeholder={t("feedback.email_placeholder")} {...imeEmailProps} className={`${field} h-11 px-4 text-[14.5px]`} />
           </div>
 
           <div>

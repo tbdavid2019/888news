@@ -7,6 +7,7 @@ import { useAdminAction } from "../../features/admin/action";
 import { bj } from "../../features/admin/format";
 import { FEEDBACK_STATUS } from "../../features/admin/labels";
 import { AdminPage, Badge, Button, Card, Empty, FilterChips, Input, Pager, ReasonDialog, Select, Textarea, Time } from "../../features/admin/ui";
+import { useImeFormProps } from "../../lib/ime";
 
 interface Feedback {
   id: number;
@@ -113,6 +114,7 @@ export default function FeedbackAdmin({ loaderData }: Route.ComponentProps) {
   const { rows, counts, bans, page } = loaderData;
   const [sp] = useSearchParams();
   const { run } = useAdminAction();
+  const imeFormProps = useImeFormProps();
   const total = Object.values(counts).reduce((a, b) => a + b, 0);
   return (
     <AdminPage title="意見反饋" subtitle="回覆經由郵件或推播發送，收件人、主題、正文確認後再發送；「已修復上線」需有生產環境驗證。">
@@ -121,7 +123,7 @@ export default function FeedbackAdmin({ loaderData }: Route.ComponentProps) {
           param="status"
           options={[{ value: "", label: "全部", count: total }, ...Object.entries(FEEDBACK_STATUS).map(([k, v]) => ({ value: k, label: v, count: counts[k] ?? 0 }))]}
         />
-        <Form method="get" className="w-full max-w-xs">
+        <Form method="get" className="w-full max-w-xs" {...imeFormProps}>
           {sp.get("status") && <input type="hidden" name="status" value={sp.get("status")!} />}
           <Input name="q" defaultValue={sp.get("q") ?? ""} placeholder="搜尋內容、信箱、頁面" aria-label="搜尋反饋" />
         </Form>

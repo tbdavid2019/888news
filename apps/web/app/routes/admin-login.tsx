@@ -7,6 +7,7 @@ import { apiGet } from "../lib/api.server.ts";
 import { Wordmark } from "../components/Logo";
 import { buttonClass } from "../components/ui/Controls";
 import { Turnstile } from "../components/ui/Turnstile.tsx";
+import { useImeFormProps } from "../lib/ime";
 
 const ERRORS: Record<string, string> = {
   wrong: "密碼不對，再試一次。",
@@ -35,6 +36,7 @@ export const headers: Route.HeadersFunction = () => ({ "Cache-Control": "no-stor
 
 export default function AdminLogin() {
   const { returnTo, error, password, feishu, captcha } = useLoaderData<typeof loader>();
+  const imeFormProps = useImeFormProps();
   const message = error ? (ERRORS[error] ?? ERRORS.wrong) : !password ? ERRORS.unset : null;
   return (
     <div className="flex min-h-dvh items-center justify-center bg-bg px-4">
@@ -43,7 +45,7 @@ export default function AdminLogin() {
           <Wordmark size={40} />
           <span className="text-[16px] font-bold text-ink">後臺管理</span>
         </div>
-        <form method="post" action="/api/auth/password" className="card mt-8 p-6">
+        <form method="post" action="/api/auth/password" className="card mt-8 p-6" {...imeFormProps}>
           <input type="hidden" name="return" value={returnTo} />
           <label htmlFor="password" className="block text-[13px] font-medium text-ink-2">
             管理員密碼

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { IconDownload, IconClose } from "../icons.tsx";
 import { useI18n } from "../../lib/i18n/index.ts";
+import { isImeComposing } from "../../lib/ime.ts";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -127,7 +128,7 @@ export function PwaAutoPrompt() {
   useEffect(() => {
     if (!isOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
+      if (e.key === "Escape" && !isImeComposing(e)) {
         recordPwaPromptDismissed();
         setIsOpen(false);
       }

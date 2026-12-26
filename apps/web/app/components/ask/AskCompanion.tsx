@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useLocation } from "react-router";
 import { getByokConfig, saveByokConfig, clearByokConfig, subscribeByokConfig, getDeviceFingerprint, type ByokProvider, type ByokConfig } from "../../lib/local-state";
 import { useCompanionState, setCompanionContext, closeCompanion, toggleCompanion, clearPendingQuestion, type CompanionContext } from "../../lib/companion-bus";
+import { isEnterKey, isImeComposing, useImeComposition, useImeFormProps, useImeInputProps } from "../../lib/ime";
 import { Bot, Settings, Trash2, RotateCw, AlertCircle, Lock, FileText, Lightbulb, Sparkles, Brain, X, Check, ShieldCheck } from "lucide-react";
 
 type Source = { title: string; url: string; text: string; kind: "site" | "web" };
@@ -238,7 +239,7 @@ export function AskCompanion() {
   const abort = useRef<AbortController | null>(null);
   const fetchModelsAbort = useRef<AbortController | null>(null);
   const lastFetchedSignature = useRef<string>("");
-  const composing = useRef(false);
+  const ime = useImeComposition();
   const chatScrollRef = useRef<HTMLDivElement | null>(null);
 
   // Detect current article context from DOM or bus
@@ -499,7 +500,7 @@ export function AskCompanion() {
 
   async function submitWithQuestion(targetQ: string, contextOverride?: CompanionContext) {
     const q = targetQ.trim();
-    if (composing.current || busy) return;
+    if (ime.stateRef.current.composing || busy) return;
 
     // Check if using default service and whether daily quota is exceeded
     if (isUsingDefault) {
@@ -746,10 +747,13 @@ export function AskCompanion() {
     await submitWithQuestion(question);
   }
 
+  const imeFormProps = useImeFormProps<HTMLFormElement>({ onSubmit: submit });
+  const imeModelSearchProps = useImeInputProps();
+
   useEffect(() => {
     if (!companion.isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
+      if (e.key === "Escape" && !isImeComposing(e)) {
         closeCompanion();
       }
     };
@@ -1008,6 +1012,7 @@ export function AskCompanion() {
                           placeholder={`篩選 ${availableModels.length} 款模型...`}
                           value={modelSearch}
                           onChange={(e) => setModelSearch(e.target.value)}
+                          {...imeModelSearchProps}
                         />
                       )}
                       <select className={inputClass} value={model} onChange={(e) => setModel(e.target.value)}>
@@ -1191,7 +1196,7 @@ export function AskCompanion() {
           </div>
 
           {/* Input Footer */}
-          <form onSubmit={submit} className="shrink-0 border-t border-line bg-surface p-2.5">
+          <form className="shrink-0 border-t border-line bg-surface p-2.5" {...imeFormProps}>
             {error && (
               <p role="alert" className="mb-1 inline-flex items-center gap-1 text-[12px] text-hot font-medium">
                 <AlertCircle size={13} className="shrink-0 text-current" />
@@ -1209,14 +1214,15 @@ export function AskCompanion() {
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
                 onKeyDown={(e) => {
-                  if (e.nativeEvent.isComposing || composing.current) return;
-                  if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+                  if (ime.isComposing(e)) return;
+                  if ((e.ctrlKey || e.metaKey) && isEnterKey(e)) {
                     e.preventDefault();
                     void submit();
                   }
                 }}
-                onCompositionStart={() => { composing.current = true; }}
-                onCompositionEnd={() => { composing.current = false; }}
+                onCompositionStart={ime.onCompositionStart}
+                onCompositionEnd={ime.onCompositionEnd}
+                onBlur={ime.onBlur}
                 placeholder={
                   isUsingDefault && quota && (quota.quotaExceeded || quota.remaining <= 0)
                     ? "今日 6 則免費額度已用完，請設定 BYOK 金鑰繼續..."

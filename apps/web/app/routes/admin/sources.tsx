@@ -5,6 +5,7 @@ import { adminGet } from "../../lib/admin.server";
 import { num } from "../../features/admin/format";
 import { HEALTH_LABEL, KIND_LABEL, MODE_LABEL } from "../../features/admin/labels";
 import { AdminPage, Badge, ButtonLink, Card, DataTable, Dot, FilterChips, healthTone, Input, Pager, Select, Stat, Time } from "../../features/admin/ui";
+import { useImeFormProps } from "../../lib/ime";
 
 interface SourceRow {
   id: string;
@@ -42,6 +43,7 @@ export default function Sources({ loaderData }: Route.ComponentProps) {
   const { rows, totals, page } = loaderData;
   const [sp] = useSearchParams();
   const navigate = useNavigate();
+  const imeFormProps = useImeFormProps();
   return (
     <AdminPage
       title="信源管理"
@@ -56,7 +58,7 @@ export default function Sources({ loaderData }: Route.ComponentProps) {
       </div>
       <Card pad={false}>
         <div className="flex flex-col gap-3 border-b border-line p-3 lg:flex-row lg:items-center lg:justify-between">
-          <Form method="get" className="flex w-full max-w-md gap-2" preventScrollReset>
+          <Form method="get" className="flex w-full max-w-md gap-2" preventScrollReset {...imeFormProps}>
             {["kind", "health", "mode"].map((k) => sp.get(k) && <input key={k} type="hidden" name={k} value={sp.get(k)!} />)}
             <Input name="q" defaultValue={sp.get("q") ?? ""} placeholder="名稱、ID 或網址" aria-label="搜尋信源" />
           </Form>

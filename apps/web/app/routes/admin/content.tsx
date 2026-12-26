@@ -4,6 +4,7 @@ import type { Route } from "./+types/content";
 import { adminGet } from "../../lib/admin.server";
 import { VISIBILITY_LABEL } from "../../features/admin/labels";
 import { AdminPage, Badge, Button, Card, DataTable, Empty, Input, Time } from "../../features/admin/ui";
+import { useImeFormProps } from "../../lib/ime";
 
 interface Row {
   id: string;
@@ -30,9 +31,10 @@ export default function Content({ loaderData }: Route.ComponentProps) {
   const { q, rows } = loaderData;
   const [sp] = useSearchParams();
   const navigate = useNavigate();
+  const imeFormProps = useImeFormProps();
   return (
     <AdminPage title="內容診斷" subtitle="按 ID、原文連結或標題找到任何一則內容，檢視它從信源到公開出口的完整歷程；下架、僅摘要、人工修正和重新處理都在詳情頁。">
-      <Form method="get" className="mb-5 flex max-w-2xl gap-2">
+      <Form method="get" className="mb-5 flex max-w-2xl gap-2" {...imeFormProps}>
         <Input name="q" defaultValue={sp.get("q") ?? ""} placeholder="內容 ID、URL 或標題關鍵字" aria-label="搜尋內容" autoFocus />
         <Button type="submit" tone="primary">搜尋</Button>
       </Form>

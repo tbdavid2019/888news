@@ -7,6 +7,7 @@ import { PodcastChannelCard } from "../../components/podcast-channel-card";
 import { useFollowedPodcasts } from "../../lib/local-state";
 import { PillTabs } from "../../components/ui/Tabs";
 import { IconSearch } from "../../components/icons";
+import { useImeInputProps } from "../../lib/ime";
 
 interface LoaderData {
   total: number;
@@ -40,6 +41,7 @@ export default function PodcastChannelsPage() {
   const followedIds = useFollowedPodcasts();
   const [activeTab, setActiveTab] = useState<"all" | "followed">("all");
   const [searchQuery, setSearchQuery] = useState("");
+  const imeInputProps = useImeInputProps();
 
   const filteredChannels = channels.filter((c) => {
     if (activeTab === "followed" && !followedIds.includes(c.id)) {
@@ -104,6 +106,7 @@ export default function PodcastChannelsPage() {
               placeholder="搜尋頻道名稱或簡介..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
+              {...imeInputProps}
               className="h-9 w-full rounded-full bg-bg-sunk pl-9 pr-4 text-[13.5px] text-ink outline-none ring-1 ring-inset ring-line-soft transition-[background-color,box-shadow] placeholder:text-ink-4 hover:ring-line-strong focus:bg-surface focus:ring-accent"
             />
           </div>

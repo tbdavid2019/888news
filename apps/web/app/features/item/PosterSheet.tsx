@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { SITE } from "@888news/industry/site";
 import { Presence } from "../../components/ui/Presence";
 import { IconClose, IconDownload, IconShare } from "../../components/icons";
+import { isImeComposing } from "../../lib/ime";
 
 export default function PosterSheet({ id, title, open, onClose }: { id: string; title: string; open: boolean; onClose: () => void }) {
   const src = `/og/posters/${id}.png`;
@@ -13,7 +14,9 @@ export default function PosterSheet({ id, title, open, onClose }: { id: string; 
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !isImeComposing(e)) onClose();
+    };
     const overflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
