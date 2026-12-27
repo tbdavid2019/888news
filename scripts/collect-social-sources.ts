@@ -169,6 +169,9 @@ export function parseRedditJson(payload: unknown, cfg: RedditTarget, since: Date
 }
 
 export function parseRedditRss(xml: string, cfg: RedditTarget, since: Date): IngestItem[] {
+  // RSS entries carry no score, so a configured minScore cannot be verified;
+  // omit entries rather than silently bypassing the threshold.
+  if ((cfg.minScore ?? 0) > 0) return [];
   const items: IngestItem[] = [];
   for (const entry of xml.split(/<entry>/).slice(1)) {
     const title = decodeEntities(entry.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? "").trim();
@@ -504,14 +507,25 @@ async function main(): Promise<void> {
     const ingestUrl = process.env.NEWS_INGEST_URL ?? "https://news2.david888.com";
     let first = true;
     let totalCreated = 0;
+    let pushAttempted = 0;
+    let pushFailed = 0;
     for (const result of results) {
       if (result.error || !result.items.length) continue;
-      const { created, requests } = await pushResult(result, ingestUrl, token, first);
-      if (requests > 0) first = false;
-      totalCreated += created;
-      console.error(`[push] ${result.sourceId}: sent ${result.items.length}, created ${created}`);
+      pushAttempted += 1;
+      try {
+        const { created, requests } = await pushResult(result, ingestUrl, token, first);
+        if (requests > 0) first = false;
+        totalCreated += created;
+        console.error(`[push] ${result.sourceId}: sent ${result.items.length}, created ${created}`);
+      } catch (err) {
+        // One source failing to push must not stop the remaining sources.
+        pushFailed += 1;
+        first = false;
+        console.error(`[push-fail] ${result.sourceId}: ${err instanceof Error ? err.message : String(err)}`);
+      }
     }
-    console.error(`done: ${succeeded}/${results.length} targets ok, created ${totalCreated}`);
+    console.error(`done: ${succeeded}/${results.length} targets ok, created ${totalCreated}, push failures ${pushFailed}`);
+    if (pushAttempted > 0 && pushFailed === pushAttempted) process.exitCode = 1;
   }
   if (succeeded === 0) process.exitCode = 1;
 }

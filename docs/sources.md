@@ -115,5 +115,5 @@ node scripts/collect-social-sources.ts --dry-run --since-hours 24
 ```
 
 - 推送按每请求最多 50 条切批，请求间隔约 7 秒，避开每分钟 10 次的限制；单个目标失败不中断整批，结尾打印各目标条数与失败原因，全部目标失败时 exit code 为 1。
-- GitHub Actions 的 `Social collect` workflow 每 30 分钟跑一次（也可手动触发），从 repo secret `INGEST_TOKEN` 读 token；secret 未设置时优雅跳过、不报错。注意 Reddit 匿名存取常被资料中心 IP 挡下（403 或重导向登录页），在 Actions 上可能长期失败，日志会如实显示，其余来源不受影响。
+- GitHub Actions 的 `Social collect` workflow 每 30 分钟跑一次（也可手动触发），从 repo secret `INGEST_TOKEN` 读 token；secret 未设置时优雅跳过、不报错。注意 Reddit 匿名存取常被资料中心 IP 挡下（403 或重导向登录页），在 Actions 上可能长期失败，日志会如实显示，其余来源不受影响；RSS 降级不带分数，设了 `minScore` 的版在 RSS 模式下不会送出条目（避免绕过门槛）。
 - 新信源第一次推送时自动建立为 `isolated`（不进公开页面）。社交来源建议先在后台「信源」页把参与方式改成 `hot_signal`，只当热度证据、不单独展示；确认质量稳定后再考虑 `editorial`。

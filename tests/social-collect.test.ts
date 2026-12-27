@@ -62,6 +62,8 @@ test("parseRedditRss parses atom entries", () => {
   assert.equal(items.length, 1);
   assert.equal(items[0]?.title, "First & foremost");
   assert.equal(items[0]?.author, "/u/alice");
+  // RSS has no score: a configured minScore must not be silently bypassed.
+  assert.deepEqual(parseRedditRss(xml, { subreddit: "MachineLearning", minScore: 10 }, since), []);
 });
 
 test("parseTelegramHtml extracts messages, external canonical link and text", () => {
