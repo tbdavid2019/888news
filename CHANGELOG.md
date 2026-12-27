@@ -2,6 +2,13 @@
 
 本專案遵循語意化版本（Semantic Versioning）與時序更新原則，記錄所有架構升級、功能迭代、UI/UX 優化與 Bug 修復。
 
+## [2026-12-28] — 社交來源外部採集器：Reddit／Telegram／Bluesky 經 external ingest 進站
+
+- **新增 `scripts/collect-social-sources.ts`**：零相依 TypeScript 外部採集器，適配方式源自 Thysrael/Horizon（MIT，文件與程式碼已致謝）。Reddit 匿名列表 JSON→RSS 降級鏈（minScore 過濾）、Telegram `t.me/s` 公開頻道預覽、Bluesky 未登入 AppView（作者 feed＋關鍵字搜尋、minLikes、排除回覆/轉貼）；每目標一個信源、50 條切批、請求間隔避開 ingest 限流、`--dry-run` 只抓不推、`--since-hours` 預設 48。不登入、不帶 cookie，被平台擋下如實報失敗（Reddit 匿名存取在資料中心 IP 常被擋）。
+- **目標清單 `industry/social-sources.json`**：r/MachineLearning、r/LocalLLaMA、r/artificial、Telegram @zaihuapd（在花科技圈）、Bluesky @simonwillison.net／@karpathy.bsky.social／@emollick.bsky.social 與關鍵字「open source LLM」，皆經 dry-run 實抓驗證。
+- **排程 `.github/workflows/social-collect.yml`**：每 30 分鐘＋手動觸發，`INGEST_TOKEN` 讀 repo secret、未設時優雅跳過。新信源自動建立為 isolated，建議後台先改 `hot_signal` 只當熱度證據。
+- **測試與文件**：`tests/social-collect.test.ts` 覆蓋三平台 fixture 解析、切批與 since 過濾（不打外部網路）；`docs/sources.md` 新增社交來源外部採集器一節。
+
 ## [2026-12-26] — 全面補齊搜尋框、表單輸入與彈窗的中文輸入法 (IME) 防護
 
 - **共用 IME 組合狀態防護模組 (`apps/web/app/lib/ime.ts`)**：

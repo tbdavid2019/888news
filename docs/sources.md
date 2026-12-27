@@ -96,3 +96,24 @@ Content-Type: application/json
 - 返回 `{"ok": true, "created": <新建条数>}`。缺标题或网址的条目会被跳过，同一请求里重复的网址只取第一条。
 - `sourceId` 不存在时会自动建一个 `external` 信源，默认不进公开页面：到后台把它的参与方式改成 `editorial` 才会出现在站上。
 - 条目的 `raw._888news.backfill` 为 `true` 时按历史回灌处理（不进入“今天”、不推送）。
+
+## 社交来源外部采集器（Reddit / Telegram / Bluesky）
+
+`scripts/collect-social-sources.ts` 是零依赖的外部采集脚本，把 Reddit、Telegram 公开频道、Bluesky 三种社交来源经上面的外部推送接口送进站里，走同样的判重、精选和归组。适配方式（Reddit 匿名列表 + RSS 降级、Telegram `t.me/s` 公开预览、Bluesky 未登录 AppView）源自 [Thysrael/Horizon](https://github.com/Thysrael/Horizon)（MIT），在此致谢；本实现为 TypeScript 重写，不登录、不带 cookie、不绕过存取控制，被平台挡下时如实报失败。
+
+目标清单在 `industry/social-sources.json`：`reddit`（subreddit、sort、fetchLimit、minScore）、`telegram`（公开频道 username、fetchLimit）、`blueskyUsers`（handle、minLikes、排除回复/转贴）、`blueskyKeywords`（query、minLikes、lang）。每个目标一个信源（`reddit-<版名>`、`telegram-<频道>`、`bluesky-<handle>`、`bluesky-search-<关键词>`），方便在后台逐源调整参与方式。条目优先用外部原文链接当 URL，`raw` 里带平台 metadata（分数、赞数、频道、原文摘录）。
+
+```bash
+# 只抓取并打印将送出的 JSON，不需 token、不推送
+node scripts/collect-social-sources.ts --dry-run
+
+# 抓取并推送（INGEST_TOKEN 与服务器 .env 同值；NEWS_INGEST_URL 默认 https://news2.david888.com）
+INGEST_TOKEN=... node scripts/collect-social-sources.ts
+
+# 只收最近 24 小时（默认 48，与站内旧文规则一致）
+node scripts/collect-social-sources.ts --dry-run --since-hours 24
+```
+
+- 推送按每请求最多 50 条切批，请求间隔约 7 秒，避开每分钟 10 次的限制；单个目标失败不中断整批，结尾打印各目标条数与失败原因，全部目标失败时 exit code 为 1。
+- GitHub Actions 的 `Social collect` workflow 每 30 分钟跑一次（也可手动触发），从 repo secret `INGEST_TOKEN` 读 token；secret 未设置时优雅跳过、不报错。注意 Reddit 匿名存取常被资料中心 IP 挡下（403 或重导向登录页），在 Actions 上可能长期失败，日志会如实显示，其余来源不受影响。
+- 新信源第一次推送时自动建立为 `isolated`（不进公开页面）。社交来源建议先在后台「信源」页把参与方式改成 `hot_signal`，只当热度证据、不单独展示；确认质量稳定后再考虑 `editorial`。
