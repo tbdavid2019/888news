@@ -41,15 +41,10 @@ export function CopyPage({ doc, rendered, eyebrow, footer, aside }: { doc: CopyD
   );
   return (
     <ArticleLayout
-      left={
+      right={
         <>
           {aside}
           {info}
-        </>
-      }
-      right={
-        <>
-          <div className="space-y-8 2xl:hidden">{info}</div>
           {outline}
         </>
       }

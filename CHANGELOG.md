@@ -2,6 +2,16 @@
 
 本專案遵循語意化版本（Semantic Versioning）與時序更新原則，記錄所有架構升級、功能迭代、UI/UX 優化與 Bug 修復。
 
+## [2026-12-28] — 文章詳情頁排版優化：移除冗餘左側欄，改為兩欄閱讀架構
+
+- **重構 `ArticleLayout` 為兩欄閱讀排版 (`apps/web/app/components/ui/Page.tsx`)**：
+  - 移除 `2xl` 斷點下長期大面積留白的左側欄，統一桌面版為「主閱讀欄（最高 `820px`）＋ 加寬右側欄（`lg: 260px` / `xl: 300px` / `2xl: 340px`）」的兩欄架構，與全站 `Sidebar` 構成一致的黃金三欄比例。
+- **清理文章詳情頁重複資訊與調整側欄順序 (`apps/web/app/routes/item.tsx`)**：
+  - 移除與文章頂部元資訊列重複的左側「來源／發佈時間」區塊，並將 `← 返回` 按鈕統一放在所有桌面尺寸的主欄標題上方，與右側欄頂部操作列對齊。
+  - 長文章目錄（`outline`）統一收整進右側欄並置於「標籤」與「相關推薦」之間；同步將右側欄相關推薦來源名稱截斷寬度由 `120px` 放寬至 `160px`。
+- **同步條款與隱私頁排版 (`apps/web/app/features/copy/CopyPage.tsx`)**：
+  - 將「文件資訊」與「目錄」統一收進 `ArticleLayout` 右側欄，維持與文章頁一致的兩欄閱讀體驗。
+
 ## [2026-12-28] — 社交來源外部採集器：Reddit／Telegram／Bluesky 經 external ingest 進站
 
 - **新增 `scripts/collect-social-sources.ts`**：零相依 TypeScript 外部採集器，適配方式源自 Thysrael/Horizon（MIT，文件與程式碼已致謝）。Reddit 匿名列表 JSON→RSS 降級鏈（minScore 過濾）、Telegram `t.me/s` 公開頻道預覽、Bluesky 未登入 AppView（作者 feed＋關鍵字搜尋、minLikes、排除回覆/轉貼）；每目標一個信源、50 條切批、請求間隔避開 ingest 限流、`--dry-run` 只抓不推、`--since-hours` 預設 48。不登入、不帶 cookie，被平台擋下如實報失敗（Reddit 匿名存取在資料中心 IP 常被擋）。

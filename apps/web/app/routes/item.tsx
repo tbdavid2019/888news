@@ -222,36 +222,6 @@ export default function ItemPage() {
     </div>
   );
 
-  // Rails: the piece's facts on the left (wide screens), the editor's notes on the right, the outline
-  // under the facts (or under the notes when only the right rail shows).
-  const facts = (
-    <RailSection title={t("item.source")}>
-      <a
-        href={item.links.original}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="group inline-flex items-center gap-1.5 text-[15px] font-bold leading-snug text-ink hover:text-accent transition-colors"
-      >
-        <span>{isX ? item.x!.authorName : item.source.name}</span>
-        <IconExternal size={13} className="text-ink-4 group-hover:text-accent shrink-0" />
-      </a>
-      <a
-        href={item.links.original}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-1 block text-[13px] leading-relaxed text-ink-3 hover:text-accent hover:underline break-all"
-      >
-        {isX ? `@${item.x!.handle} · 在 X 檢視` : item.author ? `${item.author} · ${hostOf(item.links.original)}` : hostOf(item.links.original)}
-      </a>
-      <div className="mt-3 text-[12px] text-ink-4">{t("item.published_at")}</div>
-      <time dateTime={publishedIso} className="mono mt-0.5 block text-[12.5px] text-ink-2">
-        {fullDateTime(publishedIso)}
-      </time>
-      <div className="mt-0.5 text-[12px] text-ink-4" suppressHydrationWarning>
-        {relativeTime(publishedIso, locale)}
-      </div>
-    </RailSection>
-  );
   const outline = showOutline && (
     <RailSection title={t("item.outline")}>
       <nav aria-label={t("item.outline")}>
@@ -291,6 +261,7 @@ export default function ItemPage() {
           </div>
         </RailSection>
       )}
+      {outline}
       {relatedItems.length > 0 && (
         <RailSection title={t("item.related_items")}>
           <ul className="divide-y divide-line-soft">
@@ -305,7 +276,7 @@ export default function ItemPage() {
                     {rel.title}
                   </div>
                   <div className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11.5px] text-ink-4">
-                    <span className="truncate max-w-[120px]">{rel.sourceName}</span>
+                    <span className="truncate max-w-[160px]">{rel.sourceName}</span>
                     <span>·</span>
                     <span suppressHydrationWarning>{relativeTime(rel.timelineAt, locale)}</span>
                     {rel.matchedTag && (
@@ -342,25 +313,17 @@ export default function ItemPage() {
         {moreMenu}
       </div>
 
-      {/* The text on the page in one column; back and the facts in the left rail, actions and notes in the right. */}
+      {/* Two-column reading layout on desktop: article on the left, actions & notes in the right rail. */}
       <ArticleLayout
-        left={
-          <>
-            {backButton}
-            {facts}
-            {outline}
-          </>
-        }
         right={
           <>
             {actions}
             {notes}
-            <div className="space-y-8 2xl:hidden">{outline}</div>
           </>
         }
       >
-        <div className="hidden lg:block 2xl:hidden">{backButton}</div>
-        <article className="pb-6 pt-6 lg:pt-2 2xl:pt-1">
+        <div className="hidden lg:block">{backButton}</div>
+        <article className="pb-6 pt-6 lg:pt-2">
           <div className="mb-4 flex flex-wrap items-center gap-2">
             <a
               href={item.links.original}

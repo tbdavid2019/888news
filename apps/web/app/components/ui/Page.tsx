@@ -20,23 +20,19 @@ export function ReadingLayout({ children, aside, footer, className = "", asideCl
 }
 
 /**
- * Long reads (articles, terms, privacy): no sheet, the text sits on the page in a column of at most
- * 760px, the width Chinese magazines and news sites use (680–730px at 16–17px, about 42 characters a
- * line). From 2xl a rail on each side (the piece's facts left, notes right) keeps the page filling a
- * 16:9 screen with the column in the middle; from lg only the right rail shows, beside the centred
- * column; phones read one column. `railTop` clears a sticky top bar.
+ * Long reads (articles, terms, privacy): two columns on desktop — the reading column on the left
+ * (up to 820px, comfortable CJK measure) and a sticky right rail (260px at lg, 300px at xl, 340px
+ * at 2xl) for actions, notes, outline, and related items; phones read one column. `railTop` clears
+ * a sticky top bar.
  */
-export function ArticleLayout({ children, left, right, railTop = "top-6" }: { children: ReactNode; left?: ReactNode; right?: ReactNode; railTop?: string }) {
+export function ArticleLayout({ children, right, railTop = "top-6" }: { children: ReactNode; right?: ReactNode; railTop?: string }) {
   return (
-    <div className="mx-auto grid max-w-[var(--page-max-reading)] grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_240px] lg:gap-x-12 2xl:grid-cols-[minmax(200px,1fr)_minmax(0,760px)_minmax(200px,1fr)] 2xl:gap-x-12">
-      <aside className="hidden 2xl:block">
-        <div className={`sticky ${railTop} max-w-[260px] space-y-8`}>{left}</div>
-      </aside>
+    <div className="mx-auto grid max-w-[min(var(--page-max-reading),1220px)] grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-x-10 xl:grid-cols-[minmax(0,1fr)_300px] xl:gap-x-12 2xl:grid-cols-[minmax(0,1fr)_340px]">
       <div className="min-w-0">
-        <div className="mx-auto max-w-[760px]">{children}</div>
+        <div className="max-w-[820px]">{children}</div>
       </div>
       <aside className="hidden lg:block">
-        <div className={`sticky ${railTop} ml-auto max-w-[260px] space-y-8 pb-16`}>{right}</div>
+        <div className={`sticky ${railTop} space-y-7 pb-16`}>{right}</div>
       </aside>
     </div>
   );
