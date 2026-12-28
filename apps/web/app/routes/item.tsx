@@ -116,7 +116,41 @@ export default function ItemPage() {
   const [posterRequested, setPosterRequested] = useState(false);
   const [posterOpen, setPosterOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const [stuck, setStuck] = useState(false);
+  const [titleShown, setTitleShown] = useState(false);
+  const stickyBarRef = useRef<HTMLDivElement>(null);
+  const [headingEl, setHeadingEl] = useState<HTMLElement | null>(null);
   useEffect(() => markRead(item.id), [item.id]);
+  useEffect(() => {
+    const el = stickyBarRef.current;
+    if (!el) return;
+    if (typeof CSS !== "undefined" && CSS.supports("container-type", "scroll-state")) {
+      setStuck(false);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry) return;
+        setStuck(el.getClientRects().length > 0 && entry.intersectionRatio < 1 && entry.boundingClientRect.top <= 1);
+      },
+      { threshold: [1], rootMargin: "-1px 0px 0px 0px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [item.id]);
+  useEffect(() => {
+    setTitleShown(false);
+    if (!headingEl) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry) return;
+        setTitleShown(entry.intersectionRatio < 1 && entry.boundingClientRect.top < 48);
+      },
+      { threshold: [0, 1], rootMargin: "-48px 0px 0px 0px" },
+    );
+    observer.observe(headingEl);
+    return () => observer.disconnect();
+  }, [headingEl, item.id]);
   useEffect(() => {
     if (!toast) return;
     const tTimer = setTimeout(() => setToast(null), 1600);
@@ -299,10 +333,19 @@ export default function ItemPage() {
     <div className="mx-auto max-w-[var(--page-max-reading)] pb-8">
       {item.body && <ReadingProgress />}
 
-      {/* Phones: a sticky bar with back, 收藏, the original, share and more. Desktop puts these in the rails. */}
+      {/* Phones: a sticky bar with back, floating title on scroll, 收藏, the original, share and more. Desktop puts actions in the right rail. */}
       <div className="sticky top-0 z-30 -mx-4 flex h-12 items-center gap-1.5 border-b border-line-soft bg-bg/95 px-4 backdrop-blur lg:hidden">
-        {backButton}
-        <span className="flex-1" />
+        <div className="shrink-0">{backButton}</div>
+        <div
+          aria-hidden={!titleShown}
+          className={`item-sticky-title min-w-0 flex-1 transition-[opacity,transform] duration-200 ease-out ${
+            titleShown ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-1 opacity-0"
+          }`}
+        >
+          <span className="block truncate text-[14px] font-semibold text-ink" title={item.title}>
+            {item.title}
+          </span>
+        </div>
         <StarButton item={item} size={32} />
         <a href={item.links.original} target="_blank" rel="noopener noreferrer" className="inline-flex h-8 items-center gap-1 px-1.5 text-[14px] text-ink-2 whitespace-nowrap">
           <IconExternal size={15} /> {originalLabel}
@@ -322,9 +365,29 @@ export default function ItemPage() {
           </>
         }
       >
-        <div className="hidden lg:block">{backButton}</div>
-        <article className="pb-6 pt-6 lg:pt-2">
-          <div className="mb-4 flex flex-wrap items-center gap-2">
+        <div className="item-sticky-parent">
+          {/* Desktop: sticky reading header that reveals the article title once the main heading scrolls under it. */}
+          <div
+            ref={stickyBarRef}
+            className={`item-sticky-container -mx-3 -mt-1.5 hidden lg:block ${stuck ? "is-stuck" : ""}`}
+          >
+            <div className="item-sticky-bar flex h-11 items-center gap-3 px-3">
+              <div className="shrink-0">{backButton}</div>
+              <div
+                aria-hidden={!titleShown}
+                className={`item-sticky-title flex min-w-0 flex-1 items-center gap-2.5 transition-[opacity,transform] duration-200 ease-out ${
+                  titleShown ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-1 opacity-0"
+                }`}
+              >
+                <span className="h-3.5 w-px shrink-0 bg-line" aria-hidden="true" />
+                <span className="min-w-0 flex-1 truncate text-[14px] font-semibold text-ink" title={item.title}>
+                  {item.title}
+                </span>
+              </div>
+            </div>
+          </div>
+          <article className="pb-6 pt-6 lg:pt-2">
+            <div ref={isX ? setHeadingEl : undefined} className="mb-4 flex flex-wrap items-center gap-2">
             <a
               href={item.links.original}
               target="_blank"
@@ -354,7 +417,7 @@ export default function ItemPage() {
               </span>
             )}
           </div>
-          {!isX && <h1 className="text-[26px] font-bold leading-[1.38] tracking-[-0.01em] text-ink lg:text-[32px] lg:leading-[1.34] xl:text-[36px] xl:leading-[1.3]">{item.title}</h1>}
+          {!isX && <h1 ref={setHeadingEl} className="text-[26px] font-bold leading-[1.38] tracking-[-0.01em] text-ink lg:text-[32px] lg:leading-[1.34] xl:text-[36px] xl:leading-[1.3]">{item.title}</h1>}
           {!isX && item.originalTitle && <p className="mt-2.5 text-[14px] leading-relaxed text-ink-4">{item.originalTitle}</p>}
 
           {item.summary && (
@@ -627,7 +690,8 @@ export default function ItemPage() {
               published={publishedIso}
             />
           </section>
-        </article>
+          </article>
+        </div>
       </ArticleLayout>
 
       {posterRequested && (

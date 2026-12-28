@@ -2,6 +2,12 @@
 
 本專案遵循語意化版本（Semantic Versioning）與時序更新原則，記錄所有架構升級、功能迭代、UI/UX 優化與 Bug 修復。
 
+## [2026-12-28] — 文章詳情頁新增捲動漂浮固定標題列
+
+- **桌面版與手機版黏滯標題列 (`apps/web/app/routes/item.tsx`, `apps/web/app/app.css`)**：
+  - 桌面版（`lg+`）將原本主閱讀欄頂端的 `← 返回` 列升級為狀態感知的 `sticky top-0` 閱讀標題列（`.item-sticky-container` / `.item-sticky-bar`），採用 CSS `@container item-sticky-header scroll-state(stuck: top)` 搭配 `IntersectionObserver` `.is-stuck` 降級機制，於貼齊頂部時呈現毛玻璃背景與底線陰影，並透過 `overflow-anchor: none`（`.item-sticky-parent`）與固定高度避免捲動錨定閃爍。
+  - 當內文主標題（`h1` 或 X 貼文頂部元資訊列）向下捲動進入頂部標題列下方時，自動於 `← 返回` 右側平滑浮現單行截斷的文章標題；同步於手機版（`< lg`）頂部操作列中央顯示漂浮標題，並於 `html` 補齊 `scroll-padding-top: 64px` 與 `prefers-reduced-motion` 減動支援。
+
 ## [2026-12-28] — 文章詳情頁排版優化：移除冗餘左側欄，改為兩欄閱讀架構
 
 - **重構 `ArticleLayout` 為兩欄閱讀排版 (`apps/web/app/components/ui/Page.tsx`)**：

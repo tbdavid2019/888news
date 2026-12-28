@@ -224,6 +224,7 @@
     -moz-osx-font-smoothing: grayscale;
     -webkit-tap-highlight-color: transparent;
     font-optical-sizing: auto;
+    scroll-padding-top: 64px;
   }
   body {
     background: var(--bg);
@@ -695,4 +696,54 @@
   --garrul-radius: var(--radius-control, 8px);
   --garrul-skel: var(--line-soft);
   --garrul-shadow: var(--shadow-card);
+}
+
+/* ---------------------------------------------------------------------------
+   Article page sticky reading header (scroll-state query + .is-stuck fallback)
+   --------------------------------------------------------------------------- */
+.item-sticky-parent {
+  overflow-anchor: none;
+}
+
+.item-sticky-container {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+@supports (container-type: scroll-state) {
+  .item-sticky-container {
+    container-type: scroll-state;
+    container-name: item-sticky-header;
+  }
+}
+
+.item-sticky-bar {
+  border-bottom: 1px solid transparent;
+  transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+@container item-sticky-header scroll-state(stuck: top) {
+  .item-sticky-bar {
+    background-color: color-mix(in srgb, var(--bg) 92%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-bottom-color: var(--line-soft);
+    box-shadow: var(--shadow-card);
+  }
+}
+
+.item-sticky-container.is-stuck .item-sticky-bar {
+  background-color: color-mix(in srgb, var(--bg) 92%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom-color: var(--line-soft);
+  box-shadow: var(--shadow-card);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item-sticky-bar,
+  .item-sticky-title {
+    transition-duration: 0.01ms !important;
+  }
 }
