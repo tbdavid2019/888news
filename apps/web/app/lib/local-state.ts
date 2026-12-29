@@ -7,6 +7,7 @@ export const KEYS = {
   starred: "888news-starred-items",
   read: "888news-read-items",
   theme: "888news-theme",
+  font: "888news-font",
   changelogSeen: "888news-changelog-seen-version",
   feedbackDraft: "888news-feedback-draft-v1",
   followedPodcasts: "888news-followed-podcasts",
@@ -121,6 +122,7 @@ function subscribeKey(key: string) {
 const subscribeStarred = subscribeKey(KEYS.starred);
 const subscribeRead = subscribeKey(KEYS.read);
 const subscribeTheme = subscribeKey(KEYS.theme);
+const subscribeFont = subscribeKey(KEYS.font);
 const subscribeChangelog = subscribeKey(KEYS.changelogSeen);
 const subscribeFollowedPodcasts = subscribeKey(KEYS.followedPodcasts);
 const subscribeStarredPodcasts = subscribeKey(KEYS.starredPodcasts);
@@ -264,8 +266,22 @@ export function resolvedTheme(pref: ThemePreference = getThemePreference()): "li
   }
 }
 
-/** Inline script run before paint so the first frame already has the reader's theme. */
-export const THEME_BOOT_SCRIPT = `(function(){try{var t=localStorage.getItem('${KEYS.theme}')||localStorage.getItem('aihot-theme');if(t==='"light"'||t==='"dark"')t=JSON.parse(t);if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})();`;
+// --- font ---
+export type FontPreference = "jetgothic" | "default";
+
+export function getFontPreference(): FontPreference {
+  const v = readRaw(KEYS.font);
+  if (v === "default" || v === '"default"') return "default";
+  return "jetgothic";
+}
+
+export function setFontPreference(pref: FontPreference) {
+  writeRaw(KEYS.font, pref === "jetgothic" ? null : "default");
+  invalidate(KEYS.font);
+}
+
+/** Inline script run before paint so the first frame already has the reader's theme and font preference. */
+export const THEME_BOOT_SCRIPT = `(function(){try{var t=localStorage.getItem('${KEYS.theme}')||localStorage.getItem('aihot-theme');if(t==='"light"'||t==='"dark"')t=JSON.parse(t);if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}try{var f=localStorage.getItem('${KEYS.font}');if(f==='"default"')f='default';document.documentElement.setAttribute('data-font',f==='default'?'default':'jetgothic')}catch(e){document.documentElement.setAttribute('data-font','jetgothic')}})();`;
 
 // --- changelog red dot ---
 export function getChangelogSeen(): string | null {
@@ -378,6 +394,10 @@ export function useReadSet(): Set<string> {
 
 export function useThemePreference(): ThemePreference {
   return useSyncExternalStore(subscribeTheme, getThemePreference, () => null);
+}
+
+export function useFontPreference(): FontPreference {
+  return useSyncExternalStore(subscribeFont, getFontPreference, () => "jetgothic");
 }
 
 export function useChangelogSeen(): string | null {

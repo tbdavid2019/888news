@@ -7,6 +7,7 @@ import { RingMark } from "../../components/Logo";
 import { NavigationProgress } from "../../components/shell/Chrome";
 import { LanguageSwitch } from "../../components/shell/LanguageSwitch";
 import { ThemeSwitch } from "../../components/shell/ThemeSwitch";
+import { FontSwitch } from "../../components/shell/FontSwitch";
 import type { AdminMe } from "../../features/admin/action";
 import { Toaster } from "../../features/admin/toast";
 import { adminGet } from "../../lib/admin.server";
@@ -108,8 +109,9 @@ export default function AdminLayout({ loaderData }: Route.ComponentProps) {
           ))}
         </nav>
         <div className="mt-3 space-y-2 border-t border-line px-1 pt-2.5 text-[12.5px] text-ink-3">
-          <div className="flex items-center gap-1.5">
-            <LanguageSwitch variant="compact" className="min-w-0 flex-1" />
+          <div className="flex items-center gap-2">
+            <LanguageSwitch variant="icon" placement="up" />
+            <FontSwitch variant="icon" />
             <ThemeSwitch variant="icon" />
           </div>
           <div className="flex items-center justify-between gap-2 px-1">

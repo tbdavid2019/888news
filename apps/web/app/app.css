@@ -8,8 +8,16 @@
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+@font-face {
+  font-family: "JetGothic TW";
+  src: url("./assets/fonts/JetGothic-TW.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 @theme {
-  --font-sans: "JetBrains Mono", "Genjyuu Gothic", "Gen Jyuu Gothic", "GenJyuuGothic", "源柔黑體", "源柔黑体", "源柔ゴシック", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
+  --font-sans: "JetGothic TW", "JetBrains Mono", "Genjyuu Gothic", "Gen Jyuu Gothic", "GenJyuuGothic", "源柔黑體", "源柔黑体", "源柔ゴシック", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
   --font-mono: "JetBrains Mono", "Gen Jyuu Gothic Monospace", "GenJyuuGothicMonospace", "源柔ゴシック等幅", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 
   /* Brand (VI), fixed across themes. */
@@ -214,7 +222,10 @@
   --code-bg: #091018;
   --selection: rgba(255, 176, 16, 0.30);
 }
-/* Genjyuu Gothic webfont faces are registered once via @fontsource/genjyuu-gothic in root.tsx. */
+[data-font="default"] {
+  --font-sans: "JetBrains Mono", "Genjyuu Gothic", "Gen Jyuu Gothic", "GenJyuuGothic", "源柔黑體", "源柔黑体", "源柔ゴシック", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
+}
+/* JetGothic TW webfont is registered above; Genjyuu Gothic faces are registered via @fontsource/genjyuu-gothic in root.tsx. */
 
 @layer base {
   html {

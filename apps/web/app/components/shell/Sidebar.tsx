@@ -6,6 +6,7 @@ import { useChangelogSeen } from "../../lib/local-state";
 import { getSidebar, tabIsActive, type NavItem } from "./nav";
 import { ThemeSwitch } from "./ThemeSwitch";
 import { LanguageSwitch } from "./LanguageSwitch";
+import { FontSwitch } from "./FontSwitch";
 import { useI18n } from "../../lib/i18n";
 import { SidebarPwaInstall } from "./PwaInstall";
 
@@ -66,8 +67,9 @@ export function Sidebar({ changelogVersion }: { changelogVersion: string | null 
         ))}
       </nav>
       <div className="mt-2 border-t border-line-soft pt-2.5">
-        <div className="flex items-center gap-1.5">
-          <LanguageSwitch variant="compact" className="min-w-0 flex-1" />
+        <div className="flex items-center gap-2">
+          <LanguageSwitch variant="icon" placement="up" />
+          <FontSwitch variant="icon" />
           <ThemeSwitch variant="icon" />
           <SidebarPwaInstall variant="icon" />
         </div>

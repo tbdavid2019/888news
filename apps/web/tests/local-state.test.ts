@@ -76,3 +76,37 @@ test("legacy aihot-* localStorage keys migrate automatically to 888news-* withou
   assert.equal(values.has("888news-starred-items"), true);
   assert.equal(values.has("aihot-starred-items"), false);
 });
+
+test("font preference defaults to jetgothic and toggles cleanly between jetgothic and default", async () => {
+  const { state, values } = await reader();
+  assert.equal(state.getFontPreference(), "jetgothic");
+
+  state.setFontPreference("default");
+  assert.equal(state.getFontPreference(), "default");
+  assert.equal(values.get(state.KEYS.font), "default");
+
+  state.setFontPreference("jetgothic");
+  assert.equal(state.getFontPreference(), "jetgothic");
+  assert.equal(values.has(state.KEYS.font), false);
+});
+
+test("THEME_BOOT_SCRIPT initializes data-font from localStorage with jetgothic as default", async () => {
+  const { state } = await reader();
+  const runBoot = (storedFont: string | null) => {
+    const attrs = new Map<string, string>();
+    const store = new Map<string, string>();
+    if (storedFont !== null) store.set(state.KEYS.font, storedFont);
+    const fn = new Function("localStorage", "window", "document", state.THEME_BOOT_SCRIPT);
+    fn(
+      { getItem: (k: string) => store.get(k) ?? null },
+      { matchMedia: () => ({ matches: false }) },
+      { documentElement: { setAttribute: (k: string, v: string) => attrs.set(k, v) } },
+    );
+    return attrs;
+  };
+
+  assert.equal(runBoot(null).get("data-font"), "jetgothic");
+  assert.equal(runBoot("default").get("data-font"), "default");
+  assert.equal(runBoot("jetgothic").get("data-font"), "jetgothic");
+});
+

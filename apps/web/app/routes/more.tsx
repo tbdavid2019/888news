@@ -7,9 +7,10 @@ import { useChangelogDot } from "../components/shell/Sidebar";
 import { pageMeta } from "../lib/seo";
 import { ThemeSwitch } from "../components/shell/ThemeSwitch";
 import { LanguageSwitch } from "../components/shell/LanguageSwitch";
+import { FontSwitch } from "../components/shell/FontSwitch";
 import { useI18n } from "../lib/i18n";
 import {
-  IconBookmark, IconChart, IconChevronRight, IconFlame, IconGlobe, IconGrid, IconHeart, IconHistory, IconMessage, IconMic, IconMoon, IconPlug, IconDownload,
+  IconBookmark, IconChart, IconChevronRight, IconFlame, IconFont, IconGlobe, IconGrid, IconHeart, IconHistory, IconMessage, IconMic, IconMoon, IconPlug, IconDownload,
 } from "../components/icons";
 import { triggerPwaInstallModal, isStandalone } from "../components/shell/PwaInstall";
 
@@ -118,6 +119,13 @@ export default function MorePage() {
                   </span>
                   <span className="flex-1">{t("settings.theme")}</span>
                   <ThemeSwitch className="w-[124px]" />
+                </li>
+                <li className="flex h-[58px] items-center gap-3 px-4 text-[15px] font-medium text-ink">
+                  <span className="text-ink-3">
+                    <IconFont size={18} />
+                  </span>
+                  <span className="flex-1">{t("settings.font")}</span>
+                  <FontSwitch className="w-[136px]" />
                 </li>
               </>
             )}

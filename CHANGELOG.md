@@ -2,6 +2,17 @@
 
 本專案遵循語意化版本（Semantic Versioning）與時序更新原則，記錄所有架構升級、功能迭代、UI/UX 優化與 Bug 修復。
 
+## [2026-12-29] — 預設導入 JetGothic TW（杰黑體）並精簡左下角語系與字體開關
+
+- **整合 JetGothic TW 台版字型與即時切換機制 (`apps/web/app/assets/fonts/JetGothic-TW.woff`, `apps/web/app/app.css`, `apps/web/app/lib/local-state.ts`, `apps/web/server.ts`)**：
+  - 引入 SIL OFL 1.1 授權的 `Transparence1/JetGothic`（v0.60 台版 `JetGothic-TW.woff` 與 `LICENSE`），預設於 `--font-sans` 優先啟用，並保留 `JetBrains Mono`、`Genjyuu Gothic` 與系統字型作為回退堆疊；同步於 `apps/web/server.ts` 補齊 `.woff` MIME 類型設定（`font/woff`）。
+  - 於 `local-state.ts` 新增 `888news-font` 偏好儲存鍵、`FontPreference` 狀態管理與 `THEME_BOOT_SCRIPT` 首繪前 `data-font` 初始化，若使用者關閉字體則在首次渲染前即套用 `[data-font="default"]` 避免閃爍與額外載入。
+- **精簡左下角語系切換為「文」圖示並新增字體開關 (`apps/web/app/components/shell/LanguageSwitch.tsx`, `FontSwitch.tsx`, `Sidebar.tsx`, `apps/web/app/routes/admin/layout.tsx`, `apps/web/app/routes/more.tsx`)**：
+  - 為 `LanguageSwitch` 新增 `variant="icon"` 模式，以精巧的 `文` 字描邊圖示（`IconLanguage`）取代原本佔用大量寬度的三段式膠囊，點擊向上彈出繁體中文／English／簡體中文選單（支援外部點擊與 `Escape` 關閉）。
+  - 新增 `FontSwitch`（`IconFont` `Aa` 圖示），於前台與後台桌面版左下角提供一鍵開關 JetGothic（預設開啟、帶暖金高亮指示），並於行動版 `/more`「外觀」設定區同步提供「字體（JetGothic / 預設）」切換列。
+- **單元測試 (`apps/web/tests/local-state.test.ts`)**：
+  - 補齊 `getFontPreference`／`setFontPreference` 預設與切換邏輯，以及 `THEME_BOOT_SCRIPT` 初始化 `data-font` 的單元測試。
+
 ## [2026-12-28] — 文章詳情頁新增捲動漂浮固定標題列
 
 - **桌面版與手機版黏滯標題列 (`apps/web/app/routes/item.tsx`, `apps/web/app/app.css`)**：
