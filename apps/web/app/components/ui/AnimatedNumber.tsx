@@ -36,12 +36,51 @@ export function AnimatedNumber({
   entrance = false,
   from = 0,
 }: AnimatedNumberProps) {
+  if (!entrance) {
+    return (
+      <NumberFlow
+        locales={locales}
+        value={value}
+        format={format}
+        prefix={prefix}
+        suffix={suffix}
+        animated
+        plugins={FLOW_PLUGINS}
+        transformTiming={FLOW_TIMINGS.transformTiming}
+        spinTiming={FLOW_TIMINGS.spinTiming}
+        opacityTiming={FLOW_TIMINGS.opacityTiming}
+        className={className}
+      />
+    );
+  }
+  return (
+    <AnimatedEntranceNumber
+      value={value}
+      locales={locales}
+      format={format}
+      prefix={prefix}
+      suffix={suffix}
+      className={className}
+      from={from}
+    />
+  );
+}
+
+function AnimatedEntranceNumber({
+  value,
+  locales = "en-US",
+  format,
+  prefix,
+  suffix,
+  className,
+  from = 0,
+}: Omit<AnimatedNumberProps, "entrance">) {
   const [display, setDisplay] = useState(value);
-  const [animated, setAnimated] = useState(!entrance);
+  const [animated, setAnimated] = useState(false);
   const didEntrance = useRef(false);
 
   useEffect(() => {
-    if (!entrance || didEntrance.current) {
+    if (didEntrance.current) {
       setDisplay(value);
       setAnimated(true);
       return;
@@ -68,7 +107,7 @@ export function AnimatedNumber({
       cancelAnimationFrame(raf1);
       cancelAnimationFrame(raf2);
     };
-  }, [entrance, from, value]);
+  }, [from, value]);
 
   return (
     <NumberFlow

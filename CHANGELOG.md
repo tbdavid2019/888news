@@ -2,6 +2,16 @@
 
 本專案遵循語意化版本（Semantic Versioning）與時序更新原則，記錄所有架構升級、功能迭代、UI/UX 優化與 Bug 修復。
 
+## [2026-12-30] — 優化模型榜上方頁籤懸停與切換流暢度，並修復 `/mcp` 與 `xiaomi-mimo.svg` 主控台錯誤
+
+- **消除模型榜頂部切換（綜合／程式設計／推理／知識／專業辦公／決策模型）懸停與切頁卡頓 (`BoardTabs.tsx`, `Tabs.tsx`, `leaderboard-boards.tsx`, `leaderboard.tsx`, `BoardTable.tsx`, `AnimatedNumber.tsx`, `converter.server.ts`, `ReportNav.tsx`)**：
+  - 為 `BoardTabs`、排行榜頂部操作列與日報／週報／月報切換列補齊 `prefetch: "intent"`，並讓 `PillTabs` 直接交由 React Router 原生 `<Link prefetch>` 處理（移除額外 100ms 延遲與額外狀態重繪），滑鼠移入「知識」等切換按鈕時立即開始預載資料與頁面模組。
+  - 移除 `LeaderboardPage` 外層的 `key={board.key}`，切換分榜時保留表格與元件結構而不整組銷毀重建；於 `BoardTable` 補齊切榜時清空 FLIP 位移快取、在完成水合後按視口只掛載桌面或手機側 `<PriceFlow>`（將桌面單頁 `<NumberFlow>` Shadow DOM 實例由 ~150 個降至 ~90 個），並修正 OpenRouter 懸停提示卡背景 Token（`bg-raised`）。
+  - 為非進場型 `AnimatedNumber` 新增無狀態快速路徑，並於 `converter.server.ts` 加入繁體中文短字串轉換快取（上限 2,000 筆），降低重複 OpenCC 轉換開銷。
+- **修復瀏覽器 WebMCP `/mcp` 400 與 `xiaomi-mimo.svg` 404 主控台錯誤 (`root.tsx`, `http-policy.ts`, `registry.ts`)**：
+  - 於 `apps/web/app/root.tsx` `<html>` 宣告 `data-mcp-url="/api/mcp"`（`/admin/*` 設為 `"none"`），並在 `http-policy.ts` 補上 `/mcp` → `/api/mcp` 的 `308` 轉址規則，消除瀏覽器擴充／WebMCP 攔截器因預設探測 `/mcp` 產生的大量 `HTTP 400` 與 `tools/list failed` 錯誤。
+  - 於 `packages/backend/src/leaderboard/registry.ts` 比對 `assets/model-providers/` 實際檔案清單，未提供實體圖檔的廠商／家族標誌（如 `xiaomi-mimo.svg`、`thinking-machines.png`）安全回退為首字母標記，消除榜單頁 `404` 圖片請求。
+
 ## [2026-12-29] — 預設導入 JetGothic TW（杰黑體）並精簡左下角語系與字體開關
 
 - **整合 JetGothic TW 台版字型與即時切換機制 (`apps/web/app/assets/fonts/JetGothic-TW.woff`, `apps/web/app/app.css`, `apps/web/app/lib/local-state.ts`, `apps/web/server.ts`)**：

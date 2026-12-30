@@ -85,7 +85,7 @@ export default function LeaderboardPage() {
     .filter((e) => (!domestic || e.access?.domestic) && (!openWeights || !!e.access?.weightsUrl)).slice(0, 30) : entries;
   const entrance = useEntrance();
   return (
-    <div key={board.key} className={entrance ? "animate-fade-up" : undefined}>
+    <div className={entrance ? "animate-fade-up" : undefined}>
       <div className="mt-3 flex flex-col gap-1 lg:flex-row lg:items-center lg:justify-between">
         <p className="text-[13.5px] text-ink-2">{board.description}</p>
         <p className="num text-[12px] text-ink-4">

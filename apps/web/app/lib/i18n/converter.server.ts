@@ -4,11 +4,23 @@ import { fixTwOverConversion } from "./tw-fixup.ts";
 
 
 let converterTw: ((text: string) => string) | null = null;
+const twMemo = new Map<string, string>();
+const TW_MEMO_MAX = 2000;
 
 function getTwConverter() {
   if (!converterTw) {
     const raw = OpenCC.Converter({ from: "cn", to: "twp" });
-    converterTw = (text: string) => fixTwOverConversion(raw(text));
+    converterTw = (text: string) => {
+      if (text.length <= 200) {
+        const hit = twMemo.get(text);
+        if (hit !== undefined) return hit;
+        const out = fixTwOverConversion(raw(text));
+        if (twMemo.size >= TW_MEMO_MAX) twMemo.delete(twMemo.keys().next().value!);
+        twMemo.set(text, out);
+        return out;
+      }
+      return fixTwOverConversion(raw(text));
+    };
   }
   return converterTw;
 }

@@ -15,8 +15,8 @@ export function BoardTabs() {
       label="榜單"
       active={active}
       items={[
-        ...LEADERBOARD_PUBLIC_BOARDS.map((k) => ({ key: k, label: LEADERBOARD_BOARD_LABELS[k], to: boardHref(k) })),
-        { key: "decisions", label: "決策模型", to: "/leaderboard/decisions" },
+        ...LEADERBOARD_PUBLIC_BOARDS.map((k) => ({ key: k, label: LEADERBOARD_BOARD_LABELS[k], to: boardHref(k), prefetch: "intent" as const })),
+        { key: "decisions", label: "決策模型", to: "/leaderboard/decisions", prefetch: "intent" as const },
       ]}
     />
   );

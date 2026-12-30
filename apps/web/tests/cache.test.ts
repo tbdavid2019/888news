@@ -220,3 +220,18 @@ test("a visitor cannot name its own address to the api without a trusted proxy i
   const res = await fetch(`${origin}/api/site/echo-client`, { headers: { "X-Forwarded-For": "6.6.6.6", "X-Real-IP": "6.6.6.6" } });
   assert.deepEqual(await res.json(), { forwarded: "127.0.0.1", real: "127.0.0.1" });
 });
+
+test("public pages advertise data-mcp-url='/api/mcp', admin opts out, and /mcp redirects 308 to /api/mcp", async () => {
+  const home = await fetch(`${origin}/`);
+  assert.equal(home.status, 200);
+  assert.match(await home.text(), /data-mcp-url="\/api\/mcp"/);
+
+  const login = await fetch(`${origin}/admin/login`);
+  assert.equal(login.status, 200);
+  assert.match(await login.text(), /data-mcp-url="none"/);
+
+  const mcpAlias = await fetch(`${origin}/mcp`, { method: "POST", redirect: "manual" });
+  assert.equal(mcpAlias.status, 308);
+  assert.equal(mcpAlias.headers.get("location"), "/api/mcp");
+  await mcpAlias.text();
+});

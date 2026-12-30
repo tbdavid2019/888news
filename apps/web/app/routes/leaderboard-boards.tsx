@@ -29,10 +29,10 @@ export default function LeaderboardFrame() {
       <div className="bleed flex flex-wrap items-center justify-between gap-3 lg:mx-0 lg:px-0">
         <BoardTabs />
         <div className="hidden items-center gap-2 lg:flex">
-          <Link viewTransition to="/leaderboard/sources" className={chip}>
+          <Link viewTransition prefetch="intent" to="/leaderboard/sources" className={chip}>
             評測來源 <IconArrowUpRight size={13} />
           </Link>
-          <Link viewTransition to="/leaderboard/rules" className={chip}>
+          <Link viewTransition prefetch="intent" to="/leaderboard/rules" className={chip}>
             排序怎麼算 <IconArrowUpRight size={13} />
           </Link>
         </div>

@@ -8,7 +8,7 @@ import { KINDS, KIND_LABEL, KIND_PATH, archiveGroups, archiveMark, chipLabel, re
 
 /** 日報 / 週報 / 月報 as the site's pill switch, spread across the column. */
 function KindSwitch({ kind }: { kind: ReportKind }) {
-  return <PillTabs fill layoutId="report-kind" label="切換日報、週報、月報" active={kind} items={KINDS.map((k) => ({ key: k, label: KIND_LABEL[k], to: KIND_PATH[k] }))} />;
+  return <PillTabs fill layoutId="report-kind" label="切換日報、週報、月報" active={kind} items={KINDS.map((k) => ({ key: k, label: KIND_LABEL[k], to: KIND_PATH[k], prefetch: "intent" as const }))} />;
 }
 
 /** Desktop archive column: every issue of this kind, grouped, the current one highlighted. */

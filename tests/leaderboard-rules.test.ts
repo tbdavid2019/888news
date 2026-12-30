@@ -6,6 +6,7 @@ import { configurationOf } from "@888news/backend/leaderboard/fetch/configuratio
 import { cloakedModel } from "@888news/backend/leaderboard/fetch/identity";
 import { selectRepresentatives } from "@888news/backend/leaderboard/fetch/store";
 import { boardSubset, modelAccess } from "@888news/backend/leaderboard/access";
+import { modelBrand } from "@888news/backend/leaderboard/registry";
 
 test("cloaked test names are recognised in their usual spellings", () => {
   for (const name of ["ox-alpha", "Ox Alpha", "openrouter/horizon-beta", "stealth/anything", "quasar-alpha:free"]) assert.ok(cloakedModel(name), name);
@@ -46,4 +47,14 @@ test("open weights require an exact verified model, independently of developer c
   assert.equal(access("mimo-v-2-6-pro", "xiaomi").weightsUrl, null, "a distilled or RL checkpoint does not prove the API model is open");
   assert.equal(access("future-model", "other", "Moonshot AI").domestic, true);
   assert.deepEqual(access("unknown", "other"), { domestic: false, weightsUrl: null });
+});
+
+test("modelBrand skips missing provider asset files to prevent 404s", () => {
+  assert.equal(modelBrand("claude-opus-5", "anthropic", "Anthropic", "Claude Opus 5").src, "/model-providers/anthropic.svg");
+  assert.equal(modelBrand("gpt-6-2", "openai", "OpenAI", "GPT-6.2").src, "/model-providers/openai.svg");
+  assert.deepEqual(modelBrand("mimo-v-2-6-pro", "xiaomi", "Xiaomi", "MiMo-V2.6-Pro"), {
+    src: null,
+    monogram: "X",
+    raster: false,
+  });
 });

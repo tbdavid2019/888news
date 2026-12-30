@@ -1,6 +1,5 @@
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { Link } from "react-router";
-import { IntentLink } from "./IntentLink";
 import { useEntrance } from "../../lib/hydration";
 
 /** Where each switch's thumb sat when it last left, relative to its track. */
@@ -43,7 +42,7 @@ export interface TabItem {
   label: ReactNode;
   /** Link target; tabs without one call onSelect. */
   to?: string;
-  prefetch?: "intent";
+  prefetch?: "intent" | "render";
   replace?: boolean;
   count?: number | null;
 }
@@ -96,11 +95,10 @@ export function PillTabs({
             </>
           );
           const cls = `relative inline-flex shrink-0 select-none items-center justify-center whitespace-nowrap rounded-full font-medium outline-offset-1 transition-colors duration-150 active:scale-[0.98] ${SIZES[size]} ${on ? "text-ink" : "text-ink-3 hover:text-ink"}`;
-          const TabLink = t.prefetch === "intent" ? IntentLink : Link;
           return t.to ? (
-            <TabLink key={t.key} to={t.to} replace={t.replace} preventScrollReset aria-current={on ? "page" : undefined} className={cls}>
+            <Link key={t.key} to={t.to} prefetch={t.prefetch ?? "none"} replace={t.replace} preventScrollReset aria-current={on ? "page" : undefined} className={cls}>
               {inner}
-            </TabLink>
+            </Link>
           ) : (
             <button key={t.key} type="button" role="tab" aria-selected={on} onClick={() => onSelect?.(t.key)} className={cls}>
               {inner}

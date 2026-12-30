@@ -90,7 +90,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
     : null;
 
   return (
-    <html lang={locale} data-font="jetgothic" suppressHydrationWarning>
+    <html lang={locale} data-font="jetgothic" data-mcp-url={isAdmin ? "none" : "/api/mcp"} suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />

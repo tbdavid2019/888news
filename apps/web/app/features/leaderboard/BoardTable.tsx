@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useRef, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router";
 import type { LbBoardEntry } from "@888news/contracts/leaderboard";
 import { SITE } from "@888news/industry/site";
@@ -89,13 +89,27 @@ export function BoardTable({ entries, board, sort, dir, onSort, onSortSheet, cur
   const navigate = useNavigate();
   const rows = useMemo(() => sorted(entries, sort, dir, currency), [entries, sort, dir, currency]);
   const unit = <span className="block text-[10.5px] font-normal text-ink-4">{currency === "TWD" ? "新台幣 (TWD) / 百萬 Token" : "美元 (USD) / 百萬 Token"}</span>;
+  const [isDesktop, setIsDesktop] = useState<boolean | null>(null);
+  useEffect(() => {
+    const mq = window.matchMedia?.("(min-width: 961px)");
+    if (!mq) return;
+    const sync = () => setIsDesktop(mq.matches);
+    sync();
+    mq.addEventListener?.("change", sync);
+    return () => mq.removeEventListener?.("change", sync);
+  }, []);
 
   // Re-sorting moves each row from where it was to its new place (FLIP), as rows keep their key.
   const body = useRef<HTMLTableSectionElement>(null);
   const tops = useRef(new Map<string, number>());
+  const prevBoard = useRef(board);
   const order = rows.map((e) => e.model.slug).join(",");
   useLayoutEffect(() => {
     if (!body.current) return;
+    if (prevBoard.current !== board) {
+      tops.current.clear();
+      prevBoard.current = board;
+    }
     const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     // Animate sorting the same models. A filtered subset may move rows several screens upward.
     const sameModels = tops.current.size === rows.length && rows.every((e) => tops.current.has(e.model.slug));
@@ -109,7 +123,7 @@ export function BoardTable({ entries, board, sort, dir, onSort, onSortSheet, cur
       }
     }
     tops.current = next;
-  }, [order]);
+  }, [board, order]);
   const sortBy = (k: SortKey) => onSort(k, k === sort ? (dir === 1 ? -1 : 1) : 1);
   // Not yet checked reads "待核驗"; checked with no paid API reads "無官方價"; a missing tier (no cache pricing) reads "—".
   const price = (e: LbBoardEntry, field: "cached" | "input" | "output") => {
@@ -201,7 +215,7 @@ export function BoardTable({ entries, board, sort, dir, onSort, onSortSheet, cur
                         </span>
                         {/* Rich Floating Tooltip Card on Hover */}
                         <span
-                          className={`pointer-events-none absolute left-0 z-50 hidden w-max max-w-xs flex-col gap-1 rounded-lg border border-line bg-bg-raised p-2.5 text-[11.5px] leading-relaxed text-ink shadow-xl backdrop-blur-md group-hover/or:flex dark:bg-bg-sunk ${
+                          className={`pointer-events-none absolute left-0 z-50 hidden w-max max-w-xs flex-col gap-1 rounded-lg border border-line bg-raised p-2.5 text-[11.5px] leading-relaxed text-ink shadow-xl group-hover/or:flex dark:bg-bg-sunk ${
                             idx < 3 ? "top-full mt-1.5" : "bottom-full mb-1.5"
                           }`}
                           aria-hidden="true"
@@ -234,7 +248,7 @@ export function BoardTable({ entries, board, sort, dir, onSort, onSortSheet, cur
                     )}
                   </small>
                   {/* Phones & Tablets (< 1024px): compact API input/output prices so currency toggle is immediately visible */}
-                  {e.price && !noOfficialApi(e.price) && (getPriceValue(e.price, "input", currency) !== null || getPriceValue(e.price, "output", currency) !== null) && (
+                  {isDesktop !== true && e.price && !noOfficialApi(e.price) && (getPriceValue(e.price, "input", currency) !== null || getPriceValue(e.price, "output", currency) !== null) && (
                     <small className="mono mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[11px] leading-[17px] text-ink-3 lg:hidden">
                       <span className="text-ink-4">API</span>
                       <span>
@@ -256,9 +270,9 @@ export function BoardTable({ entries, board, sort, dir, onSort, onSortSheet, cur
               <span className="num block whitespace-nowrap text-[13px] text-ink-2">{e.sourceCount} 項評測</span>
               <span className="block whitespace-nowrap text-[11px] leading-[17px] text-ink-4">覆蓋 {Math.round(e.coverage * 100)}%</span>
             </td>
-            <td className="mono hidden whitespace-nowrap px-3 py-3 text-[14.5px] font-medium text-ink lg:table-cell">{price(e, "cached")}</td>
-            <td className="mono hidden whitespace-nowrap px-3 py-3 text-[14.5px] font-medium text-ink lg:table-cell">{price(e, "input")}</td>
-            <td className="mono hidden whitespace-nowrap px-3 py-3 text-[14.5px] font-medium text-ink lg:table-cell">{price(e, "output")}</td>
+            <td className="mono hidden whitespace-nowrap px-3 py-3 text-[14.5px] font-medium text-ink lg:table-cell">{isDesktop !== false ? price(e, "cached") : null}</td>
+            <td className="mono hidden whitespace-nowrap px-3 py-3 text-[14.5px] font-medium text-ink lg:table-cell">{isDesktop !== false ? price(e, "input") : null}</td>
+            <td className="mono hidden whitespace-nowrap px-3 py-3 text-[14.5px] font-medium text-ink lg:table-cell">{isDesktop !== false ? price(e, "output") : null}</td>
             <td className="py-2.5 pl-2 pr-4 text-right align-middle lg:py-3 lg:pl-3 lg:pr-[22px]">
               <span className={sort === "rank" ? "block" : "hidden lg:block"}>
                 <strong className="mono block text-[24px] font-semibold leading-7 tracking-[-0.025em] text-accent lg:text-[22px]" aria-label={`${e.model.name} ${SITE.name} 評分 ${score(e.score)}`}>

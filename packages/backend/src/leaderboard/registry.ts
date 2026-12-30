@@ -1,5 +1,7 @@
 // Reader-facing leaderboard vocabulary: evaluation sources, board copy, score formats and brand marks.
 // Scoring weights and eligibility never come from here; they come from the computation run.
+import { readdirSync } from "node:fs";
+import path from "node:path";
 import type { LeaderboardBoardKey } from "@888news/contracts/taxonomy";
 import type { LbBoardMeta, LbBrand, LbScoreFormat, LbSourceStatus } from "@888news/contracts/leaderboard";
 import { SITE } from "@888news/industry/site";
@@ -125,10 +127,19 @@ const PROVIDER_MARKS: Record<string, string> = {
   "thinking-machines": "thinking-machines.png",
 };
 
+const PROVIDER_ASSET_FILES = (() => {
+  try {
+    return new Set(readdirSync(path.resolve(import.meta.dirname, "../../../../assets/model-providers")));
+  } catch {
+    return new Set<string>();
+  }
+})();
+
 export function modelBrand(slug: string, providerSlug: string | null, provider: string | null, name: string): LbBrand {
   const family = FAMILY_MARKS.find(([re]) => re.test(slug))?.[1];
   const company = providerSlugOf({ name, provider, provider_slug: providerSlug });
-  const file = family ?? (company ? PROVIDER_MARKS[company] : undefined);
+  const candidate = family ?? (company ? PROVIDER_MARKS[company] : undefined);
+  const file = candidate && (PROVIDER_ASSET_FILES.size === 0 || PROVIDER_ASSET_FILES.has(candidate)) ? candidate : undefined;
   const label = (provider && provider !== "其他" ? provider : name).replace(/[^\p{L}\p{N}]/gu, "");
   return { src: file ? `/model-providers/${file}` : null, monogram: label.slice(0, 1).toUpperCase() || "?", raster: !!file?.endsWith(".png") };
 }
